@@ -108,7 +108,7 @@ function groupedForm(rec, table, openFirst = true) {
     grp.fields.push(f);
   }
   shown[rec.id] = rec;
-  return groups.map((g, i) => `<details class="group" ${openFirst && i < 2 ? 'open' : ''}>
+  return groups.map((g, i) => `<details class="group" ${openFirst === true && i < 2 ? 'open' : ''}>
     <summary>${esc(g.name)}</summary><div class="body">${g.fields.map((f) => fieldHtml(rec, f)).join('')}</div></details>`).join('');
 }
 
@@ -138,6 +138,7 @@ function setValue(el, value) {
   rec[el.dataset.k] = value;
   queueSave(rec);
   if (rec._table === 'Medida' && el.dataset.k === 'metodo') flushSaves().then(render);
+  if (rec._table === 'Ocorrencia' && el.dataset.k === 'natureza' && location.hash.startsWith('#/local/')) flushSaves().then(render);
   if (rec._table === 'Ocorrencia' && el.dataset.k === 'bu') checkBu(rec);
 }
 
@@ -194,8 +195,8 @@ document.addEventListener('click', async (e) => {
 const actions = {
   async novaOcorrencia() {
     const oc = await db.create('Ocorrencia', { bu: '', natureza: '' });
-    await db.create('Local', { ocorrencia_id: oc.id, rotulo: 'L1', status: 'Em exame no local' });
-    go(`#/oc/${oc.id}`);
+    const l = await db.create('Local', { ocorrencia_id: oc.id, rotulo: 'L1', status: 'Em exame no local', dh_acionamento: localNow() });
+    go(`#/local/${l.id}`);
   },
   async novoLocal({ oc }) {
     await flushSaves();
@@ -221,12 +222,12 @@ const actions = {
     refreshSyncBadge(); scheduleAutoSync();
     go(volta || '#/');
   },
-  async criarVersao({ oc }) {
+  async criarVersao({ local }) {
     await flushSaves();
     try {
       toast('Sincronizando antes de gerar a versão…', 10000);
       await syncer.sync(setSyncText);
-      const payload = await montarVersao(oc);
+      const payload = await montarVersao(local);
       toast('Gerando PDF…', 20000);
       const r = await syncer.snapshot(payload);
       toast(`Versão salva em ${r.pasta}/HISTORICO DE ATUALIZACOES.`, 6000);
@@ -264,30 +265,43 @@ const actions = {
 };
 
 // ---------- telas ----------
+const STATUS_ORDEM = ['Em exame no local', 'Aguardando análise', 'Laudo em elaboração', 'Concluído'];
+const STATUS_COR = { 'Em exame no local': 'st-campo', 'Aguardando análise': 'st-aguarda', 'Laudo em elaboração': 'st-laudo', 'Concluído': 'st-ok' };
+function dataCurta(iso) { const m = String(iso || '').match(/^(\d{4})-(\d{2})-(\d{2})/); return m ? `${m[3]}/${m[2]}/${m[1]}` : ''; }
+
 async function viewHome() {
-  const q = (sessionStorage.getItem('busca') || '').trim();
-  let ocs = await db.all('Ocorrencia');
-  const locais = await db.all('Local');
-  ocs.sort((a, b) => String(b.created_at).localeCompare(String(a.created_at)));
-  if (q) ocs = ocs.filter((o) => String(o.bu).includes(q));
-  const items = ocs.map((o) => {
-    const ls = locais.filter((l) => l.ocorrencia_id === o.id);
-    const st = ls.map((l) => l.status).filter(Boolean)[0] || '';
-    const mun = ls.map((l) => l.municipio).filter(Boolean)[0] || '';
-    return `<a class="item" href="#/oc/${o.id}"><div class="row"><div class="grow">
-      <div class="t">BU ${esc(o.bu || '(sem número)')}</div>
-      <div class="s">${esc([o.natureza, mun].filter(Boolean).join(' · '))}</div></div>
-      <span class="pill">${esc(st)}</span>${o._dirty ? '<span class="pill dirty">pendente</span>' : ''}</div></a>`;
+  const q = (sessionStorage.getItem('busca') || '').trim().toLowerCase();
+  const ocs = {}; for (const o of await db.all('Ocorrencia')) ocs[o.id] = o;
+  let locais = (await db.all('Local')).filter((l) => ocs[l.ocorrencia_id]);
+  const dataDe = (l) => ocs[l.ocorrencia_id].dh_fato || l.dh_acionamento || l.dh_chegada || l.created_at || '';
+  locais.sort((a, b) => String(dataDe(b)).localeCompare(String(dataDe(a))));
+  if (q) locais = locais.filter((l) => `${ocs[l.ocorrencia_id].bu} ${l.rep}`.toLowerCase().includes(q));
+  const nLocais = {}; for (const l of locais) nLocais[l.ocorrencia_id] = (nLocais[l.ocorrencia_id] || 0) + 1;
+  const card = (l) => {
+    const o = ocs[l.ocorrencia_id];
+    return `<a class="item caso ${STATUS_COR[l.status] || ''}" href="#/local/${l.id}">
+      <div class="row"><div class="grow"><div class="t">BU ${esc(o.bu || '(sem número)')}${nLocais[o.id] > 1 ? ` · ${esc(l.rotulo || '')}` : ''}</div>
+      <div class="s">REP ${esc(l.rep || '—')} · ${esc(dataCurta(dataDe(l)) || 'sem data')}</div>
+      <div class="s">${esc(o.natureza || 'natureza não informada')} · ${esc(l.municipio || 'município não informado')}</div></div>
+      ${l._dirty || o._dirty ? '<span class="pill dirty">pendente</span>' : ''}</div></a>`;
+  };
+  const grupos = [...STATUS_ORDEM, ''].map((st) => {
+    const ls = locais.filter((l) => (st ? l.status === st : !STATUS_ORDEM.includes(l.status)));
+    if (!ls.length) return '';
+    const aberto = q || st !== 'Concluído';
+    return `<details class="statusgrp ${STATUS_COR[st] || ''}" ${aberto ? 'open' : ''}>
+      <summary><span class="bar"></span>${esc(st || 'Sem status')} <span class="pill">${ls.length}</span></summary>
+      ${ls.map(card).join('')}</details>`;
   }).join('');
   $app.innerHTML = `
     <nav class="tabs"><a href="#/" class="on">Registrar</a><a href="#/consultar">Consultar</a></nav>
-    <input type="search" id="busca" placeholder="Buscar pelo nº do BU" value="${esc(q)}" inputmode="numeric">
-    ${items || '<div class="empty">Nenhuma ocorrência registrada.<br>Toque em “+ Nova ocorrência”.</div>'}
+    <input type="search" id="busca" placeholder="Buscar pelo nº do BU ou da REP" value="${esc(sessionStorage.getItem('busca') || '')}">
+    ${grupos || '<div class="empty">Nenhum local registrado.<br>Toque em “+ Novo local”.</div>'}
     <p class="muted" style="text-align:center;margin-top:24px"><a href="#/config">Configurações e backup</a></p>
-    <button class="btn primary fab" data-act="novaOcorrencia">+ Nova ocorrência</button>`;
+    <button class="btn primary fab" data-act="novaOcorrencia">+ Novo local</button>`;
   const b = document.getElementById('busca');
   b.addEventListener('input', () => { sessionStorage.setItem('busca', b.value); clearTimeout(b._t); b._t = setTimeout(viewHome, 300); });
-  if (q) { b.focus(); b.setSelectionRange(q.length, q.length); }
+  if (q) { b.focus(); b.setSelectionRange(b.value.length, b.value.length); }
 }
 
 async function viewConsultar() {
@@ -307,16 +321,13 @@ async function viewOcorrencia(id) {
   const oc = await db.get(id);
   if (!oc || oc.deleted === '1') return go('#/');
   const locais = (await db.children('Local', 'ocorrencia_id', id)).sort((a, b) => String(a.rotulo).localeCompare(String(b.rotulo)));
-  $app.innerHTML = `<a class="back" href="#/">← Ocorrências</a>
-    <h1>BU ${esc(oc.bu || '(novo)')}</h1>
+  $app.innerHTML = `<a class="back" href="#/">← Locais</a>
+    <h1>Ocorrência · BU ${esc(oc.bu || '(novo)')}</h1>
     <div class="card">${formHtml(oc, TABLES.Ocorrencia.fields)}<div id="buAviso"></div></div>
     <h2>Locais</h2>
     ${locais.map((l) => `<a class="item" href="#/local/${l.id}"><div class="t">${esc(l.rotulo || 'Local')} · ${esc(l.tipo_local || 'tipo não informado')}</div>
       <div class="s">${esc([l.endereco, l.municipio, l.status].filter(Boolean).join(' · '))}</div></a>`).join('')}
-    <button class="btn block" data-act="novoLocal" data-oc="${id}">+ Adicionar local</button>
-    <h2>Pasta das fotos no Drive</h2>
-    <p class="muted">Sugestão: OCORRÊNCIAS / <b>${esc(pastaSugerida(oc, locais[0]))}</b></p>
-    <button class="btn block" data-act="criarVersao" data-oc="${id}">Criar versão (PDF no histórico)</button>
+    <button class="btn block" data-act="novoLocal" data-oc="${id}">+ Adicionar outro local a este BU</button>
     <button class="btn block danger" data-act="excluir" data-id="${id}" data-volta="#/">Excluir ocorrência</button>`;
   if (!oc.bu) document.querySelector('[data-k="bu"]').focus();
   checkBu(oc);
@@ -393,16 +404,23 @@ async function viewLocal(id) {
       <div class="s">${esc(resumoItem(t, r, ctx))}</div></a>`).join('')}
     <button class="btn block" data-act="novoItem" data-table="${t}" data-local="${id}">+ ${esc(TABLES[t].label)}</button>
     ${t === 'Medida' ? `<a class="btn block primary" href="#/medidas/${id}">Ver posições e distâncias calculadas</a>` : ''}`).join('');
-  $app.innerHTML = `<a class="back" href="#/oc/${oc.id}">← BU ${esc(oc.bu)}</a>
-    <h1>${esc(local.rotulo || 'Local')} · BU ${esc(oc.bu)}</h1>
-    <p class="muted">${esc(oc.natureza || '')}</p>
-    ${groupedForm(local, 'Local')}
+  const outros = (await db.children('Local', 'ocorrencia_id', oc.id)).length - 1;
+  $app.innerHTML = `<a class="back" href="#/">← Locais</a>
+    <h1>BU ${esc(oc.bu || '(novo)')} · ${esc(local.rotulo || 'Local')}</h1>
+    <p class="muted">${esc([local.rep ? 'REP ' + local.rep : '', oc.natureza, local.status].filter(Boolean).join(' · '))}</p>
+    <details class="group" ${oc.bu ? '' : 'open'}><summary>Ocorrência (BU, natureza, histórico)</summary><div class="body">
+      ${formHtml(oc, TABLES.Ocorrencia.fields)}<div id="buAviso"></div>
+      <a class="btn block" href="#/oc/${oc.id}">Abrir ocorrência${outros > 0 ? ` (mais ${outros} local${outros > 1 ? 'is' : ''})` : ''}</a></div></details>
+    ${groupedForm(local, 'Local', false)}
     <details class="group"><summary>Isolamento e preservação</summary><div class="body">${formHtml(pres, TABLES.Preservacao.fields)}</div></details>
     ${transito ? `<details class="group"><summary>Via e sinalização (trânsito)</summary><div class="body">${formHtml(tran, TABLES.CompTransito.fields)}</div></details>` : ''}
     ${listas}
     <h2>Encerramento</h2>
-    <button class="btn block" data-act="criarVersao" data-oc="${oc.id}">Criar versão (PDF no histórico)</button>
-    <button class="btn block danger" data-act="excluir" data-id="${id}" data-volta="#/oc/${oc.id}">Excluir este local</button>`;
+    <p class="muted">Pasta no Drive: qualquer pasta em OCORRÊNCIAS cujo nome comece com o nº do BU. Se não existir, o app cria <b>${esc(pastaSugerida(oc, local))}</b>.</p>
+    <button class="btn block" data-act="criarVersao" data-local="${id}">Criar versão deste local (PDF no histórico)</button>
+    <button class="btn block danger" data-act="excluir" data-id="${id}" data-volta="#/">Excluir este local</button>`;
+  if (!oc.bu) document.querySelector('[data-k="bu"]').focus();
+  checkBu(oc);
 }
 
 async function viewRec(table, id) {
@@ -490,8 +508,7 @@ async function viewConfig() {
 }
 
 // ---------- versão em PDF ----------
-async function montarVersao(ocId) {
-  const oc = await db.get(ocId);
+async function montarVersao(localId) {
   const v = (r, f) => {
     const x = r[f.k];
     if (Array.isArray(x)) return x.join('; ');
@@ -503,28 +520,26 @@ async function montarVersao(ocId) {
     if (f.type === 'ref' && ctx) val = ctx.nomes[val] || '';
     return [f.label, val];
   });
+  const ctx = await loadLocalCtx(localId);
+  const { oc, local: l } = ctx;
   const secoes = [{ titulo: 'Ocorrência', linhas: linhas(oc, 'Ocorrencia') }];
-  const locais = await db.children('Local', 'ocorrencia_id', ocId);
-  let pasta = oc.bu;
-  for (const l of locais) {
-    const ctx = await loadLocalCtx(l.id);
-    pasta = pastaSugerida(oc, l);
-    secoes.push({ titulo: `Local ${l.rotulo || ''}`, linhas: linhas(l, 'Local') });
-    if (ctx.sib.Preservacao[0]) secoes.push({ titulo: 'Isolamento e preservação', nivel: 2, linhas: linhas(ctx.sib.Preservacao[0], 'Preservacao') });
-    if (ctx.sib.CompTransito[0]) secoes.push({ titulo: 'Via e sinalização', nivel: 2, linhas: linhas(ctx.sib.CompTransito[0], 'CompTransito') });
-    for (const t of LOCAL_LISTS) {
-      for (const r of ctx.sib[t]) {
-        secoes.push({ titulo: `${TABLES[t].label} ${r.rotulo || resumoItem(t, r, ctx)}`, nivel: 2, linhas: linhas(r, t, ctx) });
-      }
-    }
-    const { pos } = solve(ctx.sib.PontoRef, ctx.sib.Medida, ctx.nomes);
-    const ids = Object.keys(pos);
-    if (ids.length) {
-      secoes.push({ titulo: 'Coordenadas calculadas (m)', nivel: 2,
-        linhas: ids.map((i) => [ctx.nomes[i] || i, `X ${fmt(pos[i].x)} · Y ${fmt(pos[i].y)}${pos[i].rms !== undefined ? ` · controle ±${fmt(pos[i].rms * 100, 0)} cm` : ''}`]) });
+  secoes.push({ titulo: `Local ${l.rotulo || ''}`, linhas: linhas(l, 'Local') });
+  if (ctx.sib.Preservacao[0]) secoes.push({ titulo: 'Isolamento e preservação', nivel: 2, linhas: linhas(ctx.sib.Preservacao[0], 'Preservacao') });
+  if (ctx.sib.CompTransito[0]) secoes.push({ titulo: 'Via e sinalização', nivel: 2, linhas: linhas(ctx.sib.CompTransito[0], 'CompTransito') });
+  for (const t of LOCAL_LISTS) {
+    for (const r of ctx.sib[t]) {
+      secoes.push({ titulo: `${TABLES[t].label} ${r.rotulo || resumoItem(t, r, ctx)}`, nivel: 2, linhas: linhas(r, t, ctx) });
     }
   }
-  return { bu: oc.bu, pasta, titulo: `Ocorrência BU ${oc.bu} — ${oc.natureza || ''}`, secoes };
+  const { pos } = solve(ctx.sib.PontoRef, ctx.sib.Medida, ctx.nomes);
+  const ids = Object.keys(pos);
+  if (ids.length) {
+    secoes.push({ titulo: 'Coordenadas calculadas (m)', nivel: 2,
+      linhas: ids.map((i) => [ctx.nomes[i] || i, `X ${fmt(pos[i].x)} · Y ${fmt(pos[i].y)}${pos[i].rms !== undefined ? ` · controle ±${fmt(pos[i].rms * 100, 0)} cm` : ''}${pos[i].nivel > 1 ? ` · nível ${pos[i].nivel}` : ''}`]) });
+  }
+  const arq = ['BU', oc.bu, l.rep ? 'REP_' + l.rep : '', l.rotulo].filter(Boolean).join('_').replace(/[\/:*?"<>|]/g, '-');
+  return { bu: oc.bu, pasta: pastaSugerida(oc, l), arquivo: arq,
+    titulo: `BU ${oc.bu}${l.rep ? ' · REP ' + l.rep : ''} · ${l.rotulo || ''} — ${oc.natureza || ''}`, secoes };
 }
 
 // ---------- sincronização ----------
@@ -564,7 +579,14 @@ window.addEventListener('offline', refreshSyncBadge);
 document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'hidden') flushSaves(); });
 
 // ---------- roteador ----------
+let lastHash = null;
 async function render() {
+  // Mantém abertos os grupos que o perito abriu, quando a mesma tela é redesenhada.
+  const mesma = lastHash === location.hash;
+  const abertos = mesma ? [...document.querySelectorAll('details[open] > summary')].map((x) => x.textContent.trim()) : null;
+  const fechados = mesma ? [...document.querySelectorAll('details:not([open]) > summary')].map((x) => x.textContent.trim()) : null;
+  const y = window.scrollY;
+  lastHash = location.hash;
   shown = {};
   const h = location.hash.replace(/^#\/?/, '').split('/');
   try {
@@ -579,6 +601,13 @@ async function render() {
   } catch (err) {
     console.error(err);
     $app.innerHTML = `<div class="card err">Erro: ${esc(err.message)}</div><a href="#/">Voltar</a>`;
+  }
+  if (mesma) {
+    for (const d of document.querySelectorAll('details')) {
+      const t = d.querySelector(':scope > summary')?.textContent.trim();
+      if (abertos.includes(t)) d.open = true; else if (fechados.includes(t)) d.open = false;
+    }
+    window.scrollTo(0, y);
   }
   refreshSyncBadge();
 }

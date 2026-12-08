@@ -160,7 +160,7 @@ function snapshot_(req) {
   var hist = getOrCreateChild_(folder, HIST_FOLDER_NAME);
 
   var stamp = Utilities.formatDate(new Date(), Session.getScriptTimeZone(), 'yyyy-MM-dd_HH-mm');
-  var doc = DocumentApp.create('BU ' + req.bu + ' - versão ' + stamp);
+  var doc = DocumentApp.create((req.arquivo || ('BU ' + req.bu)) + ' - versão ' + stamp);
   var body = doc.getBody();
   body.appendParagraph(req.titulo || ('Ocorrência BU ' + req.bu)).setHeading(DocumentApp.ParagraphHeading.TITLE);
   body.appendParagraph('Versão gerada em ' + stamp.replace('_', ' ').replace('-', ':'));
@@ -174,18 +174,21 @@ function snapshot_(req) {
   });
   doc.saveAndClose();
   var file = DriveApp.getFileById(doc.getId());
-  var pdf = hist.createFile(file.getAs('application/pdf').setName('BU_' + req.bu + '_versao_' + stamp + '.pdf'));
+  var nome = (req.arquivo || ('BU_' + req.bu)) + '_versao_' + stamp + '.pdf';
+  var pdf = hist.createFile(file.getAs('application/pdf').setName(nome));
   file.setTrashed(true);
   return { url: pdf.getUrl(), pasta: folder.getName() };
 }
 
 function findOrCreateBuFolder_(root, bu, sugestao) {
-  var it = root.getFolders();
+  // 1º: pasta cujo nome começa com o BU; 2º: pasta que contém o BU em qualquer parte do nome.
+  var it = root.getFolders(), contem = null;
   while (it.hasNext()) {
-    var f = it.next();
-    if (f.getName().indexOf(bu) === 0) return f;
+    var f = it.next(), n = f.getName();
+    if (n.indexOf(bu) === 0) return f;
+    if (!contem && n.indexOf(bu) > 0) contem = f;
   }
-  return root.createFolder(sugestao || bu);
+  return contem || root.createFolder(sugestao || bu);
 }
 
 function getOrCreateChild_(folder, name) {

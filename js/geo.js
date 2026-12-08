@@ -95,7 +95,7 @@ export function solve(pontos, medidas, nomes = {}) {
       const declared = [1, 2, 3, 4].filter((i) => m[`ref${i}_id`] && Number.isFinite(num(m[`dist${i}_m`]))).length;
       if (refs.length < declared || refs.length < 2) { next.push(m); continue; }
       const side = (m.lado || '').startsWith('Direita') ? -1 : 1;
-      const nivel = Math.max(...refs.map((r) => pos[r.id].nivel || 0)) + 1;
+      const nivel = Math.max(...refs.slice(0, 2).map((r) => pos[r.id].nivel || 0)) + 1; // refs 3 e 4 só controlam
       const first = intersect2(refs[0].c, refs[0].r, refs[1].c, refs[1].r, side);
       const name = nomes[m.alvo_id] || 'Medida';
       if (first.error) { warnings.push(`${name}: ${first.error}`); continue; }

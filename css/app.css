@@ -73,3 +73,18 @@ table.grid td.n, table.grid th.n { text-align: right; font-variant-numeric: tabu
 svg.sketch { width: 100%; height: auto; background: var(--panel2); border-radius: var(--r); border: 1px solid var(--line); }
 .back { display: inline-block; margin: 6px 0; font-weight: 600; }
 .empty { text-align: center; color: var(--muted); padding: 30px 10px; }
+
+/* lista de locais por status */
+.statusgrp { margin: 10px 0; }
+.statusgrp > summary { list-style: none; cursor: pointer; display: flex; align-items: center; gap: 10px;
+  font-weight: 700; font-size: 17px; padding: 12px 4px; min-height: 44px; }
+.statusgrp > summary::-webkit-details-marker { display: none; }
+.statusgrp > summary .bar { width: 6px; height: 22px; border-radius: 3px; background: var(--muted); }
+.statusgrp > summary::after { content: '▾'; margin-left: auto; color: var(--muted); }
+.statusgrp:not([open]) > summary::after { content: '▸'; }
+.item.caso { border-left: 6px solid var(--muted); }
+.statusgrp.st-campo .bar { background: #ff8a3d; } .item.caso.st-campo { border-left-color: #ff8a3d; }
+.statusgrp.st-aguarda .bar { background: var(--warn); } .item.caso.st-aguarda { border-left-color: var(--warn); }
+.statusgrp.st-laudo .bar { background: var(--acc); } .item.caso.st-laudo { border-left-color: var(--acc); }
+.statusgrp.st-ok .bar { background: var(--ok); } .item.caso.st-ok { border-left-color: var(--ok); }
+.item.caso .s + .s { margin-top: 1px; }

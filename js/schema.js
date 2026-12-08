@@ -9,6 +9,7 @@ export const TABLES = {
     fields: [
       { k: 'bu', label: 'Nº do BU', type: 'text', req: true, inputmode: 'numeric' },
       { k: 'natureza', label: 'Natureza', type: 'enum', list: 'Ocorrencia|natureza', req: true },
+      { k: 'dh_fato', label: 'Data e hora do fato (aproximada)', type: 'datetime' },
       { k: 'historico_acionamento', label: 'Histórico informado no acionamento', type: 'textarea' },
       { k: 'observacoes', label: 'Observações', type: 'textarea' },
     ],
