@@ -121,3 +121,4 @@ details.group { scroll-margin-top: 76px; }
 .resultado .big { font-size: 1.6em; font-weight: 700; color: var(--acc); }
 label.chk { display: flex; gap: .6em; align-items: flex-start; padding: .45em 0; line-height: 1.35; } label.chk input { width: 1.3em; height: 1.3em; flex: none; margin-top: .1em; }
 .resultado .significado { margin: .5em 0 0; font-size: .95em; line-height: 1.4; }
+svg.croqui { display: block; width: 100%; height: auto; background: #f4f6f8; color: #1d1f22; border-radius: 8px; margin: 6px 0; }

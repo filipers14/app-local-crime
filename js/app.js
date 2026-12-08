@@ -7,6 +7,7 @@ import { FICHAS, ROTEIROS, POPS, FONTES, fichaDoTipo, roteiroDoTipo, popsDoTipo 
 import { LISTAS_PADRAO } from './listas-padrao.js';
 import * as syncer from './sync.js';
 import { solve, distances, fmt, num } from './geo.js';
+import { CROQUIS } from './croquis.js';
 import { METODOS, metodo as metodoCalc, fmtFaixa, ATRITO, ATRITO_FONTE, OUTROS_K } from './calc.js';
 
 const $app = document.getElementById('app');
@@ -371,6 +372,15 @@ async function viewConsultar(abrir) {
     <h2>POPs</h2>
     ${checks.map(([nome, itens]) => bloco(checklistKey(nome), nome + ' · check-list', `<ol class="pop">${itens.map(([n, t]) => `<li value="${esc(n)}">${esc(t)}</li>`).join('')}</ol>`)).join('')}
     ${docs(POPS)}
+    <h2>Métodos de cálculo de velocidade</h2>
+    ${METODOS.filter((m) => casa(m.titulo, m.fonte, m.formula, ...(m.requisitos || []), ...(m.limitacoes || []))).map((m) => bloco('met_' + m.id, m.titulo, `${CROQUIS[m.id] || ''}
+      ${m.significado ? `<p><b>O que o resultado representa:</b> ${esc(m.significado)}</p>` : ''}
+      <div class="formula">${esc(m.formula)}</div><p class="muted">Fonte: ${esc(m.fonte)}</p>
+      ${m.ressalva ? `<div class="card warn">${esc(m.ressalva)}</div>` : ''}
+      ${m.requisitos ? `<h3>Requisitos do local</h3><ul class="pop">${m.requisitos.map((x) => `<li>${esc(x)}</li>`).join('')}</ul>
+      <h3>Locais ideais</h3><ul class="pop">${m.ideais.map((x) => `<li>${esc(x)}</li>`).join('')}</ul>
+      <h3>Limitações</h3><ul class="pop">${m.limitacoes.map((x) => `<li>${esc(x)}</li>`).join('')}</ul>` : ''}
+      <h3>Como medir no local</h3><ul class="pop">${m.medir.map((x) => `<li>${esc(x)}</li>`).join('')}</ul>`)).join('')}
     <h2>Diligências mínimas e base legal</h2>
     ${dils.length ? bloco('dil', 'Itens do checklist do local', `<ul class="pop">${dils.map((d) => `<li>${esc(d.texto)}<div class="muted">${esc(d.base)}</div></li>`).join('')}</ul>`) : ''}
     <h2>Referências de trânsito</h2>
@@ -592,7 +602,7 @@ async function viewCalculo(rec) {
     <div class="card">${formHtml(rec, TABLES.Calculo.fields.filter((f) => ['rotulo', 'veiculo_id'].includes(f.k)))}
       <div class="field"><label>Método</label><select id="calcMetodo"><option value="">Escolha o método…</option>
       ${METODOS.map((x) => `<option value="${x.id}" ${x.id === rec.metodo ? 'selected' : ''}>${esc(x.titulo)}</option>`).join('')}</select></div></div>
-    ${m ? `<div class="card"><div class="formula">${esc(m.formula)}</div><p class="muted">Fonte: ${esc(m.fonte)}</p>${campos}</div>
+    ${m ? `${CROQUIS[m.id] ? `<details class="group" data-key="calc_croqui" open><summary>Croqui: o que medir e onde a velocidade é calculada</summary><div class="body">${CROQUIS[m.id]}</div></details>` : ''}<div class="card"><div class="formula">${esc(m.formula)}</div><p class="muted">Fonte: ${esc(m.fonte)}</p>${campos}</div>
       <div class="card resultado"><div class="muted">Resultado</div><div id="calcRes" class="big">—</div>${m.significado ? `<p class="significado"><b>O que é este número:</b> ${esc(m.significado)}</p>` : ''}<ul id="calcDet" class="pop"></ul></div>
       <details class="group" data-key="calc_texto" open><summary>Texto de metodologia para o laudo</summary><div class="body"><p id="calcTexto" class="texto"></p>
         <button class="btn sm" id="copiaTexto">Copiar texto</button></div></details>
