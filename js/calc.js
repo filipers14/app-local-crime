@@ -7,8 +7,11 @@ const kmh = (ms) => ms * 3.6;
 const ms = (k) => k / 3.6;
 const n = (v) => { if (v === '' || v === null || v === undefined) return null; const x = +String(v).replace(',', '.'); return isNaN(x) ? null : x; };
 const f1 = (x) => (x === null || !isFinite(x) ? '—' : x.toLocaleString('pt-BR', { minimumFractionDigits: 1, maximumFractionDigits: 1 }));
+const frases = (l) => l.map((x) => (/[.!?]$/.test(x) ? x : x + '.')).join(' ');
 const f2 = (x) => (x === null || !isFinite(x) ? '—' : x.toLocaleString('pt-BR', { minimumFractionDigits: 2, maximumFractionDigits: 2 }));
 
+export const FONTE_NEGRINI = 'NEGRINI NETO, O.; KLEINÜBING, R. Dinâmica dos Acidentes de Trânsito: análises, reconstruções e prevenção. 4. ed. Campinas: Millennium';
+export const FONTE_LINO_PPP = 'ALMEIDA, Lino Leite de. Método comparativo PPP x PNE para análise de atropelamentos. POLITEC, Cuiabá-MT, 2007';
 export const FONTE_LINO = 'LEITE, Lino. Manual de Perícias em Acidentes de Trânsito';
 
 // Avalia fn em todas as combinações dos extremos (min/max) das entradas em faixa.
@@ -41,7 +44,7 @@ export const METODOS = [
         for (const i of [1, 2]) {
           const d = n(q['d' + i]); if (!d) continue;
           const k = q['k' + i]; if (k === null) return null;
-          s += 2 * G * d * (k + Math.sin(rad(n(q['t' + i]) || 0)));
+          s += 2 * (n(q.g) || G) * d * (k + Math.sin(rad(n(q['t' + i]) || 0)));
         }
         return s > 0 ? kmh(Math.sqrt(s)) : null;
       });
@@ -192,6 +195,180 @@ export const METODOS = [
     calcular(p) { const m1 = n(p.m1), m2 = n(p.m2); if (!m1 || !m2) return null; return faixa(p, ['k1', 'k2'], (q) => (q.k1 * m1 + q.k2 * m2) / (m1 + m2)); },
     medir: ['Use quando, após a colisão, os veículos se deslocam juntos (acoplados) até parar. Depois use o resultado como k no método de frenagem.'],
     texto(p, r) { return `Coeficiente de atrito médio ponderado pelas massas (LEITE, cap. 9, eq. 9.10): entre ${f2(r.min)} e ${f2(r.max)}.`; },
+  },
+
+  {
+    id: 'pcqm1d',
+    titulo: 'Conservação da quantidade de movimento em linha (colisão traseira, frontal ou contra animal)',
+    fonte: `${FONTE_NEGRINI}, cap. VII, exercício 3.1 (PCQM unidimensional)`,
+    formula: 'm₁·v₁ + m₂·v₂ = m₁·u₁ + m₂·u₂  →  v₁ = (m₁·u₁ + m₂·u₂ − m₂·v₂) ÷ m₁\nVelocidades no mesmo sentido de V1 são positivas; em sentido contrário, negativas.',
+    entradas: [
+      { k: 'm1', label: 'Massa de V1 (kg), com ocupantes e carga', tipo: 'num' },
+      { k: 'm2', label: 'Massa de V2 ou do corpo atingido (kg)', tipo: 'num' },
+      { k: 'v2', label: 'Velocidade de V2 antes do impacto (km/h; 0 se parado; negativa se vinha em sentido contrário)', tipo: 'faixa', padrao: 0 },
+      { k: 'u1', label: 'Velocidade de V1 logo após o impacto (km/h; use o cálculo de frenagem pós-impacto)', tipo: 'faixa' },
+      { k: 'u2', label: 'Velocidade de V2 logo após o impacto (km/h; igual a u1 se saíram acoplados)', tipo: 'faixa' },
+    ],
+    calcular(p) {
+      const m1 = n(p.m1), m2 = n(p.m2); if (!m1 || !m2) return null;
+      return faixa(p, ['v2', 'u1', 'u2'], (q) => (q.u1 === null || q.u2 === null ? null : (m1 * q.u1 + m2 * q.u2 - m2 * (q.v2 || 0)) / m1));
+    },
+    medir: [
+      'Massas: peso em ordem de marcha do documento ou ficha técnica, mais ocupantes e carga. Registre a origem do dado.',
+      'Velocidades pós-impacto: calcule com o método de frenagem/deslizamento sobre o percurso do sítio de colisão até a posição final de cada veículo (com o k adequado: rodas travadas, rolando, tombado).',
+      'O sítio de colisão precisa estar bem definido (sulcagem, mudança brusca das marcas, fragmentos): é dele que se medem os percursos pós-impacto.',
+      'Este método vale para colisões em linha. Colisões em ângulo exigem o PCQM em duas dimensões.',
+    ],
+    texto(p, r) { return `Velocidade de V1 no instante do impacto calculada pelo Princípio da Conservação da Quantidade de Movimento (NEGRINI NETO e KLEINÜBING, cap. VII), com massas de ${f1(n(p.m1))} kg e ${f1(n(p.m2))} kg e velocidades pós-impacto obtidas pelos percursos até a imobilização: entre ${f1(r.min)} e ${f1(r.max)} km/h.`; },
+  },
+  {
+    id: 'evitabilidade',
+    titulo: 'Evitabilidade (distância de parada × distância disponível)',
+    fonte: `${FONTE_NEGRINI}, cap. VII, itens 2, 3.1 e 6 (método da cinemática reversa; tempos de reação segundo Taoka)`,
+    formula: 'Distância disponível: D = V₀·t + d_frenagem (ou medida pela visibilidade)\nDistância de parada: dp = V·t + V² ÷ (2·k·g)\nVelocidade-limite: V = k·g·(−t + √(t² + 2·D ÷ (k·g)))\nImpacto na velocidade permitida: V′ = √(2·k·g·(dp − D))',
+    entradas: [
+      { k: 'v0', label: 'Velocidade de tráfego de V1 antes da reação (km/h; resultado da frenagem)', tipo: 'faixa' },
+      { k: 'df', label: 'Frenagem de V1 antes do sítio de colisão (m)', tipo: 'm', medida: true },
+      { k: 'dd', label: 'Ou distância disponível medida (ponto de percepção ao sítio, pela visibilidade) (m)', tipo: 'm', medida: true, opcional: true },
+      { k: 'tr', label: 'Tempo de percepção e reação (s)', tipo: 'faixa', padrao: [0.75, 1.5], presets: [
+        ['Evento esperado, condições favoráveis (0,5 a 0,75 s)', 0.5, 0.75],
+        ['Esperado em condições adversas, ou inesperado em condições favoráveis (0,75 a 1,5 s)', 0.75, 1.5],
+        ['Inesperado em condições adversas (1,5 a 1,8 s)', 1.5, 1.8]] },
+      { k: 'k', label: 'Coeficiente de atrito', tipo: 'faixa' },
+      { k: 'vp', label: 'Velocidade máxima permitida ou compatível com o local (km/h)', tipo: 'num' },
+    ],
+    _g(p) { return n(p.g) || G; },
+    _disp(q) { return n(q.dd) ? n(q.dd) : (q.v0 === null ? null : ms(q.v0) * q.tr + (n(q.df) || 0)); },
+    calcular(p) {
+      const g = this._g(p);
+      return faixa(p, ['v0', 'tr', 'k'], (q) => {
+        const D = this._disp(q); if (!D || q.tr === null || !q.k) return null;
+        const a = q.k * g; return kmh(a * (-q.tr + Math.sqrt(q.tr * q.tr + (2 * D) / a)));
+      });
+    },
+    detalhe(p) {
+      const g = this._g(p), vp = n(p.vp);
+      const D = faixa(p, ['v0', 'tr'], (q) => this._disp(q));
+      const out = ['O resultado acima é a velocidade máxima com que o condutor pararia antes do sítio de colisão.'];
+      if (D) out.push(`Distância disponível (percepção → sítio): ${f1(D.min)} a ${f1(D.max)} m`);
+      if (vp) {
+        const dp = faixa(p, ['tr', 'k'], (q) => (q.k ? ms(vp) * q.tr + ms(vp) ** 2 / (2 * q.k * g) : null));
+        if (dp) out.push(`Distância de parada a ${f1(vp)} km/h: ${f1(dp.min)} a ${f1(dp.max)} m`);
+        const folga = faixa(p, ['v0', 'tr', 'k'], (q) => { const d = this._disp(q); return d && q.k ? d - (ms(vp) * q.tr + ms(vp) ** 2 / (2 * q.k * g)) : null; });
+        if (folga) {
+          const conc = folga.min >= 0 ? 'evitavel' : folga.max < 0 ? 'inevitavel' : 'indeterminado';
+          out.push(conc === 'evitavel' ? `Na velocidade de ${f1(vp)} km/h o veículo pararia antes do sítio em toda a faixa considerada: acidente EVITÁVEL nessa velocidade.`
+            : conc === 'inevitavel' ? `Mesmo a ${f1(vp)} km/h o veículo não pararia antes do sítio em toda a faixa considerada: acidente INEVITÁVEL para esse condutor nessa velocidade.`
+            : `Dentro da faixa de parâmetros, o resultado muda de evitável para inevitável: conclusão INDETERMINADA; restrinja os parâmetros ou declare a limitação.`);
+          const vi = faixa(p, ['v0', 'tr', 'k'], (q) => { const d = this._disp(q); if (!d || !q.k) return null; const x = 2 * q.k * g * ((ms(vp) * q.tr + ms(vp) ** 2 / (2 * q.k * g)) - d); return x > 0 ? kmh(Math.sqrt(x)) : 0; });
+          if (vi && vi.max > 0) out.push(`Velocidade com que atingiria o sítio trafegando a ${f1(vp)} km/h: ${f1(vi.min)} a ${f1(vi.max)} km/h.`);
+          this._conc = conc;
+        }
+      }
+      return out;
+    },
+    medir: [
+      'Ponto de percepção: quando há marca de frenagem, ele fica a V₀·t antes do início da marca (o app calcula). Sem frenagem, só é possível pela visibilidade: meça do sítio de colisão até o ponto de onde o condutor poderia ver o perigo (raio visual, obstáculos, curvas, iluminação).',
+      'Meça a frenagem anterior ao sítio de colisão separadamente da frenagem pós-impacto.',
+      'Tempo de reação (Negrini, cap. VII, item 6): até 0,75 s para evento esperado em condições favoráveis; 0,75 a 1,5 s para evento esperado em condições adversas ou inesperado em condições favoráveis; 1,5 s ou mais para evento inesperado em condições adversas (Taoka admite cerca de 1,8 s).',
+      'Registre as condições de visibilidade e iluminação no horário do fato para justificar a faixa de tempo de reação.',
+      'Velocidade permitida: placa no trecho ou limite do CTB, art. 61, para a via sem sinalização.',
+    ],
+    texto(p, r) {
+      const det = this.detalhe(p);
+      return `Análise de evitabilidade pelo método da cinemática reversa (NEGRINI NETO e KLEINÜBING, cap. VII), com tempo de percepção e reação entre ${f2(n(p.tr_min))} e ${f2(n(p.tr_max))} s e coeficiente de atrito entre ${f2(n(p.k_min))} e ${f2(n(p.k_max))}. ${frases(det.slice(1))} A velocidade máxima com que o condutor conseguiria parar antes do sítio de colisão está entre ${f1(r.min)} e ${f1(r.max)} km/h.`;
+    },
+  },
+  {
+    id: 'parabrisa',
+    titulo: 'Atropelamento: velocidade pelo rompimento do para-brisa',
+    fonte: `${FONTE_LINO}, cap. 17, eq. 17.2`,
+    formula: 'V = √( 2·R·A·d ÷ m )   R em N/cm², A = π·r² em cm², d (afundamento) em m, m em kg\nÉ a parcela de velocidade gasta para romper o vidro: velocidade mínima no impacto.',
+    entradas: [
+      { k: 'm', label: 'Massa do veículo atropelador (kg)', tipo: 'num' },
+      { k: 'diam', label: 'Diâmetro da área de quebramento do para-brisa (cm)', tipo: 'faixa' },
+      { k: 'afund', label: 'Afundamento médio do para-brisa (cm)', tipo: 'faixa' },
+      { k: 'R', label: 'Resistência à compressão do vidro (kgf/cm², dado do fabricante)', tipo: 'faixa' },
+    ],
+    calcular(p) {
+      const m = n(p.m); if (!m) return null;
+      return faixa(p, ['diam', 'afund', 'R'], (q) => (q.diam && q.afund && q.R ? kmh(Math.sqrt((2 * q.R * 9.8 * Math.PI * (q.diam / 2) ** 2 * (q.afund / 100)) / m)) : null));
+    },
+    medir: [
+      'Meça o diâmetro da região de quebramento (a "teia" em torno do ponto de impacto) em duas direções e use a faixa entre elas.',
+      'Meça o afundamento no centro da região: régua apoiada nas bordas íntegras do vidro e trena até o ponto mais fundo, por dentro ou por fora.',
+      'Fotografe com escala, de frente e de perfil.',
+      'A resistência à compressão do vidro depende do fabricante: registre marca e gravação do vidro (canto inferior) para obter o dado. O livro usa 245 a 250 kgf/cm² nos exemplos.',
+      'O resultado é só a parcela gasta no rompimento: é uma velocidade mínima de impacto.',
+    ],
+    texto(p, r) { return `Velocidade mínima de impacto estimada pela energia necessária ao rompimento do para-brisa (LEITE, cap. 17), considerando massa de ${f1(n(p.m))} kg, quebramento com diâmetro entre ${f1(n(p.diam_min))} e ${f1(n(p.diam_max ?? p.diam_min))} cm, afundamento entre ${f1(n(p.afund_min))} e ${f1(n(p.afund_max ?? p.afund_min))} cm e resistência do vidro entre ${f1(n(p.R_min))} e ${f1(n(p.R_max ?? p.R_min))} kgf/cm²: entre ${f1(r.min)} e ${f1(r.max)} km/h.`; },
+  },
+  {
+    id: 'atropelamento',
+    titulo: 'Atropelamento: causa determinante (método PPP × PNE)',
+    fonte: `${FONTE_LINO_PPP}; exercícios compilados de ARAGÃO, R. F. Acidentes de Trânsito: aspectos técnicos e jurídicos; velocidades de pedestre de Casteel e Moss`,
+    formula: 'Tempo base: tb = travessia ÷ V pedestre   Velocidade no impacto: Vic = √(Vt² − 2·k·g·df)\nTempo de frenagem antes do sítio: tf = (Vt − Vic) ÷ (k·g)   tr = tb − tf\nPPP = df + Vt·tr (tr ≥ 0)  ou  df − (Vt·|tr| − ½·k·g·tr²) (tr < 0)\nPNE = V·tp + V² ÷ (2·k·g)   PNEc com a menor entre Vt e a de placa; PNEv com Vt',
+    entradas: [
+      { k: 'xp', label: 'Travessia do pedestre: do bordo da pista até o sítio de colisão (m)', tipo: 'm', medida: true },
+      { k: 'vped', label: 'Velocidade do pedestre (m/s)', tipo: 'faixa', padrao: [1.75, 2.0], presets: [
+        ['5 a 9 anos (2,42 m/s)', 2.42, 2.42], ['10 a 14 anos (2,11)', 2.11, 2.11], ['15 a 19 anos (2,08)', 2.08, 2.08], ['20 a 24 anos (1,86)', 1.86, 1.86],
+        ['25 a 34 anos (1,97)', 1.97, 1.97], ['35 a 44 anos (1,94)', 1.94, 1.94], ['45 a 54 anos (1,75)', 1.75, 1.75], ['55 a 64 anos (1,67)', 1.67, 1.67],
+        ['Acima de 65 anos (1,47)', 1.47, 1.47], ['Idade desconhecida: média masculina (2,00)', 2.0, 2.0], ['Idade desconhecida: média feminina (1,75)', 1.75, 1.75], ['Idade e sexo desconhecidos (1,75 a 2,00)', 1.75, 2.0]] },
+      { k: 'vt', label: 'Velocidade total do veículo antes da frenagem (km/h; resultado do cálculo de frenagem)', tipo: 'faixa' },
+      { k: 'df', label: 'Frenagem anterior ao sítio de colisão (m; 0 se não houve)', tipo: 'm', medida: true, padrao: 0 },
+      { k: 'k', label: 'Coeficiente de atrito', tipo: 'faixa' },
+      { k: 'tp', label: 'Tempo de percepção e reação (s)', tipo: 'faixa', padrao: [1.0, 1.0], presets: [
+        ['Dia, sem interferências (1,0 s)', 1.0, 1.0], ['Noite, ou chuva de dia (1,5 s)', 1.5, 1.5], ['Faixa entre os dois (1,0 a 1,5 s)', 1.0, 1.5]] },
+      { k: 'vp', label: 'Velocidade de placa ou da via (km/h)', tipo: 'num' },
+    ],
+    _g(p) { return n(p.g) || G; },
+    _ponto(q, g) {
+      const vt = ms(q.vt), df = n(q.df) || 0, a = q.k * g, xp = n(q.xp);
+      if (!vt || !a || !xp || !q.vped) return null;
+      const v2 = vt * vt - 2 * a * df; if (v2 < 0) return null;
+      const vic = Math.sqrt(v2), tb = xp / q.vped, tf = (vt - vic) / a, tr = tb - tf;
+      const ppp = tr >= 0 ? df + vt * tr : df - (vt * -tr - 0.5 * a * tr * tr);
+      const pne = (v) => v * q.tp + (v * v) / (2 * a);
+      const vp = n(q.vp) ? ms(n(q.vp)) : vt;
+      return { vic, tb, tf, tr, ppp, pnec: pne(Math.min(vt, vp)), pnev: pne(vt) };
+    },
+    _faixa(p, campo) { const g = this._g(p); return faixa(p, ['vped', 'vt', 'k', 'tp'], (q) => { const r = this._ponto(q, g); return r ? r[campo] : null; }); },
+    calcular(p) { const r = this._faixa(p, 'vic'); return r && { min: kmh(r.min), max: kmh(r.max) }; },
+    detalhe(p) {
+      const F = (c) => this._faixa(p, c), ppp = F('ppp'), pnec = F('pnec'), pnev = F('pnev'), tb = F('tb');
+      if (!ppp || !pnec) return [];
+      const fx = (r, u) => (Math.abs(r.max - r.min) < 0.05 ? `${f1(r.min)} ${u}` : `${f1(r.min)} a ${f1(r.max)} ${u}`);
+      const out = ['O resultado acima é a velocidade do veículo no instante do atropelamento.',
+        `Tempo base (travessia do pedestre): ${fx(tb, 's')}`,
+        `PPP (onde o veículo estava quando o pedestre entrou na pista): ${fx(ppp, 'm')} antes do sítio de colisão`,
+        `PNEc (não escapada na velocidade de comparação): ${fx(pnec, 'm')}`,
+        `PNEv (não escapada na velocidade real): ${fx(pnev, 'm')}`];
+      const dif = (a, b) => faixa(p, ['vped', 'vt', 'k', 'tp'], (q) => { const r = this._ponto(q, this._g(p)); return r ? r[a] - r[b] : null; });
+      const d1 = dif('ppp', 'pnec');
+      if (d1.max < 0) out.push('PPP menor que o PNEc em toda a faixa: o condutor não conseguiria parar nem na velocidade de comparação. Causa determinante pelo método: ENTRADA INOPINADA DO PEDESTRE.');
+      else if (d1.min < 0) out.push('A comparação PPP × PNEc muda de sinal dentro da faixa: conclusão INDETERMINADA. Restrinja os parâmetros ou declare a limitação.');
+      else {
+        out.push('PPP maior ou igual ao PNEc em toda a faixa: o condutor tinha condições de perceber, reagir e parar. Causa atribuída ao condutor.');
+        const vt = n(p.vt_min), vp = n(p.vp); const d2 = dif('pnev', 'ppp');
+        if (vp && vt > vp && d2.min > 0) out.push('Velocidade real acima da de placa e PNEv maior que o PPP: causa determinante VELOCIDADE EXCESSIVA.');
+        else if (vp && vt > vp && d2.max > 0) out.push('PNEv × PPP muda de sinal dentro da faixa: não é possível afirmar se a velocidade excessiva foi determinante.');
+        else out.push((n(p.df) || 0) > 0 ? 'Velocidade excessiva descartada como determinante e houve reação materializada (frenagem): causa determinante PERCEPÇÃO/REAÇÃO TARDIA do condutor.' : 'Velocidade excessiva descartada como determinante e não houve reação materializada: causa determinante AUSÊNCIA DE REAÇÃO do condutor.');
+      }
+      return out;
+    },
+    medir: [
+      'Sítio de colisão: fragmentos, calçado, marcas de arrasto do pedestre, mudança nas marcas de frenagem. Ele define tudo o mais.',
+      'Travessia do pedestre: do meio-fio (ou linha de bordo, ou limite do acostamento, ou limite da pista não pavimentada) até o sítio de colisão, perpendicular à via.',
+      'Sentido da travessia: lesões, sede do impacto no veículo, sentido de projeção do corpo e testemunhas.',
+      'Idade e sexo do pedestre: do BU ou do IML, para escolher a velocidade de caminhada (Casteel e Moss). Se houver indício de que corria, registre: a tabela é para passo normal.',
+      'Frenagem: meça separadamente o trecho antes e depois do sítio de colisão. A velocidade total vem do método de frenagem com o comprimento total.',
+      'Visibilidade e iluminação no horário do fato, para justificar o tempo de percepção e reação.',
+      'Velocidade de placa no trecho (fotografe a placa) ou limite do CTB, art. 61.',
+    ],
+    texto(p, r) {
+      const det = this.detalhe(p);
+      return `Análise do atropelamento pelo método comparativo PPP × PNE (ALMEIDA, 2007), com travessia do pedestre de ${f2(n(p.xp))} m a ${f2(n(p.vped_min))}–${f2(n(p.vped_max ?? p.vped_min))} m/s (Casteel e Moss), velocidade total do veículo de ${f1(n(p.vt_min))}–${f1(n(p.vt_max ?? p.vt_min))} km/h, frenagem anterior ao sítio de colisão de ${f2(n(p.df) || 0)} m, coeficiente de atrito ${f2(n(p.k_min))}–${f2(n(p.k_max ?? p.k_min))} e tempo de percepção e reação ${f2(n(p.tp_min))}–${f2(n(p.tp_max ?? p.tp_min))} s. Velocidade no instante do atropelamento: ${f1(r.min)} a ${f1(r.max)} km/h. ${frases(det.slice(1))}`;
+    },
   },
 ];
 
