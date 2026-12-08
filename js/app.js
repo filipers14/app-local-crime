@@ -1,0 +1,597 @@
+import * as db from './db.js';
+import { TABLES, LOCAL_LISTS, isTransito } from './schema.js';
+import { LISTAS_PADRAO } from './listas-padrao.js';
+import * as syncer from './sync.js';
+import { solve, distances, fmt, num } from './geo.js';
+
+const $app = document.getElementById('app');
+const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const CHIP_LIMIT = 25;
+let LISTAS = LISTAS_PADRAO;
+let shown = {};          // registros exibidos na tela atual, por id
+let saveTimers = {};
+
+// ---------- utilidades ----------
+function toast(msg, ms = 3000) {
+  const t = document.getElementById('toast');
+  t.textContent = msg; t.hidden = false;
+  clearTimeout(toast._t); toast._t = setTimeout(() => { t.hidden = true; }, ms);
+}
+function go(hash) { location.hash = hash; }
+function opts(list) { return LISTAS[list] || LISTAS_PADRAO[list] || []; }
+function brDate(iso) {
+  if (!iso) return '';
+  const m = String(iso).match(/^(\d{4})-(\d{2})-(\d{2})[T ](\d{2}):(\d{2})/);
+  return m ? `${m[3]}/${m[2]}/${m[1]} ${m[4]}:${m[5]}` : iso;
+}
+function localNow() {
+  const d = new Date(); const p = (n) => String(n).padStart(2, '0');
+  return `${d.getFullYear()}-${p(d.getMonth() + 1)}-${p(d.getDate())}T${p(d.getHours())}:${p(d.getMinutes())}`;
+}
+function nextLabel(table, siblings) {
+  const t = TABLES[table];
+  if (table === 'PontoRef') {
+    const used = new Set(siblings.map((s) => s.rotulo));
+    for (let i = 0; i < 26; i++) { const l = 'PR-' + String.fromCharCode(65 + i); if (!used.has(l)) return l; }
+    return 'PR-' + (siblings.length + 1);
+  }
+  if (!t.prefix) return '';
+  const used = new Set(siblings.map((s) => s.rotulo));
+  let i = siblings.length + 1;
+  while (used.has(t.prefix + i)) i++;
+  return t.prefix + i;
+}
+function semAcento(s) { return String(s || '').normalize('NFD').replace(/[̀-ͯ]/g, '').toUpperCase(); }
+function pastaSugerida(oc, local) {
+  const nat = semAcento(oc.natureza || '').split(/[ /]/)[0] || 'OCORRENCIA';
+  return [oc.bu, semAcento(local && local.municipio), nat].filter(Boolean).join('_');
+}
+
+// ---------- campos ----------
+function fieldHtml(rec, f) {
+  const v = rec[f.k];
+  const id = `f_${rec.id}_${f.k}`;
+  const attrs = `data-id="${rec.id}" data-k="${f.k}" data-type="${f.type}"`;
+  let input = '';
+  switch (f.type) {
+    case 'textarea':
+      input = `<textarea id="${id}" ${attrs} placeholder="Texto livre; pode usar o ditado do teclado">${esc(v)}</textarea>`;
+      break;
+    case 'number':
+      input = `<input id="${id}" ${attrs} type="text" inputmode="decimal" value="${esc(v)}">`;
+      break;
+    case 'datetime':
+      input = `<div class="inline"><input id="${id}" ${attrs} type="datetime-local" value="${esc(v)}">
+        <button class="btn small" data-act="now" data-for="${id}">Agora</button></div>`;
+      break;
+    case 'gps': {
+      const link = v ? `<a href="https://maps.google.com/?q=${encodeURIComponent(v)}" target="_blank" rel="noopener">abrir no mapa</a>` : '';
+      input = `<div class="inline"><input id="${id}" ${attrs} type="text" value="${esc(v)}" placeholder="lat, long">
+        <button class="btn small" data-act="gps" data-for="${id}">GPS</button></div><div class="help">${link}</div>`;
+      break;
+    }
+    case 'enum': case 'enumlist': {
+      const list = opts(f.list);
+      const sel = f.type === 'enumlist' ? (Array.isArray(v) ? v : []) : [v];
+      if (f.type === 'enum' && list.length > CHIP_LIMIT) {
+        const dl = `dl_${f.list.replace(/\W/g, '_')}`;
+        input = `<input id="${id}" ${attrs} type="text" list="${dl}" value="${esc(v)}" placeholder="Digite para buscar">
+          <datalist id="${dl}">${list.map((o) => `<option value="${esc(o)}">`).join('')}</datalist>`;
+      } else {
+        const extra = sel.filter((s) => s && !list.includes(s)); // valor antigo fora da lista
+        input = `<div class="chips">${list.concat(extra).map((o) =>
+          `<button type="button" class="chip ${sel.includes(o) ? 'on' : ''}" ${attrs} data-val="${esc(o)}">${esc(o)}</button>`).join('')}</div>`;
+      }
+      break;
+    }
+    case 'ref':
+      input = `<select id="${id}" ${attrs}><option value="">—</option>${(rec.__refopts?.[f.k] || []).map(([val, lab]) =>
+        `<option value="${esc(val)}" ${val === v ? 'selected' : ''}>${esc(lab)}</option>`).join('')}</select>`;
+      break;
+    default:
+      input = `<input id="${id}" ${attrs} type="text" ${f.inputmode ? `inputmode="${f.inputmode}"` : ''} value="${esc(v)}">`;
+  }
+  return `<div class="field"><label for="${id}">${esc(f.label)}${f.req ? ' *' : ''}</label>${input}${f.help ? `<div class="help">${esc(f.help)}</div>` : ''}</div>`;
+}
+
+function formHtml(rec, fields) {
+  shown[rec.id] = rec;
+  return fields.map((f) => fieldHtml(rec, f)).join('');
+}
+
+function groupedForm(rec, table, openFirst = true) {
+  const groups = [];
+  for (const f of TABLES[table].fields) {
+    const g = f.group || TABLES[table].label;
+    let grp = groups.find((x) => x.name === g);
+    if (!grp) { grp = { name: g, fields: [] }; groups.push(grp); }
+    grp.fields.push(f);
+  }
+  shown[rec.id] = rec;
+  return groups.map((g, i) => `<details class="group" ${openFirst && i < 2 ? 'open' : ''}>
+    <summary>${esc(g.name)}</summary><div class="body">${g.fields.map((f) => fieldHtml(rec, f)).join('')}</div></details>`).join('');
+}
+
+function queueSave(rec) {
+  clearTimeout(saveTimers[rec.id]);
+  saveTimers[rec.id] = setTimeout(async () => {
+    const clean = { ...rec }; delete clean.__refopts;
+    await db.save(clean);
+    rec.updated_at = clean.updated_at; rec.created_at = clean.created_at;
+    refreshSyncBadge(); scheduleAutoSync();
+  }, 350);
+}
+
+async function flushSaves() {
+  const ids = Object.keys(saveTimers);
+  for (const id of ids) {
+    clearTimeout(saveTimers[id]);
+    const rec = shown[id];
+    if (rec) { const c = { ...rec }; delete c.__refopts; await db.save(c); }
+  }
+  saveTimers = {};
+}
+
+function setValue(el, value) {
+  const rec = shown[el.dataset.id];
+  if (!rec) return;
+  rec[el.dataset.k] = value;
+  queueSave(rec);
+  if (rec._table === 'Medida' && el.dataset.k === 'metodo') flushSaves().then(render);
+  if (rec._table === 'Ocorrencia' && el.dataset.k === 'bu') checkBu(rec);
+}
+
+document.addEventListener('input', (e) => {
+  const el = e.target;
+  if (!el.dataset || !el.dataset.k) return;
+  if (['text', 'textarea', 'number', 'gps', 'enum', 'datetime'].includes(el.dataset.type)) setValue(el, el.value);
+});
+document.addEventListener('change', (e) => {
+  const el = e.target;
+  if (el.dataset && el.dataset.k && el.dataset.type === 'ref') setValue(el, el.value);
+});
+document.addEventListener('click', async (e) => {
+  const chip = e.target.closest('.chip');
+  if (chip && chip.dataset.k) {
+    const rec = shown[chip.dataset.id];
+    const val = chip.dataset.val;
+    if (chip.dataset.type === 'enumlist') {
+      const arr = Array.isArray(rec[chip.dataset.k]) ? rec[chip.dataset.k].slice() : [];
+      const i = arr.indexOf(val);
+      if (i >= 0) arr.splice(i, 1); else arr.push(val);
+      chip.classList.toggle('on');
+      setValue(chip, arr);
+    } else {
+      const on = chip.classList.contains('on');
+      chip.parentElement.querySelectorAll('.chip').forEach((c) => c.classList.remove('on'));
+      if (!on) chip.classList.add('on');
+      setValue(chip, on ? '' : val);
+    }
+    return;
+  }
+  const act = e.target.closest('[data-act]');
+  if (!act) return;
+  e.preventDefault();
+  const a = act.dataset.act;
+  if (a === 'now') {
+    const inp = document.getElementById(act.dataset.for);
+    inp.value = localNow(); setValue(inp, inp.value);
+  } else if (a === 'gps') {
+    const inp = document.getElementById(act.dataset.for);
+    if (!navigator.geolocation) return toast('GPS indisponível neste aparelho.');
+    toast('Obtendo posição…', 8000);
+    navigator.geolocation.getCurrentPosition((p) => {
+      inp.value = `${p.coords.latitude.toFixed(6)}, ${p.coords.longitude.toFixed(6)}`;
+      setValue(inp, inp.value);
+      toast(`Posição registrada (precisão de ±${Math.round(p.coords.accuracy)} m).`);
+    }, (err) => toast('Não foi possível obter o GPS: ' + err.message), { enableHighAccuracy: true, timeout: 30000, maximumAge: 0 });
+  } else if (actions[a]) {
+    await actions[a](act.dataset);
+  }
+});
+
+// ---------- ações ----------
+const actions = {
+  async novaOcorrencia() {
+    const oc = await db.create('Ocorrencia', { bu: '', natureza: '' });
+    await db.create('Local', { ocorrencia_id: oc.id, rotulo: 'L1', status: 'Em exame no local' });
+    go(`#/oc/${oc.id}`);
+  },
+  async novoLocal({ oc }) {
+    await flushSaves();
+    const irmaos = await db.children('Local', 'ocorrencia_id', oc);
+    const l = await db.create('Local', { ocorrencia_id: oc, rotulo: nextLabel('Local', irmaos), status: 'Em exame no local' });
+    go(`#/local/${l.id}`);
+  },
+  async novoItem({ table, local }) {
+    await flushSaves();
+    const irmaos = await db.children(table, 'local_id', local);
+    const fields = { local_id: local };
+    if (TABLES[table].prefix) fields.rotulo = nextLabel(table, irmaos);
+    if (table === 'PontoRef') fields.papel = irmaos.length === 0 ? 'Origem (PR-A)' : irmaos.length === 1 ? 'Eixo (PR-B)' : 'Controle';
+    if (table === 'Medida') fields.metodo = 'Trilateração';
+    const r = await db.create(table, fields);
+    go(`#/rec/${table}/${r.id}`);
+  },
+  async excluir({ id, volta }) {
+    const rec = await db.get(id);
+    if (!rec) return;
+    if (!confirm(`Excluir ${TABLES[rec._table].label.toLowerCase()} ${rec.rotulo || rec.bu || ''}?`)) return;
+    await db.softDelete(rec);
+    refreshSyncBadge(); scheduleAutoSync();
+    go(volta || '#/');
+  },
+  async criarVersao({ oc }) {
+    await flushSaves();
+    try {
+      toast('Sincronizando antes de gerar a versão…', 10000);
+      await syncer.sync(setSyncText);
+      const payload = await montarVersao(oc);
+      toast('Gerando PDF…', 20000);
+      const r = await syncer.snapshot(payload);
+      toast(`Versão salva em ${r.pasta}/HISTORICO DE ATUALIZACOES.`, 6000);
+    } catch (err) { toast('Não foi possível criar a versão: ' + err.message, 6000); }
+    refreshSyncBadge();
+  },
+  async salvarConfig() {
+    const url = document.getElementById('cfgUrl').value.trim();
+    const token = document.getElementById('cfgToken').value.trim();
+    await db.setMeta('script_url', url); await db.setMeta('script_token', token);
+    try { await syncer.test(); toast('Conexão com a planilha OK.'); await doSync(); } catch (err) { toast('Falha: ' + err.message, 6000); }
+  },
+  async exportar() {
+    const data = { app: 'local-crime', exportado_em: new Date().toISOString(), registros: await db.everything() };
+    const blob = new Blob([JSON.stringify(data, null, 1)], { type: 'application/json' });
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(blob); a.download = `backup_local_crime_${localNow().replace(/[:T]/g, '-')}.json`;
+    a.click();
+  },
+  async importar() {
+    const inp = document.createElement('input'); inp.type = 'file'; inp.accept = 'application/json';
+    inp.onchange = async () => {
+      const data = JSON.parse(await inp.files[0].text());
+      let n = 0;
+      for (const r of data.registros || []) { if (r.id && r._table && TABLES[r._table]) { await db.save(r); n++; } }
+      toast(`${n} registros importados.`); render();
+    };
+    inp.click();
+  },
+  async tema() {
+    const light = !document.documentElement.classList.contains('light');
+    document.documentElement.classList.toggle('light', light);
+    await db.setMeta('tema', light ? 'light' : 'dark');
+  },
+};
+
+// ---------- telas ----------
+async function viewHome() {
+  const q = (sessionStorage.getItem('busca') || '').trim();
+  let ocs = await db.all('Ocorrencia');
+  const locais = await db.all('Local');
+  ocs.sort((a, b) => String(b.created_at).localeCompare(String(a.created_at)));
+  if (q) ocs = ocs.filter((o) => String(o.bu).includes(q));
+  const items = ocs.map((o) => {
+    const ls = locais.filter((l) => l.ocorrencia_id === o.id);
+    const st = ls.map((l) => l.status).filter(Boolean)[0] || '';
+    const mun = ls.map((l) => l.municipio).filter(Boolean)[0] || '';
+    return `<a class="item" href="#/oc/${o.id}"><div class="row"><div class="grow">
+      <div class="t">BU ${esc(o.bu || '(sem número)')}</div>
+      <div class="s">${esc([o.natureza, mun].filter(Boolean).join(' · '))}</div></div>
+      <span class="pill">${esc(st)}</span>${o._dirty ? '<span class="pill dirty">pendente</span>' : ''}</div></a>`;
+  }).join('');
+  $app.innerHTML = `
+    <nav class="tabs"><a href="#/" class="on">Registrar</a><a href="#/consultar">Consultar</a></nav>
+    <input type="search" id="busca" placeholder="Buscar pelo nº do BU" value="${esc(q)}" inputmode="numeric">
+    ${items || '<div class="empty">Nenhuma ocorrência registrada.<br>Toque em “+ Nova ocorrência”.</div>'}
+    <p class="muted" style="text-align:center;margin-top:24px"><a href="#/config">Configurações e backup</a></p>
+    <button class="btn primary fab" data-act="novaOcorrencia">+ Nova ocorrência</button>`;
+  const b = document.getElementById('busca');
+  b.addEventListener('input', () => { sessionStorage.setItem('busca', b.value); clearTimeout(b._t); b._t = setTimeout(viewHome, 300); });
+  if (q) { b.focus(); b.setSelectionRange(q.length, q.length); }
+}
+
+async function viewConsultar() {
+  $app.innerHTML = `<nav class="tabs"><a href="#/">Registrar</a><a href="#/consultar" class="on">Consultar</a></nav>
+    <div class="card"><b>Em construção (fase 2).</b><p class="muted">Aqui ficarão os roteiros de busca por natureza, os check-lists do POP SENASP,
+    as fichas de vestígios e as referências de trânsito, todos disponíveis sem internet.</p></div>`;
+}
+
+async function checkBu(oc) {
+  const el = document.getElementById('buAviso');
+  if (!el) return;
+  const outras = (await db.all('Ocorrencia')).filter((o) => o.id !== oc.id && String(o.bu).trim() && String(o.bu).trim() === String(oc.bu).trim());
+  el.innerHTML = outras.length ? `<span class="warn">Já existe ocorrência com este BU. <a href="#/oc/${outras[0].id}">Abrir a existente</a> e adicionar um local nela.</span>` : '';
+}
+
+async function viewOcorrencia(id) {
+  const oc = await db.get(id);
+  if (!oc || oc.deleted === '1') return go('#/');
+  const locais = (await db.children('Local', 'ocorrencia_id', id)).sort((a, b) => String(a.rotulo).localeCompare(String(b.rotulo)));
+  $app.innerHTML = `<a class="back" href="#/">← Ocorrências</a>
+    <h1>BU ${esc(oc.bu || '(novo)')}</h1>
+    <div class="card">${formHtml(oc, TABLES.Ocorrencia.fields)}<div id="buAviso"></div></div>
+    <h2>Locais</h2>
+    ${locais.map((l) => `<a class="item" href="#/local/${l.id}"><div class="t">${esc(l.rotulo || 'Local')} · ${esc(l.tipo_local || 'tipo não informado')}</div>
+      <div class="s">${esc([l.endereco, l.municipio, l.status].filter(Boolean).join(' · '))}</div></a>`).join('')}
+    <button class="btn block" data-act="novoLocal" data-oc="${id}">+ Adicionar local</button>
+    <h2>Pasta das fotos no Drive</h2>
+    <p class="muted">Sugestão: OCORRÊNCIAS / <b>${esc(pastaSugerida(oc, locais[0]))}</b></p>
+    <button class="btn block" data-act="criarVersao" data-oc="${id}">Criar versão (PDF no histórico)</button>
+    <button class="btn block danger" data-act="excluir" data-id="${id}" data-volta="#/">Excluir ocorrência</button>`;
+  if (!oc.bu) document.querySelector('[data-k="bu"]').focus();
+  checkBu(oc);
+}
+
+function refOptions(table, siblingsByTable) {
+  if (table === 'ALVO') {
+    const out = [];
+    for (const t of ['Vestigio', 'Veiculo', 'Envolvido', 'PontoRef']) {
+      for (const r of siblingsByTable[t] || []) {
+        if (t === 'PontoRef' && /^(Origem|Eixo)/.test(r.papel || '')) continue;
+        out.push([r.id, `${r.rotulo || ''} · ${r.tipo || r.especie || r.papel || TABLES[t].label}`]);
+      }
+    }
+    return out;
+  }
+  return (siblingsByTable[table] || []).map((r) => [r.id, `${r.rotulo || ''} ${r.tipo || r.especie || r.papel || r.descricao || ''}`.trim()]);
+}
+
+async function loadLocalCtx(localId) {
+  const local = await db.get(localId);
+  if (!local) return null;
+  const oc = await db.get(local.ocorrencia_id);
+  const sib = {};
+  for (const t of ['Preservacao', 'CompTransito', ...LOCAL_LISTS]) {
+    sib[t] = (await db.children(t, 'local_id', localId)).sort((a, b) =>
+      String(a.rotulo || a.created_at).localeCompare(String(b.rotulo || b.created_at), 'pt', { numeric: true }));
+  }
+  const nomes = {};
+  for (const t of ['Vestigio', 'Veiculo', 'Envolvido', 'PontoRef']) for (const r of sib[t]) nomes[r.id] = r.rotulo || TABLES[t].label;
+  return { local, oc, sib, nomes };
+}
+
+function resumoItem(table, r, ctx) {
+  switch (table) {
+    case 'Veiculo': return [r.especie, r.marca_modelo, r.placa].filter(Boolean).join(' · ');
+    case 'Envolvido': return [r.papel, r.nome, r.sexo].filter(Boolean).join(' · ');
+    case 'Vestigio': return [r.tipo, r.descricao].filter(Boolean).join(' · ');
+    case 'PontoRef': return [r.papel, r.descricao].filter(Boolean).join(' · ');
+    case 'Relato': return [r.fonte, r.relato].filter(Boolean).join(' · ');
+    case 'Medida': {
+      const alvo = ctx.nomes[r.alvo_id] || r.descricao || '?';
+      if (r.metodo === 'Trilateração') {
+        const parts = [1, 2, 3, 4].filter((i) => r[`ref${i}_id`]).map((i) => `${ctx.nomes[r[`ref${i}_id`]] || '?'} ${r[`dist${i}_m`] || '?'} m`);
+        return `${alvo} ← ${parts.join(' / ')}`;
+      }
+      if (r.metodo === 'Cartesiano') return `${alvo}: X ${r.x_m || '?'} · Y ${r.y_m || '?'}`;
+      return `${r.descricao || 'Medida'}: ${r.valor_m || '?'} m`;
+    }
+    default: return '';
+  }
+}
+
+async function viewLocal(id) {
+  const ctx = await loadLocalCtx(id);
+  if (!ctx || ctx.local.deleted === '1') return go('#/');
+  const { local, oc, sib } = ctx;
+  const pres = sib.Preservacao[0] || { id: db.uuid(), _table: 'Preservacao', local_id: id, deleted: '0' };
+  const tran = sib.CompTransito[0] || { id: db.uuid(), _table: 'CompTransito', local_id: id, deleted: '0' };
+  const transito = isTransito(oc, local);
+  const listas = LOCAL_LISTS.map((t) => `
+    <h2>${esc(TABLES[t].plural || TABLES[t].label)} <span class="pill">${sib[t].length}</span></h2>
+    ${sib[t].map((r) => `<a class="item" href="#/rec/${t}/${r.id}"><div class="t">${esc(r.rotulo || r.metodo || r.fonte || TABLES[t].label)}</div>
+      <div class="s">${esc(resumoItem(t, r, ctx))}</div></a>`).join('')}
+    <button class="btn block" data-act="novoItem" data-table="${t}" data-local="${id}">+ ${esc(TABLES[t].label)}</button>
+    ${t === 'Medida' ? `<a class="btn block primary" href="#/medidas/${id}">Ver posições e distâncias calculadas</a>` : ''}`).join('');
+  $app.innerHTML = `<a class="back" href="#/oc/${oc.id}">← BU ${esc(oc.bu)}</a>
+    <h1>${esc(local.rotulo || 'Local')} · BU ${esc(oc.bu)}</h1>
+    <p class="muted">${esc(oc.natureza || '')}</p>
+    ${groupedForm(local, 'Local')}
+    <details class="group"><summary>Isolamento e preservação</summary><div class="body">${formHtml(pres, TABLES.Preservacao.fields)}</div></details>
+    ${transito ? `<details class="group"><summary>Via e sinalização (trânsito)</summary><div class="body">${formHtml(tran, TABLES.CompTransito.fields)}</div></details>` : ''}
+    ${listas}
+    <h2>Encerramento</h2>
+    <button class="btn block" data-act="criarVersao" data-oc="${oc.id}">Criar versão (PDF no histórico)</button>
+    <button class="btn block danger" data-act="excluir" data-id="${id}" data-volta="#/oc/${oc.id}">Excluir este local</button>`;
+}
+
+async function viewRec(table, id) {
+  const rec = await db.get(id);
+  if (!rec || rec.deleted === '1') return go('#/');
+  const ctx = await loadLocalCtx(rec.local_id);
+  const back = `#/local/${rec.local_id}`;
+  let fields = TABLES[table].fields;
+  rec.__refopts = {};
+  for (const f of fields) if (f.type === 'ref') rec.__refopts[f.k] = refOptions(f.ref, ctx.sib).filter(([v]) => v !== rec.id);
+  if (table === 'Medida') {
+    const m = { 'Trilateração': 'tri', Cartesiano: 'xy', Avulsa: 'avulsa' }[rec.metodo] || 'tri';
+    fields = fields.filter((f) => !f.show || f.show === m);
+    if (m === 'avulsa') fields = fields.filter((f) => f.k !== 'alvo_id');
+  }
+  const titulo = rec.rotulo || TABLES[table].label;
+  $app.innerHTML = `<a class="back" href="${back}">← ${esc(ctx.local.rotulo)} · BU ${esc(ctx.oc.bu)}</a>
+    <h1>${esc(titulo)}</h1>
+    ${table === 'Medida' ? '<p class="muted">Lado: olhando de Ref1 para Ref2, o ponto medido está à esquerda ou à direita.</p>' : ''}
+    <div class="card">${formHtml(rec, fields)}</div>
+    <a class="btn block primary" href="${back}">Concluir</a>
+    <button class="btn block danger" data-act="excluir" data-id="${id}" data-volta="${back}">Excluir</button>`;
+}
+
+async function viewMedidas(localId) {
+  const ctx = await loadLocalCtx(localId);
+  if (!ctx) return go('#/');
+  const { pos, warnings } = solve(ctx.sib.PontoRef, ctx.sib.Medida, ctx.nomes);
+  const ids = Object.keys(pos);
+  const avulsas = ctx.sib.Medida.filter((m) => m.metodo === 'Avulsa');
+  const dists = distances(pos, ctx.nomes);
+  // esboço em escala
+  let svg = '';
+  if (ids.length) {
+    const xs = ids.map((i) => pos[i].x), ys = ids.map((i) => pos[i].y);
+    const minX = Math.min(...xs), maxX = Math.max(...xs), minY = Math.min(...ys), maxY = Math.max(...ys);
+    const span = Math.max(maxX - minX, maxY - minY, 1);
+    const W = 600, pad = 50, s = (W - 2 * pad) / span;
+    const H = Math.max(200, (maxY - minY) * s + 2 * pad);
+    const X = (x) => pad + (x - minX) * s, Y = (y) => H - pad - (y - minY) * s;
+    const isPR = (id) => ctx.sib.PontoRef.some((p) => p.id === id);
+    svg = `<svg class="sketch" viewBox="0 0 ${W} ${H}" xmlns="http://www.w3.org/2000/svg">
+      <line x1="${X(0)}" y1="${Y(0)}" x2="${X(pos[ids.find((i) => pos[i].fonte === 'eixo')].x)}" y2="${Y(0)}" stroke="currentColor" stroke-dasharray="6 6" opacity=".5"/>
+      ${ids.map((i) => `<g><${isPR(i) ? 'rect' : 'circle'} ${isPR(i) ? `x="${X(pos[i].x) - 6}" y="${Y(pos[i].y) - 6}" width="12" height="12"` : `cx="${X(pos[i].x)}" cy="${Y(pos[i].y)}" r="6"`} fill="${isPR(i) ? '#f5b942' : '#4fb3ff'}"/>
+        <text x="${X(pos[i].x) + 9}" y="${Y(pos[i].y) - 9}" font-size="16" fill="currentColor">${esc(ctx.nomes[i] || '')}</text></g>`).join('')}
+    </svg><p class="muted">Esboço em escala, para orientar o croqui. Quadrado = ponto de referência.</p>`;
+  }
+  $app.innerHTML = `<a class="back" href="#/local/${localId}">← ${esc(ctx.local.rotulo)} · BU ${esc(ctx.oc.bu)}</a>
+    <h1>Posições e distâncias</h1>
+    <p class="muted">Origem em PR-A. Eixo X de PR-A para PR-B. Y positivo à esquerda de PR-A → PR-B. Valores em metros.</p>
+    ${warnings.map((w) => `<div class="card warn">${esc(w)}</div>`).join('')}
+    ${svg}
+    <h2>Coordenadas</h2>
+    <table class="grid"><tr><th>Ponto</th><th class="n">X</th><th class="n">Y</th><th class="n">Controle</th></tr>
+    ${ids.map((i) => `<tr><td>${esc(ctx.nomes[i] || '')}</td><td class="n">${fmt(pos[i].x)}</td><td class="n">${fmt(pos[i].y)}</td>
+      <td class="n">${pos[i].rms !== undefined ? `±${fmt(pos[i].rms * 100, 0)} cm (${pos[i].nrefs} ref.)` : ''}</td></tr>`).join('')}</table>
+    <h2>Distâncias entre pontos</h2>
+    <table class="grid"><tr><th>De</th><th>Até</th><th class="n">Distância</th></tr>
+    ${dists.map((d) => `<tr><td>${esc(d.a)}</td><td>${esc(d.b)}</td><td class="n">${fmt(d.d)}</td></tr>`).join('')}</table>
+    ${avulsas.length ? `<h2>Medidas avulsas</h2><table class="grid">${avulsas.map((m) =>
+      `<tr><td>${esc(m.descricao || '')}</td><td class="n">${fmt(num(m.valor_m))}</td></tr>`).join('')}</table>` : ''}`;
+}
+
+async function viewConfig() {
+  const url = await db.getMeta('script_url', '');
+  const token = await db.getMeta('script_token', '');
+  const last = await db.getMeta('last_sync', '');
+  const pend = (await db.dirty()).length;
+  $app.innerHTML = `<a class="back" href="#/">← Ocorrências</a><h1>Configurações</h1>
+    <div class="card">
+      <div class="field"><label for="cfgUrl">Endereço do script da planilha (URL do app da Web)</label>
+        <input id="cfgUrl" type="url" value="${esc(url)}" placeholder="https://script.google.com/macros/s/.../exec"></div>
+      <div class="field"><label for="cfgToken">Código de acesso</label><input id="cfgToken" type="password" value="${esc(token)}"></div>
+      <button class="btn primary block" data-act="salvarConfig">Salvar e testar conexão</button>
+      <p class="muted">Última sincronização: ${last ? brDate(last.replace(/\.\d+Z$/, '')) + ' (UTC)' : 'nunca'} · Pendentes: ${pend}</p>
+    </div>
+    <div class="card">
+      <button class="btn block" data-act="exportar">Exportar backup (arquivo)</button>
+      <button class="btn block" data-act="importar">Importar backup</button>
+      <button class="btn block" data-act="tema">Alternar tema claro / escuro</button>
+    </div>
+    <p class="muted">Versão do app: ${esc(window.APP_VERSION || '')}</p>`;
+}
+
+// ---------- versão em PDF ----------
+async function montarVersao(ocId) {
+  const oc = await db.get(ocId);
+  const v = (r, f) => {
+    const x = r[f.k];
+    if (Array.isArray(x)) return x.join('; ');
+    if (f.type === 'datetime') return brDate(x);
+    return x || '';
+  };
+  const linhas = (r, table, ctx) => TABLES[table].fields.map((f) => {
+    let val = v(r, f);
+    if (f.type === 'ref' && ctx) val = ctx.nomes[val] || '';
+    return [f.label, val];
+  });
+  const secoes = [{ titulo: 'Ocorrência', linhas: linhas(oc, 'Ocorrencia') }];
+  const locais = await db.children('Local', 'ocorrencia_id', ocId);
+  let pasta = oc.bu;
+  for (const l of locais) {
+    const ctx = await loadLocalCtx(l.id);
+    pasta = pastaSugerida(oc, l);
+    secoes.push({ titulo: `Local ${l.rotulo || ''}`, linhas: linhas(l, 'Local') });
+    if (ctx.sib.Preservacao[0]) secoes.push({ titulo: 'Isolamento e preservação', nivel: 2, linhas: linhas(ctx.sib.Preservacao[0], 'Preservacao') });
+    if (ctx.sib.CompTransito[0]) secoes.push({ titulo: 'Via e sinalização', nivel: 2, linhas: linhas(ctx.sib.CompTransito[0], 'CompTransito') });
+    for (const t of LOCAL_LISTS) {
+      for (const r of ctx.sib[t]) {
+        secoes.push({ titulo: `${TABLES[t].label} ${r.rotulo || resumoItem(t, r, ctx)}`, nivel: 2, linhas: linhas(r, t, ctx) });
+      }
+    }
+    const { pos } = solve(ctx.sib.PontoRef, ctx.sib.Medida, ctx.nomes);
+    const ids = Object.keys(pos);
+    if (ids.length) {
+      secoes.push({ titulo: 'Coordenadas calculadas (m)', nivel: 2,
+        linhas: ids.map((i) => [ctx.nomes[i] || i, `X ${fmt(pos[i].x)} · Y ${fmt(pos[i].y)}${pos[i].rms !== undefined ? ` · controle ±${fmt(pos[i].rms * 100, 0)} cm` : ''}`]) });
+    }
+  }
+  return { bu: oc.bu, pasta, titulo: `Ocorrência BU ${oc.bu} — ${oc.natureza || ''}`, secoes };
+}
+
+// ---------- sincronização ----------
+function setSyncText(t) { document.getElementById('syncTxt').textContent = t; }
+async function refreshSyncBadge() {
+  const pend = (await db.dirty()).length;
+  const url = await db.getMeta('script_url', '');
+  const dot = document.getElementById('syncDot');
+  dot.className = 'dot ' + (!url ? 'err' : pend ? 'warn' : 'ok');
+  setSyncText(!url ? 'Configurar' : pend ? `${pend} pendente${pend > 1 ? 's' : ''}` : navigator.onLine ? 'Sincronizado' : 'Offline');
+}
+let autoTimer = null;
+function scheduleAutoSync() {
+  clearTimeout(autoTimer);
+  autoTimer = setTimeout(() => { if (navigator.onLine) doSync(true); }, 20000);
+}
+async function doSync(silent = false) {
+  const url = await db.getMeta('script_url', '');
+  if (!url) { if (!silent) go('#/config'); return; }
+  if (!navigator.onLine) { if (!silent) toast('Sem internet. Os dados estão salvos no celular.'); return; }
+  try {
+    await flushSaves();
+    await syncer.sync(setSyncText);
+    LISTAS = { ...LISTAS_PADRAO, ...(await db.getMeta('listas', {})) };
+    if (!silent) toast('Sincronizado com a planilha.');
+    // Só redesenha a lista inicial; telas de formulário não são interrompidas.
+    if (!silent || !location.hash.replace(/^#\/?/, '')) render();
+  } catch (err) {
+    document.getElementById('syncDot').className = 'dot err';
+    if (!silent) toast('Erro ao sincronizar: ' + err.message, 6000);
+  }
+  refreshSyncBadge();
+}
+document.getElementById('syncBtn').addEventListener('click', () => doSync(false));
+window.addEventListener('online', () => doSync(true));
+window.addEventListener('offline', refreshSyncBadge);
+document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'hidden') flushSaves(); });
+
+// ---------- roteador ----------
+async function render() {
+  shown = {};
+  const h = location.hash.replace(/^#\/?/, '').split('/');
+  try {
+    if (!h[0]) await viewHome();
+    else if (h[0] === 'consultar') await viewConsultar();
+    else if (h[0] === 'oc') await viewOcorrencia(h[1]);
+    else if (h[0] === 'local') await viewLocal(h[1]);
+    else if (h[0] === 'rec') await viewRec(h[1], h[2]);
+    else if (h[0] === 'medidas') await viewMedidas(h[1]);
+    else if (h[0] === 'config') await viewConfig();
+    else await viewHome();
+  } catch (err) {
+    console.error(err);
+    $app.innerHTML = `<div class="card err">Erro: ${esc(err.message)}</div><a href="#/">Voltar</a>`;
+  }
+  refreshSyncBadge();
+}
+window.addEventListener('hashchange', async () => { await flushSaves(); render(); window.scrollTo(0, 0); });
+
+// ---------- início ----------
+(async () => {
+  if ((await db.getMeta('tema', 'dark')) === 'light') document.documentElement.classList.add('light');
+  LISTAS = { ...LISTAS_PADRAO, ...(await db.getMeta('listas', {})) };
+  db.persist();
+  await render();
+  doSync(true);
+  if ('serviceWorker' in navigator) {
+    const reg = await navigator.serviceWorker.register('sw.js');
+    const avisar = () => {
+      const b = document.getElementById('banner');
+      b.hidden = false; b.textContent = 'Nova versão disponível. Toque para atualizar.';
+      b.onclick = () => { reg.waiting && reg.waiting.postMessage('skipWaiting'); };
+    };
+    if (reg.waiting) avisar();
+    reg.addEventListener('updatefound', () => {
+      const nw = reg.installing;
+      nw && nw.addEventListener('statechange', () => { if (nw.state === 'installed' && navigator.serviceWorker.controller) avisar(); });
+    });
+    let reloaded = false;
+    navigator.serviceWorker.addEventListener('controllerchange', () => { if (!reloaded) { reloaded = true; location.reload(); } });
+  }
+})();
