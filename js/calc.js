@@ -78,7 +78,7 @@ export const METODOS = [
       const d = n(p.d); if (!d) return null;
       return faixa(p, ['k', 'vf'], (q) => { if (q.k === null) return null; const s2 = (q.vf ? ms(q.vf) : 0) ** 2 + 2 * (n(q.g) || G) * d * (this.kabs(q.k) + Math.sin(rad(n(q.t) || 0))); return s2 > 0 ? kmh(Math.sqrt(s2)) : null; });
     },
-    detalhe(p) { const a = n(p.k_min), b = n(p.k_max ?? p.k_min); return a === null ? [] : ['O resultado acima é a velocidade no início da frenagem.', `Atrito efetivo de ABS: ${f2(this.kabs(a))} a ${f2(this.kabs(b))}`]; },
+    detalhe(p) { const a = n(p.k_min), b = n(p.k_max ?? p.k_min); return a === null ? [] : [`Atrito efetivo de ABS: ${f2(this.kabs(a))} a ${f2(this.kabs(b))}`]; },
     medir: [
       'Procure as marcas olhando rente ao solo, no sentido contrário ao da luz; à noite, use iluminação rasante. Luz forense (UV) revela a borracha (NEGRINI, cap. VIII, item 8).',
       'As marcas de ABS são claras e pontilhadas. Meça do início da primeira à última marca: os vazios também são frenagem.',
@@ -275,7 +275,7 @@ export const METODOS = [
     detalhe(p) {
       const g = this._g(p), vp = n(p.vp);
       const D = faixa(p, ['v0', 'tr'], (q) => this._disp(q));
-      const out = ['O resultado acima é a velocidade máxima com que o condutor pararia antes do sítio de colisão.'];
+      const out = [];
       if (D) out.push(`Distância disponível (percepção → sítio): ${f1(D.min)} a ${f1(D.max)} m`);
       if (vp) {
         const dp = faixa(p, ['tr', 'k'], (q) => (q.k ? ms(vp) * q.tr + ms(vp) ** 2 / (2 * q.k * g) : null));
@@ -302,7 +302,7 @@ export const METODOS = [
     ],
     texto(p, r) {
       const det = this.detalhe(p);
-      return `Análise de evitabilidade pelo método da cinemática reversa (NEGRINI NETO e KLEINÜBING, cap. VII), com tempo de percepção e reação entre ${f2(n(p.tr_min))} e ${f2(n(p.tr_max))} s e coeficiente de atrito entre ${f2(n(p.k_min))} e ${f2(n(p.k_max))}. ${frases(det.slice(1))} A velocidade máxima com que o condutor conseguiria parar antes do sítio de colisão está entre ${f1(r.min)} e ${f1(r.max)} km/h.`;
+      return `Análise de evitabilidade pelo método da cinemática reversa (NEGRINI NETO e KLEINÜBING, cap. VII), com tempo de percepção e reação entre ${f2(n(p.tr_min))} e ${f2(n(p.tr_max))} s e coeficiente de atrito entre ${f2(n(p.k_min))} e ${f2(n(p.k_max))}. ${frases(det)} A velocidade máxima com que o condutor conseguiria parar antes do sítio de colisão está entre ${f1(r.min)} e ${f1(r.max)} km/h.`;
     },
   },
   {
@@ -364,7 +364,7 @@ export const METODOS = [
       const F = (c) => this._faixa(p, c), ppp = F('ppp'), pnec = F('pnec'), pnev = F('pnev'), tb = F('tb');
       if (!ppp || !pnec) return [];
       const fx = (r, u) => (Math.abs(r.max - r.min) < 0.05 ? `${f1(r.min)} ${u}` : `${f1(r.min)} a ${f1(r.max)} ${u}`);
-      const out = ['O resultado acima é a velocidade do veículo no instante do atropelamento.',
+      const out = [
         `Tempo base (travessia do pedestre): ${fx(tb, 's')}`,
         `PPP (onde o veículo estava quando o pedestre entrou na pista): ${fx(ppp, 'm')} antes do sítio de colisão`,
         `PNEc (não escapada na velocidade de comparação): ${fx(pnec, 'm')}`,
@@ -393,7 +393,7 @@ export const METODOS = [
     ],
     texto(p, r) {
       const det = this.detalhe(p);
-      return `Análise do atropelamento pelo método comparativo PPP × PNE (ALMEIDA, 2007), com travessia do pedestre de ${f2(n(p.xp))} m a ${f2(n(p.vped_min))}–${f2(n(p.vped_max ?? p.vped_min))} m/s (Casteel e Moss), velocidade total do veículo de ${f1(n(p.vt_min))}–${f1(n(p.vt_max ?? p.vt_min))} km/h, frenagem anterior ao sítio de colisão de ${f2(n(p.df) || 0)} m, coeficiente de atrito ${f2(n(p.k_min))}–${f2(n(p.k_max ?? p.k_min))} e tempo de percepção e reação ${f2(n(p.tp_min))}–${f2(n(p.tp_max ?? p.tp_min))} s. Velocidade no instante do atropelamento: ${f1(r.min)} a ${f1(r.max)} km/h. ${frases(det.slice(1))}`;
+      return `Análise do atropelamento pelo método comparativo PPP × PNE (ALMEIDA, 2007), com travessia do pedestre de ${f2(n(p.xp))} m a ${f2(n(p.vped_min))}–${f2(n(p.vped_max ?? p.vped_min))} m/s (Casteel e Moss), velocidade total do veículo de ${f1(n(p.vt_min))}–${f1(n(p.vt_max ?? p.vt_min))} km/h, frenagem anterior ao sítio de colisão de ${f2(n(p.df) || 0)} m, coeficiente de atrito ${f2(n(p.k_min))}–${f2(n(p.k_max ?? p.k_min))} e tempo de percepção e reação ${f2(n(p.tp_min))}–${f2(n(p.tp_max ?? p.tp_min))} s. Velocidade no instante do atropelamento: ${f1(r.min)} a ${f1(r.max)} km/h. ${frases(det)}`;
     },
   },
 ];
@@ -581,3 +581,21 @@ const APLICABILIDADE = {
   },
 };
 for (const m of METODOS) Object.assign(m, APLICABILIDADE[m.id] || {});
+
+// O que o número do resultado representa na dinâmica do acidente.
+const SIGNIFICADO = {
+  frenagem: ['início da frenagem', 'Velocidade no início da frenagem (no começo da marca). É um valor mínimo: a energia gasta antes de a marca aparecer não entra. Se a frenagem terminou em colisão e a velocidade de impacto foi informada, o veículo freou e colidiu.'],
+  frenagem_abs: ['início da frenagem ABS', 'Velocidade no início da frenagem com ABS (no começo da primeira marca). É um valor mínimo.'],
+  curva: ['limite na curva', 'Velocidade-limite para descrever a curva sem derrapar. Havendo marca de derrapagem lateral, é a velocidade do veículo no início da derrapagem.'],
+  lancamento: ['na saída da pista', 'Velocidade no instante em que o veículo deixou o solo, no ponto de decolagem (borda, rampa ou barranco).'],
+  motoqueiro: ['moto no impacto', 'Velocidade da motocicleta no instante da colisão, quando o condutor foi projetado. Não inclui frenagem anterior: some-a com a soma de parcelas.'],
+  danos_auto: ['parcela de danos', 'Não é a velocidade do veículo: é a parcela de velocidade gasta nas deformações. Entra na soma de parcelas.'],
+  danos_moto: ['parcela de danos', 'Não é a velocidade da moto: é a parcela de velocidade gasta nas deformações. Entra na soma de parcelas.'],
+  soma: ['velocidade total', 'Velocidade total no início do primeiro trecho somado (normalmente, antes da frenagem).'],
+  kmedio: ['k médio', 'Não é velocidade: é o coeficiente de atrito do conjunto acoplado, para usar no cálculo de frenagem pós-impacto.'],
+  pcqm1d: ['V1 no impacto', 'Velocidade de V1 imediatamente antes da colisão (no instante do impacto), e não antes da frenagem.'],
+  evitabilidade: ['máx. para parar', 'Velocidade máxima que o veículo poderia ter no ponto de percepção para conseguir parar antes do sítio de colisão. Não é a velocidade real do veículo.'],
+  parabrisa: ['mínima no atropelamento', 'Velocidade mínima do veículo no instante do atropelamento: só a parcela gasta para romper o para-brisa.'],
+  atropelamento: ['no atropelamento', 'Velocidade do veículo no instante do atropelamento, ao fim da frenagem anterior ao sítio de colisão. A velocidade antes da frenagem é a informada como velocidade total.'],
+};
+for (const m of METODOS) if (SIGNIFICADO[m.id]) [m.momento, m.significado] = SIGNIFICADO[m.id];

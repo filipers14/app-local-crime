@@ -593,7 +593,7 @@ async function viewCalculo(rec) {
       <div class="field"><label>Método</label><select id="calcMetodo"><option value="">Escolha o método…</option>
       ${METODOS.map((x) => `<option value="${x.id}" ${x.id === rec.metodo ? 'selected' : ''}>${esc(x.titulo)}</option>`).join('')}</select></div></div>
     ${m ? `<div class="card"><div class="formula">${esc(m.formula)}</div><p class="muted">Fonte: ${esc(m.fonte)}</p>${campos}</div>
-      <div class="card resultado"><div class="muted">Resultado</div><div id="calcRes" class="big">—</div><ul id="calcDet" class="pop"></ul></div>
+      <div class="card resultado"><div class="muted">Resultado</div><div id="calcRes" class="big">—</div>${m.significado ? `<p class="significado"><b>O que é este número:</b> ${esc(m.significado)}</p>` : ''}<ul id="calcDet" class="pop"></ul></div>
       <details class="group" data-key="calc_texto" open><summary>Texto de metodologia para o laudo</summary><div class="body"><p id="calcTexto" class="texto"></p>
         <button class="btn sm" id="copiaTexto">Copiar texto</button></div></details>
       ${m.ressalva ? `<div class="card warn">${esc(m.ressalva)}</div>` : ''}
@@ -613,7 +613,7 @@ async function viewCalculo(rec) {
     document.getElementById('calcRes').textContent = fmtFaixa(r, m);
     document.getElementById('calcDet').innerHTML = r && m.detalhe ? m.detalhe(p).map((x) => `<li>${esc(x)}</li>`).join('') : '';
     document.getElementById('calcTexto').textContent = r ? m.texto(p, r) : 'Preencha os dados para gerar o texto.';
-    rec.params = JSON.stringify(p); rec.resultado = r ? fmtFaixa(r, m) : '';
+    rec.params = JSON.stringify(p); rec.resultado = r ? `${fmtFaixa(r, m)}${m.momento ? ` (${m.momento})` : ''}` : '';
     queueSave(rec);
   };
   document.getElementById('calcMetodo').addEventListener('change', async (e) => { rec.metodo = e.target.value; rec.params = '{}'; rec.resultado = ''; queueSave(rec); await flushSaves(); viewCalculo(rec); });
