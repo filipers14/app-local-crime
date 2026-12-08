@@ -1,5 +1,6 @@
 import * as db from './db.js';
-import { TABLES, LOCAL_LISTS, MODULOS, modulosDo } from './schema.js';
+import { TABLES, LOCAL_LISTS, MODULOS, modulosDo, tiposDaNatureza } from './schema.js';
+const naturezaDoLocal = {}; // localId -> natureza da ocorrência (para filtrar o tipo de local)
 import { diligenciasDo, DILIGENCIAS } from './diligencias.js';
 import { POP_CHECKLISTS, ROTEIRO_ALIAS } from './consulta.js';
 import { LISTAS_PADRAO } from './listas-padrao.js';
@@ -73,7 +74,8 @@ function fieldHtml(rec, f) {
       break;
     }
     case 'enum': case 'enumlist': {
-      const list = opts(f.list);
+      let list = opts(f.list);
+      if (f.list === 'Local|tipo_local') list = tiposDaNatureza(naturezaDoLocal[rec.id], list);
       const sel = f.type === 'enumlist' ? (Array.isArray(v) ? v : []) : [v];
       if (f.type === 'enum' && list.length > CHIP_LIMIT) {
         const dl = `dl_${f.list.replace(/\W/g, '_')}`;
@@ -143,7 +145,7 @@ function setValue(el, value) {
   if (rec._table === 'Diligencia' && el.dataset.k === 'situacao') flushSaves().then(render);
   if (rec._table === 'Local' && el.dataset.k === 'status' && value === 'Concluído') {
     const p = [...document.querySelectorAll('details.group > summary')].find((x) => /Diligências/.test(x.textContent) && x.querySelector('.pill.dirty'));
-    if (p) toast(`Atenção: ${p.querySelector('.pill.dirty').textContent} no checklist de diligências (em Encerramento).`, 6000);
+    if (p) toast(`Atenção: ${p.querySelector('.pill.dirty').textContent} no checklist de diligências (logo após os formulários da natureza).`, 6000);
   }
   if (((rec._table === 'Ocorrencia' && el.dataset.k === 'natureza') || (rec._table === 'Local' && el.dataset.k === 'tipo_local')) && location.hash.startsWith('#/local/')) flushSaves().then(render);
   if (rec._table === 'Ocorrencia' && el.dataset.k === 'bu') checkBu(rec);
@@ -220,6 +222,19 @@ const actions = {
     if (table === 'Medida') fields.metodo = 'Trilateração';
     const r = await db.create(table, fields);
     go(`#/rec/${table}/${r.id}`);
+  },
+  async addModulo({ table, local }) {
+    await flushSaves();
+    const r = await db.create(table, { local_id: local });
+    refreshSyncBadge(); scheduleAutoSync();
+    await render();
+    const d = document.querySelector(`[data-key="mod_${table}"]`); if (d) { d.open = true; d.scrollIntoView(); }
+  },
+  async removerModulo({ id }) {
+    const rec = await db.get(id);
+    if (!rec || !confirm(`Remover o formulário "${TABLES[rec._table].label}" e o que foi preenchido nele?`)) return;
+    await db.softDelete(rec);
+    refreshSyncBadge(); scheduleAutoSync(); render();
   },
   async excluir({ id, volta }) {
     const rec = await db.get(id);
@@ -304,7 +319,7 @@ async function viewHome() {
     <nav class="tabs"><a href="#/" class="on">Registrar</a><a href="#/consultar">Consultar</a></nav>
     <input type="search" id="busca" placeholder="Buscar pelo nº do BU ou da REP" value="${esc(sessionStorage.getItem('busca') || '')}">
     ${grupos || '<div class="empty">Nenhum local registrado.<br>Toque em “+ Novo local”.</div>'}
-    <p class="muted" style="text-align:center;margin-top:24px"><a href="#/config">Configurações e backup</a></p>
+    <p class="muted" style="text-align:center;margin-top:24px"><a href="#/config">Configurações e backup</a><br>versão ${esc(window.APP_VERSION || '')}</p>
     <button class="btn primary fab" data-act="novaOcorrencia">+ Novo local</button>`;
   const b = document.getElementById('busca');
   b.addEventListener('input', () => { sessionStorage.setItem('busca', b.value); clearTimeout(b._t); b._t = setTimeout(viewHome, 300); });
@@ -439,22 +454,28 @@ async function viewLocal(id) {
   const { local, oc, sib } = ctx;
   const pres = sib.Preservacao[0] || { id: db.uuid(), _table: 'Preservacao', local_id: id, deleted: '0' };
   const novo = (t) => ({ id: db.uuid(), _table: t, local_id: id, deleted: '0' });
-  const mods = modulosDo(oc, local);
+  naturezaDoLocal[local.id] = oc.natureza;
+  const auto = modulosDo(oc, local).map((m) => m.table);
+  const mods = MODULOS.filter((m) => auto.includes(m.table) || sib[m.table].length);
+  const extras = MODULOS.filter((m) => !mods.includes(m));
   const dils = diligenciasDo(mods.map((m) => m.table)).map((d) => ({ d, rec: sib.Diligencia.find((r) => r.item === d.id) || { ...novo('Diligencia'), item: d.id } }));
   const pendentes = dils.filter((x) => !x.rec.situacao).length;
-  const dilHtml = `<details class="group" data-key="diligencias"><summary>Diligências mínimas ${pendentes ? `<span class="pill dirty">${pendentes} pendente${pendentes > 1 ? 's' : ''}</span>` : '<span class="pill">completo</span>'}</summary><div class="body">
+  const dilHtml = `<details class="group" data-key="diligencias"><summary>☑ Checklist de diligências mínimas ${pendentes ? `<span class="pill dirty">${pendentes} pendente${pendentes > 1 ? 's' : ''}</span>` : '<span class="pill">completo</span>'}</summary><div class="body">
     <p class="muted">Opcional. Marque cada item; o motivo de "Não foi possível" pode ir para o laudo.</p>
     ${dils.map(({ d, rec }) => { shown[rec.id] = rec; return `<div class="dil"><div><b>${esc(d.texto)}</b></div><div class="muted">${esc(d.base)}</div>
       ${fieldHtml(rec, { k: 'situacao', label: '', type: 'enum', list: 'Diligencia|situacao' })}
       ${rec.situacao === 'Não foi possível' ? fieldHtml(rec, { k: 'motivo', label: 'Motivo', type: 'text' }) : ''}</div>`; }).join('')}
   </div></details>`;
-  const modulos = mods.map((m) => `<details class="group"><summary>${esc(m.titulo)}</summary><div class="body">${formHtml(sib[m.table][0] || novo(m.table), TABLES[m.table].fields)}</div></details>`).join('');
-  const listas = LOCAL_LISTS.map((t) => `
+  const modulos = mods.map((m) => `<details class="group" data-key="mod_${m.table}"><summary>${esc(m.titulo)}${auto.includes(m.table) ? '' : ' <span class="pill">adicional</span>'}</summary><div class="body">${formHtml(sib[m.table][0] || novo(m.table), TABLES[m.table].fields)}
+    ${!auto.includes(m.table) && sib[m.table][0] ? `<button class="btn block danger" data-act="removerModulo" data-id="${sib[m.table][0].id}">Remover este formulário</button>` : ''}</div></details>`).join('')
+    + (extras.length ? `<details class="group" data-key="addmod"><summary>+ Adicionar formulário de outra natureza</summary><div class="body">
+      ${extras.map((m) => `<button class="btn block" data-act="addModulo" data-table="${m.table}" data-local="${id}">+ ${esc(m.titulo)}</button>`).join('')}</div></details>` : '');
+  const listas = LOCAL_LISTS.map((t) => `<section class="lista">
     <h2>${esc(TABLES[t].plural || TABLES[t].label)} <span class="pill">${sib[t].length}</span></h2>
     ${sib[t].map((r) => `<a class="item" href="#/rec/${t}/${r.id}"><div class="t">${esc(r.rotulo || r.metodo || r.fonte || TABLES[t].label)}</div>
       <div class="s">${esc(resumoItem(t, r, ctx))}</div></a>`).join('')}
     <button class="btn block" data-act="novoItem" data-table="${t}" data-local="${id}">+ ${esc(TABLES[t].label)}</button>
-    ${t === 'Medida' ? `<a class="btn block primary" href="#/medidas/${id}">Ver posições e distâncias calculadas</a>` : ''}`).join('');
+    ${t === 'Medida' ? `<a class="btn block primary" href="#/medidas/${id}">Ver posições e distâncias calculadas</a>` : ''}</section>`).join('');
   const outros = (await db.children('Local', 'ocorrencia_id', oc.id)).length - 1;
   const rot = roteiroDoTipo(await db.getMeta('consulta', {}), local.tipo_local);
   $app.innerHTML = `<a class="back" href="#/">← Locais</a>
@@ -466,10 +487,12 @@ async function viewLocal(id) {
       <a class="btn block" href="#/oc/${oc.id}">Abrir ocorrência${outros > 0 ? ` (mais ${outros} local${outros > 1 ? 'is' : ''})` : ''}</a></div></details>
     ${groupedForm(local, 'Local', false)}
     <details class="group"><summary>Isolamento e preservação</summary><div class="body">${formHtml(pres, TABLES.Preservacao.fields)}</div></details>
-    ${modulos || '<p class="muted">Escolha a natureza (na Ocorrência) ou o tipo de local (em Identificação) para abrir o módulo específico.</p>'}
-    ${listas}
-    <h2>Encerramento</h2>
+    <h2 class="secao">Formulários da natureza</h2>
+    ${mods.length ? '' : '<p class="muted">Escolha a natureza (na Ocorrência) para abrir o formulário correspondente, ou adicione um abaixo.</p>'}
+    ${modulos}
     ${dilHtml}
+    ${listas}
+    <h2 class="secao">Encerramento</h2>
     <p class="muted">Pasta no Drive: qualquer pasta em OCORRÊNCIAS cujo nome comece com o nº do BU. Se não existir, o app cria <b>${esc(pastaSugerida(oc, local))}</b>.</p>
     <button class="btn block" data-act="criarVersao" data-local="${id}">Criar versão deste local (PDF no histórico)</button>
     <button class="btn block danger" data-act="excluir" data-id="${id}" data-volta="#/">Excluir este local</button>`;
@@ -585,7 +608,7 @@ async function montarVersao(localId) {
       secoes.push({ titulo: `${TABLES[t].label} ${r.rotulo || resumoItem(t, r, ctx)}`, nivel: 2, linhas: linhas(r, t, ctx) });
     }
   }
-  const dl = diligenciasDo(MODULOS.filter((m) => modulosDo(oc, l).includes(m)).map((m) => m.table));
+  const dl = diligenciasDo(MODULOS.filter((m) => modulosDo(oc, l).includes(m) || ctx.sib[m.table].length).map((m) => m.table));
   const marcadas = dl.map((d) => [d, ctx.sib.Diligencia.find((r) => r.item === d.id)]).filter(([, r]) => r && r.situacao);
   if (marcadas.length) {
     secoes.push({ titulo: 'Diligências mínimas', nivel: 2,

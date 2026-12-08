@@ -94,3 +94,11 @@ svg.sketch { width: 100%; height: auto; background: var(--panel2); border-radius
 .dil .field { margin-top: 8px; }
 .texto { white-space: pre-wrap; line-height: 1.5; }
 .pop { padding-left: 22px; line-height: 1.45; } .pop li { margin: 6px 0; }
+
+/* seções 1:n separadas */
+.lista { background: var(--panel); border: 1px solid var(--line); border-top: 4px solid var(--acc); border-radius: var(--r);
+  padding: 4px 12px 12px; margin: 18px 0; }
+.lista h2 { margin-top: 12px; }
+.lista .item { background: var(--panel2); }
+h2.secao { border-top: 1px solid var(--line); padding-top: 18px; margin-top: 26px; }
+.pill { white-space: nowrap; }

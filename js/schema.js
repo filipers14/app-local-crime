@@ -334,3 +334,20 @@ export function modulosDo(ocorrencia, local) {
   const t = (local && local.tipo_local) || '';
   return MODULOS.filter((m) => m.teste(n, t));
 }
+
+// Natureza (gênero, na ocorrência) → tipos de local (espécies) permitidos.
+// "Local de encontro de vestígios" e "Outro" valem para qualquer natureza.
+export const TIPOS_POR_NATUREZA = {
+  'Sinistro de trânsito': ['Sinistro de trânsito com vítima fatal', 'Sinistro de trânsito sem vítima fatal'],
+  'Crime contra a vida / morte': ['Homicídio', 'Tentativa de homicídio', 'Feminicídio', 'Latrocínio', 'Suicídio', 'Morte a esclarecer',
+    'Encontro de cadáver', 'Encontro de ossada', 'Lesão corporal'],
+  'Crime contra o patrimônio': ['Furto', 'Roubo', 'Latrocínio', 'Arrombamento', 'Dano ao patrimônio'],
+  'Incêndio / explosão': ['Incêndio', 'Explosão'],
+  'Acidente de trabalho': ['Acidente de trabalho'],
+};
+const COMUNS = ['Local de encontro de vestígios', 'Outro'];
+export function tiposDaNatureza(natureza, todos) {
+  const lista = TIPOS_POR_NATUREZA[natureza];
+  if (!lista) return todos; // natureza vazia ou "Outro": mostra todos
+  return todos.filter((t) => lista.includes(t) || COMUNS.includes(t));
+}
