@@ -279,6 +279,17 @@ export const TABLES = {
       { k: 'observacoes', label: 'Observações', type: 'textarea' },
     ],
   },
+
+  // Uma linha por item do checklist marcado em cada local.
+  Diligencia: {
+    label: 'Diligência',
+    parent: 'local_id',
+    fields: [
+      { k: 'item', label: 'Item', type: 'text' },
+      { k: 'situacao', label: 'Situação', type: 'enum', list: 'Diligencia|situacao' },
+      { k: 'motivo', label: 'Motivo (se não foi possível)', type: 'text' },
+    ],
+  },
 };
 
 // Tabelas filhas exibidas na tela do local, na ordem.

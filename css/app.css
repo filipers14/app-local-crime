@@ -88,3 +88,7 @@ svg.sketch { width: 100%; height: auto; background: var(--panel2); border-radius
 .statusgrp.st-laudo .bar { background: var(--acc); } .item.caso.st-laudo { border-left-color: var(--acc); }
 .statusgrp.st-ok .bar { background: var(--ok); } .item.caso.st-ok { border-left-color: var(--ok); }
 .item.caso .s + .s { margin-top: 1px; }
+
+.dil { border-top: 1px solid var(--line); padding: 12px 0; }
+.dil:first-of-type { border-top: 0; }
+.dil .field { margin-top: 8px; }

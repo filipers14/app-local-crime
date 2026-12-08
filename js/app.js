@@ -1,5 +1,6 @@
 import * as db from './db.js';
 import { TABLES, LOCAL_LISTS, MODULOS, modulosDo } from './schema.js';
+import { diligenciasDo } from './diligencias.js';
 import { LISTAS_PADRAO } from './listas-padrao.js';
 import * as syncer from './sync.js';
 import { solve, distances, fmt, num } from './geo.js';
@@ -138,6 +139,11 @@ function setValue(el, value) {
   rec[el.dataset.k] = value;
   queueSave(rec);
   if (rec._table === 'Medida' && el.dataset.k === 'metodo') flushSaves().then(render);
+  if (rec._table === 'Diligencia' && el.dataset.k === 'situacao') flushSaves().then(render);
+  if (rec._table === 'Local' && el.dataset.k === 'status' && value === 'Concluído') {
+    const p = [...document.querySelectorAll('details.group > summary')].find((x) => /Diligências/.test(x.textContent) && x.querySelector('.pill.dirty'));
+    if (p) toast(`Atenção: ${p.querySelector('.pill.dirty').textContent} no checklist de diligências (em Encerramento).`, 6000);
+  }
   if (((rec._table === 'Ocorrencia' && el.dataset.k === 'natureza') || (rec._table === 'Local' && el.dataset.k === 'tipo_local')) && location.hash.startsWith('#/local/')) flushSaves().then(render);
   if (rec._table === 'Ocorrencia' && el.dataset.k === 'bu') checkBu(rec);
 }
@@ -362,7 +368,7 @@ async function loadLocalCtx(localId) {
   if (!local) return null;
   const oc = await db.get(local.ocorrencia_id);
   const sib = {};
-  for (const t of ['Preservacao', ...MODULOS.map((m) => m.table), ...LOCAL_LISTS]) {
+  for (const t of ['Preservacao', ...MODULOS.map((m) => m.table), 'Diligencia', ...LOCAL_LISTS]) {
     sib[t] = (await db.children(t, 'local_id', localId)).sort((a, b) =>
       String(a.rotulo || a.created_at).localeCompare(String(b.rotulo || b.created_at), 'pt', { numeric: true }));
   }
@@ -397,7 +403,16 @@ async function viewLocal(id) {
   const { local, oc, sib } = ctx;
   const pres = sib.Preservacao[0] || { id: db.uuid(), _table: 'Preservacao', local_id: id, deleted: '0' };
   const novo = (t) => ({ id: db.uuid(), _table: t, local_id: id, deleted: '0' });
-  const modulos = modulosDo(oc, local).map((m) => `<details class="group"><summary>${esc(m.titulo)}</summary><div class="body">${formHtml(sib[m.table][0] || novo(m.table), TABLES[m.table].fields)}</div></details>`).join('');
+  const mods = modulosDo(oc, local);
+  const dils = diligenciasDo(mods.map((m) => m.table)).map((d) => ({ d, rec: sib.Diligencia.find((r) => r.item === d.id) || { ...novo('Diligencia'), item: d.id } }));
+  const pendentes = dils.filter((x) => !x.rec.situacao).length;
+  const dilHtml = `<details class="group" data-key="diligencias"><summary>Diligências mínimas ${pendentes ? `<span class="pill dirty">${pendentes} pendente${pendentes > 1 ? 's' : ''}</span>` : '<span class="pill">completo</span>'}</summary><div class="body">
+    <p class="muted">Opcional. Marque cada item; o motivo de "Não foi possível" pode ir para o laudo.</p>
+    ${dils.map(({ d, rec }) => { shown[rec.id] = rec; return `<div class="dil"><div><b>${esc(d.texto)}</b></div><div class="muted">${esc(d.base)}</div>
+      ${fieldHtml(rec, { k: 'situacao', label: '', type: 'enum', list: 'Diligencia|situacao' })}
+      ${rec.situacao === 'Não foi possível' ? fieldHtml(rec, { k: 'motivo', label: 'Motivo', type: 'text' }) : ''}</div>`; }).join('')}
+  </div></details>`;
+  const modulos = mods.map((m) => `<details class="group"><summary>${esc(m.titulo)}</summary><div class="body">${formHtml(sib[m.table][0] || novo(m.table), TABLES[m.table].fields)}</div></details>`).join('');
   const listas = LOCAL_LISTS.map((t) => `
     <h2>${esc(TABLES[t].plural || TABLES[t].label)} <span class="pill">${sib[t].length}</span></h2>
     ${sib[t].map((r) => `<a class="item" href="#/rec/${t}/${r.id}"><div class="t">${esc(r.rotulo || r.metodo || r.fonte || TABLES[t].label)}</div>
@@ -416,6 +431,7 @@ async function viewLocal(id) {
     ${modulos || '<p class="muted">Escolha a natureza (na Ocorrência) ou o tipo de local (em Identificação) para abrir o módulo específico.</p>'}
     ${listas}
     <h2>Encerramento</h2>
+    ${dilHtml}
     <p class="muted">Pasta no Drive: qualquer pasta em OCORRÊNCIAS cujo nome comece com o nº do BU. Se não existir, o app cria <b>${esc(pastaSugerida(oc, local))}</b>.</p>
     <button class="btn block" data-act="criarVersao" data-local="${id}">Criar versão deste local (PDF no histórico)</button>
     <button class="btn block danger" data-act="excluir" data-id="${id}" data-volta="#/">Excluir este local</button>`;
@@ -531,6 +547,12 @@ async function montarVersao(localId) {
       secoes.push({ titulo: `${TABLES[t].label} ${r.rotulo || resumoItem(t, r, ctx)}`, nivel: 2, linhas: linhas(r, t, ctx) });
     }
   }
+  const dl = diligenciasDo(MODULOS.filter((m) => modulosDo(oc, l).includes(m)).map((m) => m.table));
+  const marcadas = dl.map((d) => [d, ctx.sib.Diligencia.find((r) => r.item === d.id)]).filter(([, r]) => r && r.situacao);
+  if (marcadas.length) {
+    secoes.push({ titulo: 'Diligências mínimas', nivel: 2,
+      linhas: marcadas.map(([d, r]) => [`${d.texto} (${d.base})`, r.situacao + (r.motivo ? ` — ${r.motivo}` : '')]) });
+  }
   const { pos } = solve(ctx.sib.PontoRef, ctx.sib.Medida, ctx.nomes);
   const ids = Object.keys(pos);
   if (ids.length) {
@@ -583,8 +605,9 @@ let lastHash = null;
 async function render() {
   // Mantém abertos os grupos que o perito abriu, quando a mesma tela é redesenhada.
   const mesma = lastHash === location.hash;
-  const abertos = mesma ? [...document.querySelectorAll('details[open] > summary')].map((x) => x.textContent.trim()) : null;
-  const fechados = mesma ? [...document.querySelectorAll('details:not([open]) > summary')].map((x) => x.textContent.trim()) : null;
+  const chave = (d) => d.dataset.key || d.querySelector(':scope > summary')?.textContent.trim();
+  const abertos = mesma ? [...document.querySelectorAll('details[open]')].map(chave) : null;
+  const fechados = mesma ? [...document.querySelectorAll('details:not([open])')].map(chave) : null;
   const y = window.scrollY;
   lastHash = location.hash;
   shown = {};
@@ -604,7 +627,7 @@ async function render() {
   }
   if (mesma) {
     for (const d of document.querySelectorAll('details')) {
-      const t = d.querySelector(':scope > summary')?.textContent.trim();
+      const t = chave(d);
       if (abertos.includes(t)) d.open = true; else if (fechados.includes(t)) d.open = false;
     }
     window.scrollTo(0, y);

@@ -454,6 +454,7 @@ export const LISTAS_PADRAO = {
 "CompTrabalho|protecoes": ["Presentes e funcionais", "Presentes, mas inoperantes ou burladas", "Ausentes", "Não se aplica", "Não verificado"],
 "CompTrabalho|parada_emergencia": ["Presente e funcional", "Presente, não funcional", "Ausente", "Não se aplica", "Não verificado"],
 "CompTrabalho|nr": ["NR-10 (eletricidade)", "NR-11 (transporte e movimentação de materiais)", "NR-12 (máquinas e equipamentos)", "NR-18 (construção)", "NR-22 (mineração)", "NR-31 (agropecuária e silvicultura)", "NR-33 (espaço confinado)", "NR-35 (trabalho em altura)", "Outra"],
+"Diligencia|situacao": ["Feito","Não se aplica","Não foi possível"],
 "Relato|fonte": [
 "Policial militar",
 "Policial civil",

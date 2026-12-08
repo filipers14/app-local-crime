@@ -1,8 +1,8 @@
 // Service worker: guarda o app no celular para abrir sem internet.
-const VERSION = 'v1.3.0';
+const VERSION = 'v1.4.0';
 const CACHE = 'local-crime-' + VERSION;
 const FILES = ['./', 'index.html', 'css/app.css', 'js/app.js', 'js/db.js', 'js/schema.js', 'js/sync.js', 'js/geo.js',
-  'js/listas-padrao.js', 'manifest.webmanifest', 'icons/icon-192.png', 'icons/icon-512.png'];
+  'js/listas-padrao.js', 'js/diligencias.js', 'manifest.webmanifest', 'icons/icon-192.png', 'icons/icon-512.png'];
 
 self.addEventListener('install', (e) => {
   e.waitUntil(caches.open(CACHE).then((c) => c.addAll(FILES)));
