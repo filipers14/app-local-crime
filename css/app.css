@@ -92,3 +92,5 @@ svg.sketch { width: 100%; height: auto; background: var(--panel2); border-radius
 .dil { border-top: 1px solid var(--line); padding: 12px 0; }
 .dil:first-of-type { border-top: 0; }
 .dil .field { margin-top: 8px; }
+.texto { white-space: pre-wrap; line-height: 1.5; }
+.pop { padding-left: 22px; line-height: 1.45; } .pop li { margin: 6px 0; }

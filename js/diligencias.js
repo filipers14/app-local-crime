@@ -3,7 +3,7 @@
 // cronotacógrafo conforme Inmetro (Res. CONTRAN 912/2022) e Res. CONTRAN 938/2022 (requisitos técnicos).
 // "mod": módulo da natureza que ativa o item ('*' = todos os locais).
 export const DILIGENCIAS = [
-  { id: 'D01', mod: '*', texto: 'Registrar quem preservou o local, a viatura e quem entrou primeiro na cena', base: 'POP SENASP vol. 6 (check-list de preservação)' },
+  { id: 'D01', mod: '*', texto: 'Registrar quem preservou o local, a viatura e quem entrou primeiro na cena', base: 'POP SENASP 6.01 e 6.02, check-list itens 14, 20 e 21' },
   { id: 'D02', mod: '*', texto: 'Registrar as alterações do estado das coisas e discutir suas consequências na dinâmica', base: 'CPP art. 169, parágrafo único' },
   { id: 'D03', mod: '*', texto: 'Descrever minuciosamente o que foi examinado', base: 'CPP art. 160' },
   { id: 'D04', mod: '*', texto: 'Vestígios: reconhecer, isolar, fixar, coletar e acondicionar individualmente', base: 'CPP art. 158-B, I a V' },

@@ -59,6 +59,7 @@ export async function test() {
 }
 
 let running = null;
+export const CONSULTA_TABELAS = ['ConsultaRoteiro', 'ConsultaFicha'];
 
 export function sync(onStatus = () => {}) {
   if (running) return running;
@@ -78,7 +79,13 @@ export function sync(onStatus = () => {}) {
       }
       // 2. Baixa a planilha
       onStatus('Recebendo dados da planilha…');
-      const data = await call('pull', { tables: Object.keys(TABLES) });
+      const data = await call('pull', { tables: [...Object.keys(TABLES), ...CONSULTA_TABELAS] });
+      // Material de consulta (roteiros, fichas): guardado à parte, para uso offline.
+      if (data.tables && CONSULTA_TABELAS.some((t) => data.tables[t])) {
+        const c = {};
+        for (const t of CONSULTA_TABELAS) c[t] = (data.tables[t] || []).filter((r) => r.titulo);
+        await db.setMeta('consulta', c);
+      }
       const seen = new Set();
       for (const table of Object.keys(TABLES)) {
         for (const row of data.tables[table] || []) {

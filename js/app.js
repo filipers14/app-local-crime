@@ -1,6 +1,7 @@
 import * as db from './db.js';
 import { TABLES, LOCAL_LISTS, MODULOS, modulosDo } from './schema.js';
-import { diligenciasDo } from './diligencias.js';
+import { diligenciasDo, DILIGENCIAS } from './diligencias.js';
+import { POP_CHECKLISTS, ROTEIRO_ALIAS } from './consulta.js';
 import { LISTAS_PADRAO } from './listas-padrao.js';
 import * as syncer from './sync.js';
 import { solve, distances, fmt, num } from './geo.js';
@@ -310,10 +311,45 @@ async function viewHome() {
   if (q) { b.focus(); b.setSelectionRange(b.value.length, b.value.length); }
 }
 
-async function viewConsultar() {
+function roteiroDoTipo(consulta, tipo) {
+  if (!tipo) return null;
+  return (consulta.ConsultaRoteiro || []).find((r) => r.texto && (r.titulo === tipo || (ROTEIRO_ALIAS[r.titulo] || []).includes(tipo))) || null;
+}
+
+async function viewConsultar(abrir) {
+  const consulta = await db.getMeta('consulta', {});
+  const q = (sessionStorage.getItem('buscaConsulta') || '').trim().toLowerCase();
+  const casa = (...t) => !q || t.join(' ').toLowerCase().includes(q);
+  const bloco = (key, titulo, corpo, extra = '') => `<details class="group" data-key="${esc(key)}" id="c_${esc(key)}" ${q || abrir === key ? 'open' : ''}>
+    <summary>${esc(titulo)} ${extra}</summary><div class="body">${corpo}</div></details>`;
+  const texto = (t) => `<div class="texto">${esc(t)}</div>`;
+  const roteiros = (consulta.ConsultaRoteiro || []).filter((r) => casa(r.titulo, r.texto));
+  const fichas = (consulta.ConsultaFicha || []).filter((r) => r.texto && casa(r.titulo, r.texto));
+  const semRoteiro = roteiros.filter((r) => !r.texto).map((r) => r.titulo);
+  const pops = Object.entries(POP_CHECKLISTS).map(([nome, itens]) => [nome, itens.filter(([, t]) => casa(nome, t))]).filter(([, i]) => i.length);
+  const dils = DILIGENCIAS.filter((d) => casa(d.texto, d.base));
+  const listaRef = [['Tipologia do sinistro', 'CompTransito|tipologia'], ['Regiões do veículo (siglas)', 'Veiculo|regioes_dano'],
+    ['Sinalização vertical', 'CompTransito|sinalizacao_vertical'], ['Sinalização horizontal', 'CompTransito|sinalizacao_horizontal'], ['Tipo de via', 'CompTransito|tipo_via']]
+    .map(([t, l]) => [t, opts(l).filter((o) => casa(t, o))]).filter(([, o]) => o.length);
   $app.innerHTML = `<nav class="tabs"><a href="#/">Registrar</a><a href="#/consultar" class="on">Consultar</a></nav>
-    <div class="card"><b>Em construção (fase 2).</b><p class="muted">Aqui ficarão os roteiros de busca por natureza, os check-lists do POP SENASP,
-    as fichas de vestígios e as referências de trânsito, todos disponíveis sem internet.</p></div>`;
+    <input type="search" id="buscaC" placeholder="Buscar no material (ex.: arrombamento, lacre, sulcagem)" value="${esc(sessionStorage.getItem('buscaConsulta') || '')}">
+    ${!consulta.ConsultaRoteiro ? '<div class="card warn">Os roteiros e fichas chegam na primeira sincronização com internet.</div>' : ''}
+    <h2>Roteiros de busca por tipo de local</h2>
+    ${roteiros.filter((r) => r.texto).map((r) => bloco('rot_' + r.id, r.titulo, texto(r.texto))).join('') || '<p class="muted">Nada encontrado.</p>'}
+    ${semRoteiro.length && !q ? `<p class="muted">Ainda sem roteiro: ${esc(semRoteiro.join(', '))}. Dá para escrever na aba ConsultaRoteiro da planilha.</p>` : ''}
+    <h2>Check-lists do POP SENASP (vol. 6, 2024)</h2>
+    ${pops.map(([nome, itens]) => bloco('pop_' + nome.slice(4, 8), nome, `<ol class="pop">${itens.map(([n, t]) => `<li value="${esc(n)}">${esc(t)}</li>`).join('')}</ol>`)).join('')}
+    <p class="muted">O check-list do POP 6.03 (crime contra a mulher) não pôde ser extraído do PDF e será transcrito depois.</p>
+    <h2>Diligências mínimas e base legal</h2>
+    ${dils.length ? bloco('dil', 'Itens do checklist do local', `<ul class="pop">${dils.map((d) => `<li>${esc(d.texto)}<div class="muted">${esc(d.base)}</div></li>`).join('')}</ul>`) : ''}
+    <h2>Fichas de vestígio</h2>
+    ${fichas.map((r) => bloco('fic_' + r.id, r.titulo, texto(r.texto))).join('') || '<p class="muted">Nenhuma ficha encontrada.</p>'}
+    <h2>Referências de trânsito</h2>
+    ${listaRef.map(([t, o]) => bloco('ref_' + t, t, `<ul class="pop">${o.map((x) => `<li>${esc(x)}</li>`).join('')}</ul>`)).join('')}`;
+  const b = document.getElementById('buscaC');
+  b.addEventListener('input', () => { sessionStorage.setItem('buscaConsulta', b.value); clearTimeout(b._t); b._t = setTimeout(() => viewConsultar(), 300); });
+  if (q) { b.focus(); b.setSelectionRange(b.value.length, b.value.length); }
+  if (abrir) document.getElementById('c_' + abrir)?.scrollIntoView();
 }
 
 async function checkBu(oc) {
@@ -420,9 +456,11 @@ async function viewLocal(id) {
     <button class="btn block" data-act="novoItem" data-table="${t}" data-local="${id}">+ ${esc(TABLES[t].label)}</button>
     ${t === 'Medida' ? `<a class="btn block primary" href="#/medidas/${id}">Ver posições e distâncias calculadas</a>` : ''}`).join('');
   const outros = (await db.children('Local', 'ocorrencia_id', oc.id)).length - 1;
+  const rot = roteiroDoTipo(await db.getMeta('consulta', {}), local.tipo_local);
   $app.innerHTML = `<a class="back" href="#/">← Locais</a>
     <h1>BU ${esc(oc.bu || '(novo)')} · ${esc(local.rotulo || 'Local')}</h1>
     <p class="muted">${esc([local.rep ? 'REP ' + local.rep : '', oc.natureza, local.status].filter(Boolean).join(' · '))}</p>
+    ${rot ? `<a class="btn block" href="#/consultar/rot_${esc(rot.id)}">Roteiro de busca: ${esc(rot.titulo)}</a>` : ''}
     <details class="group" ${oc.bu ? '' : 'open'}><summary>Ocorrência (BU, natureza, histórico)</summary><div class="body">
       ${formHtml(oc, TABLES.Ocorrencia.fields)}<div id="buAviso"></div>
       <a class="btn block" href="#/oc/${oc.id}">Abrir ocorrência${outros > 0 ? ` (mais ${outros} local${outros > 1 ? 'is' : ''})` : ''}</a></div></details>
@@ -614,7 +652,7 @@ async function render() {
   const h = location.hash.replace(/^#\/?/, '').split('/');
   try {
     if (!h[0]) await viewHome();
-    else if (h[0] === 'consultar') await viewConsultar();
+    else if (h[0] === 'consultar') await viewConsultar(h[1]);
     else if (h[0] === 'oc') await viewOcorrencia(h[1]);
     else if (h[0] === 'local') await viewLocal(h[1]);
     else if (h[0] === 'rec') await viewRec(h[1], h[2]);
