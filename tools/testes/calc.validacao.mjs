@@ -20,6 +20,8 @@ const casos = [
   ['Negrini VII 3.1: PCQM 1400/350 kg acoplados a 72 km/h = 90 km/h', c('pcqm1d', { m1: 1400, m2: 350, v2_min: 0, u1_min: 72, u2_min: 72 }).min, 90],
   ['Negrini VII 3.1: v0 com 23 m de frenagem = 108 km/h', c('frenagem', { d1: 23, k1_min: 0.6, k1_max: 0.6, vf_min: 90, g: 10 }).min, 108],
   ['Negrini VII 3.1: velocidade-limite (PS 83 m, t 2 s) = 78,3 km/h', c('evitabilidade', { v0_min: 108, df: 23, tr_min: 2, tr_max: 2, k_min: 0.6, k_max: 0.6, g: 10 }).min, 78.3],
+  // Negrini & Kleinübing, cap. VIII, eq. 8.16: k convencional 0,8 → k_ABS 0,81
+  ['Negrini VIII 8.16: k_ABS(0,8) = 0,81', metodo('frenagem_abs').kabs(0.8), 0.81],
   // Leite, cap. 17 (para-brisa)
   ['Leite cap.17 ex.1 (1300 kg, Ø60 cm, 6 cm, 250 kgf/cm²) = 91', c('parabrisa', { m: 1300, diam_min: 60, afund_min: 6, R_min: 250 }).min, 91],
   // o livro calcula a área como 1926,5 cm² (troca de dígitos; π·25² = 1963,5). Com a área correta: 62,1 km/h.

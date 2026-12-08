@@ -596,6 +596,12 @@ async function viewCalculo(rec) {
       <div class="card resultado"><div class="muted">Resultado</div><div id="calcRes" class="big">—</div><ul id="calcDet" class="pop"></ul></div>
       <details class="group" data-key="calc_texto" open><summary>Texto de metodologia para o laudo</summary><div class="body"><p id="calcTexto" class="texto"></p>
         <button class="btn sm" id="copiaTexto">Copiar texto</button></div></details>
+      ${m.ressalva ? `<div class="card warn">${esc(m.ressalva)}</div>` : ''}
+      ${m.requisitos ? `<details class="group" data-key="calc_req" open><summary>Requisitos do local para usar este método</summary><div class="body">
+        ${m.requisitos.map((x, i) => `<label class="chk"><input type="checkbox" data-req="${i}" ${(p._req || [])[i] ? 'checked' : ''}> ${esc(x)}</label>`).join('')}
+        <p class="muted" id="reqStatus"></p></div></details>
+      <details class="group" data-key="calc_ideal"><summary>Locais ideais para este método</summary><div class="body"><ul class="pop">${m.ideais.map((x) => `<li>${esc(x)}</li>`).join('')}</ul></div></details>
+      <details class="group" data-key="calc_lim"><summary>Limitações do método</summary><div class="body"><ul class="pop">${m.limitacoes.map((x) => `<li>${esc(x)}</li>`).join('')}</ul></div></details>` : ''}
       <details class="group" data-key="calc_medir"><summary>Como medir no local</summary><div class="body"><ul class="pop">${m.medir.map((x) => `<li>${esc(x)}</li>`).join('')}</ul>
         ${m.entradas.some(ehK) ? `<p class="muted">Tabela de atrito: ${esc(ATRITO_FONTE)}. Use a faixa mínima e máxima; o resultado sai em faixa.</p>` : ''}</div></details>` : ''}
     <div class="card">${formHtml(rec, TABLES.Calculo.fields.filter((f) => f.k === 'observacoes'))}</div>
@@ -615,6 +621,10 @@ async function viewCalculo(rec) {
   const setP = (k, v) => { p[k] = v; const el = $app.querySelector(`[data-p="${k}"]`); if (el) el.value = v; };
   $app.querySelectorAll('.usar-medida').forEach((el) => el.addEventListener('change', () => { if (el.value) { setP(el.dataset.alvo, el.value); recalcula(); } el.value = ''; }));
   $app.querySelectorAll('.tab-atrito').forEach((el) => el.addEventListener('change', () => { if (el.value) { const [a, b] = el.value.split('|'); setP(el.dataset.alvo + '_min', a); setP(el.dataset.alvo + '_max', b); recalcula(); } el.value = ''; }));
+  const reqStatus = () => { const el = document.getElementById('reqStatus'); if (!el || !m.requisitos) return; const ok = m.requisitos.filter((_, i) => (p._req || [])[i]).length;
+    el.textContent = ok === m.requisitos.length ? 'Todos os requisitos conferidos no local.' : `${ok} de ${m.requisitos.length} requisitos conferidos. Se algum não for atendido, este método não deve ser usado ou a limitação deve constar no laudo.`; };
+  $app.querySelectorAll('[data-req]').forEach((el) => el.addEventListener('change', () => { p._req = p._req || []; p._req[+el.dataset.req] = el.checked ? 1 : 0; reqStatus(); recalcula(); }));
+  reqStatus();
   document.getElementById('copiaTexto')?.addEventListener('click', () => { navigator.clipboard?.writeText(document.getElementById('calcTexto').textContent); toast('Texto copiado.'); });
   if (m) recalcula();
 }

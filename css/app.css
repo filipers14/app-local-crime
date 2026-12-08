@@ -119,3 +119,4 @@ details.group { scroll-margin-top: 76px; }
 .usar-medida, .tab-atrito { margin-top: 6px; width: 100%; font-size: .9em; }
 .formula { font-family: ui-monospace, monospace; background: var(--panel2); padding: 10px; border-radius: 8px; white-space: pre-wrap; }
 .resultado .big { font-size: 1.6em; font-weight: 700; color: var(--acc); }
+label.chk { display: flex; gap: .6em; align-items: flex-start; padding: .45em 0; line-height: 1.35; } label.chk input { width: 1.3em; height: 1.3em; flex: none; margin-top: .1em; }

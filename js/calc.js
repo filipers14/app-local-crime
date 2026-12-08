@@ -12,7 +12,7 @@ const f2 = (x) => (x === null || !isFinite(x) ? '—' : x.toLocaleString('pt-BR'
 
 export const FONTE_NEGRINI = 'NEGRINI NETO, O.; KLEINÜBING, R. Dinâmica dos Acidentes de Trânsito: análises, reconstruções e prevenção. 4. ed. Campinas: Millennium';
 export const FONTE_LINO_PPP = 'ALMEIDA, Lino Leite de. Método comparativo PPP x PNE para análise de atropelamentos. POLITEC, Cuiabá-MT, 2007';
-export const FONTE_LINO = 'LEITE, Lino. Manual de Perícias em Acidentes de Trânsito';
+export const FONTE_LINO = 'ALMEIDA, Lino Leite de. Manual de Perícias em Acidentes de Trânsito. Campinas: Millennium, 2010';
 
 // Avalia fn em todas as combinações dos extremos (min/max) das entradas em faixa.
 function faixa(p, chavesFaixa, fn) {
@@ -55,11 +55,37 @@ export const METODOS = [
       'Marcas interrompidas no mesmo pavimento: some os trechos. Pavimentos diferentes: um trecho para cada.',
       'Meça a inclinação longitudinal com inclinômetro (ou prancheta e prumo: sen θ = cateto oposto ÷ hipotenusa).',
       'Registre tipo e estado do pavimento (seco, molhado, desgastado) e dos pneus para escolher a faixa de k. Se possível, faça teste de frenagem no local.',
-      'Veículo com ABS pode não deixar marcas: sem marca, não use este método.',
+      'Veículo com ABS deixa marcas claras e pontilhadas, não contínuas: nesse caso use o método "Frenagem com freios ABS".',
     ],
     texto(p, r) {
-      return `Velocidade estimada pelo Princípio da Conservação da Energia (equação de Torricelli), considerando o percurso de frenagem de ${f2(n(p.d1))} m${n(p.d2) ? ` e ${f2(n(p.d2))} m em segundo pavimento` : ''}, coeficiente de atrito entre ${f2(n(p.k1_min))} e ${f2(n(p.k1_max))}${n(p.t1) ? `, inclinação de ${f1(n(p.t1))}°` : ''} e velocidade ao fim do percurso de ${f1(n(p.vf_min) || 0)} a ${f1(n(p.vf_max) || n(p.vf_min) || 0)} km/h (LEITE, cap. 9). Resultado: velocidade mínima no início da frenagem entre ${f1(r.min)} e ${f1(r.max)} km/h.`;
+      return `Velocidade estimada pelo Princípio da Conservação da Energia (equação de Torricelli), considerando o percurso de frenagem de ${f2(n(p.d1))} m${n(p.d2) ? ` e ${f2(n(p.d2))} m em segundo pavimento` : ''}, coeficiente de atrito entre ${f2(n(p.k1_min))} e ${f2(n(p.k1_max))}${n(p.t1) ? `, inclinação de ${f1(n(p.t1))}°` : ''} e velocidade ao fim do percurso de ${f1(n(p.vf_min) || 0)} a ${f1(n(p.vf_max) || n(p.vf_min) || 0)} km/h (ALMEIDA, 2010, cap. 9). Resultado: velocidade mínima no início da frenagem entre ${f1(r.min)} e ${f1(r.max)} km/h.`;
     },
+  },
+  {
+    id: 'frenagem_abs',
+    titulo: 'Frenagem com freios ABS (marcas intermitentes)',
+    fonte: `${FONTE_NEGRINI}, cap. VIII, item 8.1, eq. 8.16 (atrito efetivo de ABS)`,
+    formula: 'k_ABS = k_L + (2/π)·k   com k_L = 0,3 (atrito limiar de ABS, parâmetro experimental dos autores)\nV₀ = √( Vf² + 2·g·d·(k_ABS + sen θ) )',
+    ressalva: 'Método controverso. NEGRINI NETO e KLEINÜBING propõem o atrito efetivo de ABS com um parâmetro experimental (k_L = 0,3) admitido como constante; ALMEIDA (2010, cap. 9, item 9) registra que o cálculo com ABS ainda é ponto de discussão e prefere o PCQM gráfico. Declare a ressalva no laudo e, se possível, confirme com outro método.',
+    entradas: [
+      { k: 'd', label: 'Distância total de frenagem, incluindo os vazios entre as marcas (m)', tipo: 'm', medida: true },
+      { k: 'k', label: 'Coeficiente de atrito convencional do pavimento', tipo: 'faixa' },
+      { k: 't', label: 'Inclinação (graus; + aclive, − declive)', tipo: 'num', padrao: 0 },
+      { k: 'vf', label: 'Velocidade ao fim da frenagem (km/h; 0 se parou)', tipo: 'faixa', padrao: 0 },
+    ],
+    kabs(k) { return 0.3 + (2 / Math.PI) * k; },
+    calcular(p) {
+      const d = n(p.d); if (!d) return null;
+      return faixa(p, ['k', 'vf'], (q) => { if (q.k === null) return null; const s2 = (q.vf ? ms(q.vf) : 0) ** 2 + 2 * (n(q.g) || G) * d * (this.kabs(q.k) + Math.sin(rad(n(q.t) || 0))); return s2 > 0 ? kmh(Math.sqrt(s2)) : null; });
+    },
+    detalhe(p) { const a = n(p.k_min), b = n(p.k_max ?? p.k_min); return a === null ? [] : ['O resultado acima é a velocidade no início da frenagem.', `Atrito efetivo de ABS: ${f2(this.kabs(a))} a ${f2(this.kabs(b))}`]; },
+    medir: [
+      'Procure as marcas olhando rente ao solo, no sentido contrário ao da luz; à noite, use iluminação rasante. Luz forense (UV) revela a borracha (NEGRINI, cap. VIII, item 8).',
+      'As marcas de ABS são claras e pontilhadas. Meça do início da primeira à última marca: os vazios também são frenagem.',
+      'Confirme que o veículo tem ABS (ficha técnica, luz no painel, sensores nas rodas).',
+      'Examine os pneus: depois da frenagem eles mostram sinais de terem freado.',
+    ],
+    texto(p, r) { return `Velocidade estimada a partir da frenagem com sistema antitravamento (ABS), com distância de ${f2(n(p.d))} m e atrito efetivo de ABS calculado pela eq. 8.16 de NEGRINI NETO e KLEINÜBING (cap. VIII), a partir de coeficiente convencional entre ${f2(n(p.k_min))} e ${f2(n(p.k_max ?? p.k_min))}: entre ${f1(r.min)} e ${f1(r.max)} km/h. Ressalva: o cálculo de velocidade por frenagem ABS é tema ainda em discussão na literatura (ALMEIDA, 2010, cap. 9); o parâmetro de atrito limiar (0,3) é experimental.`; },
   },
   {
     id: 'curva',
@@ -89,7 +115,7 @@ export const METODOS = [
       'Meça a superelevação (inclinação transversal) com inclinômetro, voltada para dentro da curva.',
     ],
     texto(p, r) {
-      return `Raio de curvatura de ${f2(this.raio(p))} m${n(p.raio) ? '' : `, obtido pela corda de ${f2(n(p.corda))} m e flecha de ${f2(n(p.flecha))} m`}, coeficiente de atrito entre ${f2(n(p.k_min))} e ${f2(n(p.k_max))} e superelevação de ${f1(n(p.sup) || 0)}°. A velocidade limite para descrever a curva sem derrapar, pela igualdade entre a força de atrito e a força centrípeta (LEITE, cap. 13), está entre ${f1(r.min)} e ${f1(r.max)} km/h.`;
+      return `Raio de curvatura de ${f2(this.raio(p))} m${n(p.raio) ? '' : `, obtido pela corda de ${f2(n(p.corda))} m e flecha de ${f2(n(p.flecha))} m`}, coeficiente de atrito entre ${f2(n(p.k_min))} e ${f2(n(p.k_max))} e superelevação de ${f1(n(p.sup) || 0)}°. A velocidade limite para descrever a curva sem derrapar, pela igualdade entre a força de atrito e a força centrípeta (ALMEIDA, 2010, cap. 13), está entre ${f1(r.min)} e ${f1(r.max)} km/h.`;
     },
   },
   {
@@ -115,7 +141,7 @@ export const METODOS = [
       'Meça a inclinação da pista no ponto de saída com inclinômetro. Na dúvida, informe uma faixa.',
     ],
     texto(p, r) {
-      return `Velocidade de saída da pista calculada pela composição de movimento horizontal uniforme e queda livre (LEITE, cap. 12), com alcance horizontal de ${f2(n(p.X))} m, altura de queda de ${f2(n(p.H))} m e inclinação de ${f1(n(p.th_min) || 0)}° a ${f1(n(p.th_max) ?? n(p.th_min) ?? 0)}°: entre ${f1(r.min)} e ${f1(r.max)} km/h.`;
+      return `Velocidade de saída da pista calculada pela composição de movimento horizontal uniforme e queda livre (ALMEIDA, 2010, cap. 12), com alcance horizontal de ${f2(n(p.X))} m, altura de queda de ${f2(n(p.H))} m e inclinação de ${f1(n(p.th_min) || 0)}° a ${f1(n(p.th_max) ?? n(p.th_min) ?? 0)}°: entre ${f1(r.min)} e ${f1(r.max)} km/h.`;
     },
   },
   {
@@ -139,7 +165,7 @@ export const METODOS = [
       'O resultado é a velocidade da moto no instante da colisão; some a frenagem anterior com o método de frenagem (velocidade final = este resultado).',
     ],
     texto(p, r) {
-      return `Velocidade da motocicleta no instante da colisão estimada pelo lançamento do condutor (LEITE, cap. 12, item 5), com alcance de ${f2(n(p.X))} m, altura de ${f2(n(p.H))} m e ângulo de lançamento entre ${f1(n(p.th_min))}° e ${f1(n(p.th_max))}°: entre ${f1(r.min)} e ${f1(r.max)} km/h.`;
+      return `Velocidade da motocicleta no instante da colisão estimada pelo lançamento do condutor (ALMEIDA, 2010, cap. 12, item 5), com alcance de ${f2(n(p.X))} m, altura de ${f2(n(p.H))} m e ângulo de lançamento entre ${f1(n(p.th_min))}° e ${f1(n(p.th_max))}°: entre ${f1(r.min)} e ${f1(r.max)} km/h.`;
     },
   },
   {
@@ -155,8 +181,8 @@ export const METODOS = [
       ['Afundar grade do radiador e colmeia', 40, 45], ['Arrancar suspensão', 40, 45], ['Arrancar roda diretriz', 40, 45],
       ['Partir longarina', 50, 60], ['Arrancar roda motriz', 50, 60], ['Arrancar motor dos calços / deslocar motor', 60, 70]] }],
     calcular(p) { const o = this.entradas[0].opcoes.find((x) => x[0] === p.avaria); return o ? { min: o[1], max: o[2] } : null; },
-    medir: ['Fotografe e descreva as deformações da parte frontal; meça a profundidade da deformação a partir da posição original do para-choque.', 'Use apenas como parcela complementar, nunca isoladamente (LEITE, cap. 9).'],
-    texto(p, r) { return `Parcela de velocidade correspondente às avarias ("${p.avaria}"), estimada pela Tabela 9.02 de LEITE (cap. 9): ${f1(r.min)} a ${f1(r.max)} km/h. Valor aproximado, usado apenas como parcela de energia.`; },
+    medir: ['Fotografe e descreva as deformações da parte frontal; meça a profundidade da deformação a partir da posição original do para-choque.', 'Use apenas como parcela complementar, nunca isoladamente (ALMEIDA, 2010, cap. 9).'],
+    texto(p, r) { return `Parcela de velocidade correspondente às avarias ("${p.avaria}"), estimada pela Tabela 9.02 de ALMEIDA (2010, cap. 9): ${f1(r.min)} a ${f1(r.max)} km/h. Valor aproximado, usado apenas como parcela de energia.`; },
   },
   {
     id: 'danos_moto',
@@ -166,7 +192,7 @@ export const METODOS = [
     entradas: [{ k: 'X', label: 'Encurtamento da distância entre eixos (cm)', tipo: 'num' }],
     calcular(p) { const X = n(p.X); if (!X) return null; const a = 1.6 * X + 12, b = (5 / 3) * X + 5; return { min: Math.min(a, b), max: Math.max(a, b) }; },
     medir: ['Meça a distância entre eixos da moto danificada e compare com a especificação do modelo (manual ou moto igual).', 'Choques frontais contra obstáculo ou veículo; parcela aproximada.'],
-    texto(p, r) { return `Encurtamento de ${f1(n(p.X))} cm na distância entre eixos da motocicleta, correspondente, pelas equações de Fricke e de Irureta (apud LEITE, cap. 9), a velocidade de danos entre ${f1(r.min)} e ${f1(r.max)} km/h.`; },
+    texto(p, r) { return `Encurtamento de ${f1(n(p.X))} cm na distância entre eixos da motocicleta, correspondente, pelas equações de Fricke e de Irureta (apud ALMEIDA, 2010, cap. 9), a velocidade de danos entre ${f1(r.min)} e ${f1(r.max)} km/h.`; },
   },
   {
     id: 'soma',
@@ -179,8 +205,8 @@ export const METODOS = [
       if (!ks.length) return null;
       return faixa(p, ks, (q) => Math.sqrt(ks.reduce((s, k) => s + (q[k] || 0) ** 2, 0)));
     },
-    medir: ['Use quando o veículo dissipou energia em etapas: frenagem, danos, deslizamento após o impacto, lançamento.', 'Só some parcelas do mesmo veículo e quando não houver grande perda de massa ou carga (LEITE, cap. 9).'],
-    texto(p, r) { return `Velocidade total pela soma quadrática das parcelas de energia (LEITE, cap. 9, eq. 9.03): entre ${f1(r.min)} e ${f1(r.max)} km/h.`; },
+    medir: ['Use quando o veículo dissipou energia em etapas: frenagem, danos, deslizamento após o impacto, lançamento.', 'Só some parcelas do mesmo veículo e quando não houver grande perda de massa ou carga (ALMEIDA, 2010, cap. 9).'],
+    texto(p, r) { return `Velocidade total pela soma quadrática das parcelas de energia (ALMEIDA, 2010, cap. 9, eq. 9.03): entre ${f1(r.min)} e ${f1(r.max)} km/h.`; },
   },
   {
     id: 'kmedio',
@@ -194,7 +220,7 @@ export const METODOS = [
     ],
     calcular(p) { const m1 = n(p.m1), m2 = n(p.m2); if (!m1 || !m2) return null; return faixa(p, ['k1', 'k2'], (q) => (q.k1 * m1 + q.k2 * m2) / (m1 + m2)); },
     medir: ['Use quando, após a colisão, os veículos se deslocam juntos (acoplados) até parar. Depois use o resultado como k no método de frenagem.'],
-    texto(p, r) { return `Coeficiente de atrito médio ponderado pelas massas (LEITE, cap. 9, eq. 9.10): entre ${f2(r.min)} e ${f2(r.max)}.`; },
+    texto(p, r) { return `Coeficiente de atrito médio ponderado pelas massas (ALMEIDA, 2010, cap. 9, eq. 9.10): entre ${f2(r.min)} e ${f2(r.max)}.`; },
   },
 
   {
@@ -301,7 +327,7 @@ export const METODOS = [
       'A resistência à compressão do vidro depende do fabricante: registre marca e gravação do vidro (canto inferior) para obter o dado. O livro usa 245 a 250 kgf/cm² nos exemplos.',
       'O resultado é só a parcela gasta no rompimento: é uma velocidade mínima de impacto.',
     ],
-    texto(p, r) { return `Velocidade mínima de impacto estimada pela energia necessária ao rompimento do para-brisa (LEITE, cap. 17), considerando massa de ${f1(n(p.m))} kg, quebramento com diâmetro entre ${f1(n(p.diam_min))} e ${f1(n(p.diam_max ?? p.diam_min))} cm, afundamento entre ${f1(n(p.afund_min))} e ${f1(n(p.afund_max ?? p.afund_min))} cm e resistência do vidro entre ${f1(n(p.R_min))} e ${f1(n(p.R_max ?? p.R_min))} kgf/cm²: entre ${f1(r.min)} e ${f1(r.max)} km/h.`; },
+    texto(p, r) { return `Velocidade mínima de impacto estimada pela energia necessária ao rompimento do para-brisa (ALMEIDA, 2010, cap. 17), considerando massa de ${f1(n(p.m))} kg, quebramento com diâmetro entre ${f1(n(p.diam_min))} e ${f1(n(p.diam_max ?? p.diam_min))} cm, afundamento entre ${f1(n(p.afund_min))} e ${f1(n(p.afund_max ?? p.afund_min))} cm e resistência do vidro entre ${f1(n(p.R_min))} e ${f1(n(p.R_max ?? p.R_min))} kgf/cm²: entre ${f1(r.min)} e ${f1(r.max)} km/h.`; },
   },
   {
     id: 'atropelamento',
@@ -375,25 +401,183 @@ export const METODOS = [
 export const metodo = (id) => METODOS.find((m) => m.id === id) || null;
 export const fmtFaixa = (r, m) => (!r ? '—' : m && m.id === 'kmedio' ? `${f2(r.min)} a ${f2(r.max)}` : Math.abs(r.max - r.min) < 0.05 ? `${f1(r.min)} km/h` : `${f1(r.min)} a ${f1(r.max)} km/h`);
 
-// Coeficientes de atrito pneu x pavimento (veículo de passeio, frenagem com rodas travadas).
-// Traffic Institute, Northwestern University (Baker), reproduzida por LEITE, cap. 9, Tabela 9.10.
+// Coeficientes de atrito pneu x pavimento (frenagem com rodas travadas).
+// ALMEIDA (2010), cap. 9, Tabela 9.10; fonte original: NHTSA (1986). Conferida pelo perito em 08/12/2026.
 // [superfície, seco <50 km/h, seco >50, molhado <50, molhado >50]
 export const ATRITO = [
-  ['Concreto novo, rugoso', [0.80, 1.20], [0.70, 1.00], [0.50, 0.80], [0.40, 0.75]],
-  ['Concreto desgastado pelo tráfego', [0.60, 0.80], [0.60, 0.75], [0.45, 0.70], [0.45, 0.65]],
+  ['Concreto novo e rugoso', [0.80, 1.20], [0.70, 1.00], [0.50, 0.80], [0.40, 0.75]],
+  ['Concreto desgastado', [0.60, 0.80], [0.60, 0.75], [0.45, 0.70], [0.45, 0.65]],
   ['Concreto polido', [0.55, 0.75], [0.50, 0.65], [0.45, 0.65], [0.45, 0.60]],
-  ['Asfalto novo, rugoso', [0.80, 1.20], [0.65, 1.00], [0.50, 0.80], [0.45, 0.75]],
-  ['Asfalto desgastado pelo tráfego', [0.60, 0.80], [0.55, 0.70], [0.45, 0.70], [0.40, 0.65]],
+  ['Asfalto novo', [0.80, 1.20], [0.65, 1.00], [0.50, 0.80], [0.45, 0.75]],
+  ['Asfalto usado', [0.60, 0.80], [0.55, 0.70], [0.45, 0.70], [0.40, 0.65]],
   ['Asfalto polido', [0.55, 0.75], [0.45, 0.65], [0.45, 0.65], [0.40, 0.60]],
-  ['Asfalto com excesso de alcatrão (exsudado)', [0.50, 0.60], [0.35, 0.60], [0.30, 0.60], [0.25, 0.55]],
-  ['Paralelepípedo / tijolo novo', [0.75, 0.95], [0.60, 0.85], [0.50, 0.75], [0.45, 0.70]],
-  ['Paralelepípedo / tijolo polido', [0.60, 0.80], [0.55, 0.75], [0.40, 0.65], [0.40, 0.60]],
-  ['Cascalho compactado', [0.55, 0.85], [0.50, 0.80], [0.40, 0.80], [0.40, 0.60]],
+  ['Asfalto com excesso de alcatrão', [0.50, 0.60], [0.35, 0.60], [0.30, 0.60], [0.25, 0.55]],
+  ['Cascalho compacto', [0.55, 0.85], [0.50, 0.80], [0.40, 0.80], [0.40, 0.60]],
   ['Cascalho solto', [0.40, 0.70], [0.40, 0.70], [0.45, 0.75], [0.45, 0.75]],
+  ['Tijolo novo e rugoso', [0.75, 0.95], [0.60, 0.85], [0.50, 0.75], [0.45, 0.70]],
+  ['Tijolo polido', [0.60, 0.80], [0.55, 0.75], [0.40, 0.70], [0.40, 0.60]],
   ['Rocha triturada', [0.55, 0.75], [0.55, 0.75], [0.55, 0.75], [0.55, 0.75]],
+  ['Cinza compactada, escórias', [0.50, 0.70], [0.50, 0.70], [0.65, 0.75], [0.65, 0.75]],
+  ['Neve compacta', [0.30, 0.55], [0.35, 0.55], [0.30, 0.60], [0.30, 0.60]],
+  ['Neve solta', [0.10, 0.25], [0.10, 0.20], [0.30, 0.60], [0.30, 0.60]],
+  ['Gelo', [0.10, 0.25], [0.07, 0.20], [0.05, 0.10], [0.05, 0.10]],
 ];
-export const ATRITO_FONTE = 'Traffic Institute, Northwestern University, reproduzida em LEITE, cap. 9, Tabela 9.10 (conferir com o livro antes do uso no laudo)';
+export const ATRITO_FONTE = 'ALMEIDA (2010), cap. 9, Tabela 9.10; fonte original: NHTSA, National Highway Traffic Safety Administration (1986)';
 export const OUTROS_K = [
   ['Motocicleta deslizando tombada sobre asfalto', 0.55, 0.70], ['Metal (lataria) sobre asfalto', 0.40, 0.50],
   ['Corpo humano deslizando sobre asfalto', 0.80, 1.10], ['Rolamento livre, sem frenagem', 0.01, 0.02],
 ];
+
+// Aplicabilidade de cada método: requisitos que o local precisa ter (o perito confere no local),
+// locais ideais e limitações. Baseado nas mesmas fontes de cada método.
+const APLICABILIDADE = {
+  frenagem: {
+    requisitos: [
+      'Marcas de frenagem visíveis, com início e fim identificáveis.',
+      'Marcas atribuíveis com segurança ao veículo (bitola, alinhamento com os rodados, continuidade até a posição final ou até o sítio de colisão).',
+      'Tipo e estado do pavimento identificáveis, para escolher o coeficiente de atrito.',
+      'Inclinação longitudinal mensurável.',
+      'Se a frenagem terminou em colisão, velocidade de impacto estimável por outro método (sem ela, o resultado é só um mínimo).',
+    ],
+    ideais: ['Trecho reto, pavimento homogêneo, seco e limpo (sem areia, óleo ou barro).', 'Marca contínua até a parada, em local preservado.'],
+    limitacoes: [
+      'Dá velocidade mínima: a energia gasta antes do aparecimento das marcas e em deformações não entra.',
+      'O coeficiente de atrito tabelado é a maior fonte de incerteza; por isso o resultado sai em faixa.',
+      'Freio ABS ou frenagem parcial não deixa marca contínua (use o método de ABS).',
+      'Marca de derrapagem lateral (estrias diagonais) não é frenagem longitudinal: use o método da curva.',
+      'Perda de carga ou massa durante a frenagem invalida a soma de parcelas.',
+    ],
+  },
+  frenagem_abs: {
+    requisitos: ['Veículo comprovadamente equipado com ABS.', 'Marcas claras e pontilhadas de ABS com início e fim identificáveis.', 'Pavimento identificável para escolher o atrito convencional.'],
+    ideais: ['Pista seca, reta e homogênea (em pista molhada as marcas de ABS praticamente não aparecem).'],
+    limitacoes: [
+      'Tema controverso na literatura: o parâmetro de atrito limiar (0,3) é experimental e admitido como constante.',
+      'Com aderência diferente entre os lados do veículo (duas rodas no acostamento), o espaço de frenagem com ABS pode aumentar cerca de 70% (NHTSA, citado por NEGRINI): o método perde validade.',
+      'Em curvas o ABS pode não atuar plenamente.',
+      'ALMEIDA (2010) prefere o PCQM gráfico para veículos com ABS: se possível, confirme por outro método.',
+    ],
+  },
+  curva: {
+    requisitos: [
+      'Marca de derrapagem lateral em arco (estrias diagonais), deixada pelo veículo ao sair da trajetória; ou trajetória curva bem materializada.',
+      'Marca longa o bastante para medir corda e flecha (de preferência no primeiro terço da marca).',
+      'Superelevação (inclinação transversal) mensurável.',
+    ],
+    ideais: ['Curva de raio aproximadamente constante.', 'Pavimento homogêneo e marca nítida do pneu externo.'],
+    limitacoes: [
+      'Sem marca de derrapagem, o resultado é só a velocidade-limite que a curva comporta: não prova que o veículo estava nela.',
+      'Corda curta ou flecha pequena aumentam muito o erro do raio.',
+      'Veículos altos (caminhões, utilitários) podem tombar antes de derrapar.',
+    ],
+  },
+  lancamento: {
+    requisitos: [
+      'Ponto de decolagem (borda, rampa, barranco) e ponto do primeiro contato com o solo identificáveis.',
+      'Altura de queda e alcance horizontal mensuráveis entre esses dois pontos.',
+      'Inclinação da rampa de saída mensurável.',
+    ],
+    ideais: ['Voo livre, sem obstáculos (árvores, cercas, postes) entre a decolagem e o primeiro contato.', 'Primeiro impacto marcado no solo (sulco, marca de pneu, fragmentos).'],
+    limitacoes: [
+      'Despreza a resistência do ar e trata o veículo como ponto (centro de massa aproximado).',
+      'Se o veículo tocou algo durante o voo, o método não vale.',
+      'Medir até a posição final, e não até o primeiro contato, superestima a velocidade.',
+    ],
+  },
+  motoqueiro: {
+    requisitos: [
+      'Colisão frontal da motocicleta contra obstáculo que a detém bruscamente, com projeção do condutor para a frente.',
+      'Sítio de colisão e primeiro ponto de contato do corpo com o solo identificáveis (marca, sangue, capacete, vestes).',
+      'Altura do centro de massa do condutor sobre a moto estimável.',
+    ],
+    ideais: ['Corpo projetado livremente, sem bater no outro veículo ou em obstáculos.', 'Pavimento que registre o primeiro contato.'],
+    limitacoes: [
+      'Se só a posição final do corpo é conhecida, o alcance inclui o deslizamento: calcule o deslizamento à parte e some as parcelas.',
+      'O ângulo de lançamento (10° a 15°) é adotado, não medido.',
+      'Dá a velocidade da moto no impacto, não antes da frenagem.',
+    ],
+  },
+  danos_auto: {
+    requisitos: ['Deformação frontal do veículo por impacto contra obstáculo fixo ou equivalente.', 'Danos claramente atribuíveis a este evento (sem avarias antigas).'],
+    ideais: ['Colisão frontal contra objeto rígido (muro, poste largo, árvore).'],
+    limitacoes: [
+      'Tabela de médias de crash test (Endo): aproximação; nunca use isolada.',
+      'A energia de deformação depende da massa: os mesmos danos num veículo pesado correspondem a velocidade menor (ALMEIDA, 2010, cap. 9).',
+      'Não se aplica a impactos laterais ou traseiros.',
+    ],
+  },
+  danos_moto: {
+    requisitos: ['Colisão frontal da motocicleta.', 'Encurtamento da distância entre eixos mensurável, comparado com a especificação do modelo.'],
+    ideais: ['Impacto frontal contra obstáculo rígido ou lateral de automóvel.'],
+    limitacoes: ['Equações obtidas de poucos testes (Fricke: motos de 90 a 750 cc, até 64 km/h): fora dessa faixa, é extrapolação.', 'Aproximação: use como parcela, não isoladamente.'],
+  },
+  soma: {
+    requisitos: ['Cada parcela calculada por um método próprio, sobre trechos que não se sobrepõem.', 'Todas as parcelas do mesmo veículo.'],
+    ideais: ['Sequência bem definida: frenagem, impacto (danos), deslizamento ou lançamento.'],
+    limitacoes: ['Velocidades não se somam diretamente: só a soma quadrática (energia) é válida.', 'Não vale se houve grande perda de massa ou carga.', 'O erro de cada parcela entra no total.'],
+  },
+  kmedio: {
+    requisitos: ['Veículos acoplados percorrendo juntos o trecho pós-colisão.', 'Massas e coeficiente de cada um conhecidos.'],
+    ideais: ['Colisão traseira ou atropelamento de moto em que os veículos seguem engatados até parar.'],
+    limitacoes: ['Supõe a mesma desaceleração para o conjunto: se os veículos se separaram, não use.'],
+  },
+  pcqm1d: {
+    requisitos: [
+      'Colisão em linha: veículos na mesma direção (mesmo sentido ou sentidos opostos), sem ângulo relevante.',
+      'Sítio de colisão bem definido.',
+      'Posições finais dos dois veículos não alteradas e percursos pós-impacto mensuráveis.',
+      'Massas conhecidas (documento ou ficha técnica, mais ocupantes e carga).',
+    ],
+    ideais: ['Colisão traseira ou frontal alinhada, sem giro significativo após o impacto.', 'Colisão contra animal de grande porte com acoplamento.'],
+    limitacoes: [
+      'Colisões em ângulo exigem o PCQM em duas dimensões.',
+      'Giros e capotamentos após o impacto dissipam energia não computada: o resultado tende a ser mínimo.',
+      'Quando a massa do outro corpo é muito maior, pequenos erros nas velocidades pós-impacto viram grandes erros no resultado.',
+    ],
+  },
+  evitabilidade: {
+    requisitos: [
+      'Sítio de colisão definido.',
+      'Ponto de percepção determinável: pela visibilidade medida no local ou pela marca de frenagem somada ao tempo de reação.',
+      'Velocidade do veículo calculada por método válido.',
+      'Pavimento identificável para o coeficiente de atrito.',
+    ],
+    ideais: ['Frenagem marcada antes do sítio de colisão.', 'Obstáculo parado ou que surge de ponto bem definido (animal, veículo parado, objeto na pista).'],
+    limitacoes: [
+      'O resultado depende muito do tempo de reação adotado: justifique a escolha no laudo.',
+      'Considera só a parada por frenagem; não avalia manobra de desvio.',
+      'O ponto de percepção calculado é o mais cedo possível, não necessariamente o real.',
+      'Para pedestre atravessando, prefira o método de atropelamento PPP × PNE.',
+    ],
+  },
+  parabrisa: {
+    requisitos: [
+      'Para-brisa laminado com quebramento em "teia" causado pelo corpo do pedestre.',
+      'Diâmetro e afundamento da área de quebramento mensuráveis.',
+      'Massa do veículo conhecida e resistência do vidro obtida ou adotada com justificativa.',
+    ],
+    ideais: ['Veículo de passeio, impacto na região central do para-brisa, vidro sem trincas anteriores.'],
+    limitacoes: [
+      'Dá só a parcela gasta no rompimento: é uma velocidade mínima de impacto.',
+      'A resistência do vidro raramente vem do fabricante: declare o valor adotado.',
+      'Remoção da vítima ou manuseio do veículo pode alterar o afundamento.',
+    ],
+  },
+  atropelamento: {
+    requisitos: [
+      'Atropelamento clássico: pedestre atravessando a pista e veículo no sentido regular da via.',
+      'Sítio de colisão definido.',
+      'Bordo da pista de onde o pedestre partiu e sentido da travessia determinados (lesões, sede do impacto, projeção, testemunhas).',
+      'Velocidade total do veículo calculada por outro método (frenagem, para-brisa, projeção).',
+      'Idade do pedestre conhecida, ou adoção justificada da média.',
+    ],
+    ideais: ['Travessia perpendicular, em passo normal.', 'Via com bordo bem definido (meio-fio, linha de bordo, acostamento) e frenagem marcada.'],
+    limitacoes: [
+      'Supõe travessia perpendicular e velocidade constante do pedestre: corrida, hesitação ou travessia diagonal alteram o tempo base.',
+      'Não se aplica a pedestre parado na pista, andando no sentido longitudinal ou fora da pista.',
+      'A tabela de Casteel e Moss é estrangeira e para passo normal.',
+      'O tempo de reação adotado muda o PNE: justifique a escolha.',
+    ],
+  },
+};
+for (const m of METODOS) Object.assign(m, APLICABILIDADE[m.id] || {});
