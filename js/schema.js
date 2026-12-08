@@ -195,6 +195,21 @@ export const TABLES = {
     ],
   },
 
+  Calculo: {
+    label: 'Cálculo',
+    plural: 'Cálculos de velocidade',
+    parent: 'local_id',
+    prefix: 'C',
+    fields: [
+      { k: 'rotulo', label: 'Rótulo', type: 'text' },
+      { k: 'veiculo_id', label: 'Veículo (UT)', type: 'ref', ref: 'Veiculo' },
+      { k: 'metodo', label: 'Método', type: 'text', hidden: true },
+      { k: 'params', label: 'Parâmetros', type: 'text', hidden: true },
+      { k: 'resultado', label: 'Resultado', type: 'text', hidden: true },
+      { k: 'observacoes', label: 'Observações', type: 'textarea' },
+    ],
+  },
+
   Relato: {
     label: 'Relato',
     plural: 'Relatos',
@@ -293,7 +308,7 @@ export const TABLES = {
 };
 
 // Tabelas filhas exibidas na tela do local, na ordem.
-export const LOCAL_LISTS = ['Veiculo', 'Envolvido', 'Vestigio', 'PontoRef', 'Medida', 'Relato'];
+export const LOCAL_LISTS = ['Veiculo', 'Envolvido', 'Vestigio', 'PontoRef', 'Medida', 'Calculo', 'Relato'];
 
 // Colunas de controle presentes em todas as abas.
 export const META_KEYS = ['id', 'created_at', 'updated_at', 'deleted'];

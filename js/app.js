@@ -7,6 +7,7 @@ import { FICHAS, ROTEIROS, POPS, FONTES, fichaDoTipo, roteiroDoTipo, popsDoTipo 
 import { LISTAS_PADRAO } from './listas-padrao.js';
 import * as syncer from './sync.js';
 import { solve, distances, fmt, num } from './geo.js';
+import { METODOS, metodo as metodoCalc, fmtFaixa, ATRITO, ATRITO_FONTE, OUTROS_K } from './calc.js';
 
 const $app = document.getElementById('app');
 const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -459,6 +460,7 @@ function resumoItem(table, r, ctx) {
     case 'Vestigio': return [r.tipo, r.descricao].filter(Boolean).join(' · ');
     case 'PontoRef': return [r.papel, r.descricao].filter(Boolean).join(' · ');
     case 'Relato': return [r.fonte, r.relato].filter(Boolean).join(' · ');
+    case 'Calculo': return [ctx.nomes[r.veiculo_id], metodoCalc(r.metodo)?.titulo, r.resultado].filter(Boolean).join(' · ');
     case 'Medida': {
       const alvo = ctx.nomes[r.alvo_id] || r.descricao || '?';
       if (r.metodo === 'Trilateração') {
@@ -494,7 +496,8 @@ async function viewLocal(id) {
     ${!auto.includes(m.table) && sib[m.table][0] ? `<button class="btn block danger" data-act="removerModulo" data-id="${sib[m.table][0].id}">Remover este formulário</button>` : ''}</div></details>`).join('')
     + (extras.length ? `<details class="group" data-key="addmod"><summary>+ Adicionar formulário de outra natureza</summary><div class="body">
       ${extras.map((m) => `<button class="btn block" data-act="addModulo" data-table="${m.table}" data-local="${id}">+ ${esc(m.titulo)}</button>`).join('')}</div></details>` : '');
-  const listas = LOCAL_LISTS.map((t) => `<section class="lista">
+  const temTransito = mods.some((m) => m.table === 'CompTransito');
+  const listas = LOCAL_LISTS.filter((t) => t !== 'Calculo' || temTransito || sib.Calculo.length).map((t) => `<section class="lista">
     <div class="lista-head"><h2>${esc(TABLES[t].plural || TABLES[t].label)} <span class="pill">${sib[t].length}</span></h2>
       <div class="acoes">${t === 'Medida' ? `<a class="btn sm" href="#/medidas/${id}">Calculadas</a>` : ''}
       <button class="btn sm primary" data-act="novoItem" data-table="${t}" data-local="${id}" aria-label="Adicionar ${esc(TABLES[t].label)}">+ Adicionar</button></div></div>
@@ -531,6 +534,7 @@ async function viewLocal(id) {
 async function viewRec(table, id) {
   const rec = await db.get(id);
   if (!rec || rec.deleted === '1') return go('#/');
+  if (table === 'Calculo') return viewCalculo(rec);
   const ctx = await loadLocalCtx(rec.local_id);
   const back = `#/local/${rec.local_id}`;
   let fields = TABLES[table].fields;
@@ -550,6 +554,67 @@ async function viewRec(table, id) {
     <a class="btn block primary" href="${back}">Concluir</a>
     <button class="btn block danger" data-act="excluir" data-id="${id}" data-volta="${back}">Excluir</button>`;
   if (table === 'Vestigio') atualizaLinkFicha(rec.tipo);
+}
+
+// ---------- Fase 3: cálculo de velocidade ----------
+function calcParams(rec) { try { return JSON.parse(rec.params || '{}'); } catch { return {}; } }
+function calcDefaults(m, p) {
+  for (const e of m.entradas) {
+    if (e.padrao === undefined) continue;
+    if (e.tipo === 'faixa') { const [a, b] = Array.isArray(e.padrao) ? e.padrao : [e.padrao, e.padrao]; if (p[e.k + '_min'] === undefined) p[e.k + '_min'] = a; if (p[e.k + '_max'] === undefined) p[e.k + '_max'] = b; }
+    else if (p[e.k] === undefined) p[e.k] = e.padrao;
+  }
+  return p;
+}
+async function viewCalculo(rec) {
+  const ctx = await loadLocalCtx(rec.local_id);
+  const back = `#/local/${rec.local_id}`;
+  rec.__refopts = { veiculo_id: refOptions('Veiculo', ctx.sib) };
+  const m = metodoCalc(rec.metodo);
+  const p = m ? calcDefaults(m, calcParams(rec)) : {};
+  const avulsas = ctx.sib.Medida.filter((x) => x.metodo === 'Avulsa' && x.valor_m);
+  const usarMedida = (k) => avulsas.length ? `<select class="usar-medida" data-alvo="${k}"><option value="">usar uma medida avulsa…</option>${avulsas.map((a) => `<option value="${esc(a.valor_m)}">${esc((a.descricao || a.rotulo || 'Medida') + ': ' + a.valor_m + ' m')}</option>`).join('')}</select>` : '';
+  const ehK = (e) => /coeficiente|^k /i.test(e.label) || /^k\d?$/.test(e.k);
+  const tabK = (k) => `<select class="tab-atrito" data-alvo="${k}"><option value="">preencher pela tabela de atrito…</option>
+    ${ATRITO.map((a, i) => ['seco até 50 km/h', 'seco acima de 50 km/h', 'molhado até 50 km/h', 'molhado acima de 50 km/h'].map((c, j) => `<option value="${a[j + 1].join('|')}">${esc(a[0] + ' · ' + c + ' (' + a[j + 1].join('–') + ')')}</option>`).join('')).join('')}
+    ${OUTROS_K.map((o) => `<option value="${o[1]}|${o[2]}">${esc(o[0] + ' (' + o[1] + '–' + o[2] + ')')}</option>`).join('')}</select>`;
+  const inp = (k, ph = '') => `<input type="text" inputmode="decimal" data-p="${k}" value="${esc(p[k] ?? '')}" placeholder="${ph}">`;
+  const campos = !m ? '' : m.entradas.map((e) => {
+    let c;
+    if (e.tipo === 'faixa') c = `<div class="faixa">${inp(e.k + '_min', 'mínimo')}<span>a</span>${inp(e.k + '_max', 'máximo')}</div>${ehK(e) ? tabK(e.k) : ''}`;
+    else if (e.tipo === 'lista') c = `<select data-p="${e.k}"><option value="">—</option>${e.opcoes.map((o) => `<option ${p[e.k] === o[0] ? 'selected' : ''}>${esc(o[0])}</option>`).join('')}</select>`;
+    else c = inp(e.k) + (e.medida ? usarMedida(e.k) : '');
+    return `<div class="field"><label>${esc(e.label)}${e.opcional ? ' <span class="muted">(opcional)</span>' : ''}</label>${c}</div>`;
+  }).join('');
+  $app.innerHTML = `<a class="back" href="${back}">← ${esc(ctx.local.rotulo)} · BU ${esc(ctx.oc.bu)}</a>
+    <h1>${esc(rec.rotulo || 'Cálculo')}</h1>
+    <div class="card">${formHtml(rec, TABLES.Calculo.fields.filter((f) => ['rotulo', 'veiculo_id'].includes(f.k)))}
+      <div class="field"><label>Método</label><select id="calcMetodo"><option value="">Escolha o método…</option>
+      ${METODOS.map((x) => `<option value="${x.id}" ${x.id === rec.metodo ? 'selected' : ''}>${esc(x.titulo)}</option>`).join('')}</select></div></div>
+    ${m ? `<div class="card"><div class="formula">${esc(m.formula)}</div><p class="muted">Fonte: ${esc(m.fonte)}</p>${campos}</div>
+      <div class="card resultado"><div class="muted">Resultado</div><div id="calcRes" class="big">—</div></div>
+      <details class="group" data-key="calc_texto" open><summary>Texto de metodologia para o laudo</summary><div class="body"><p id="calcTexto" class="texto"></p>
+        <button class="btn sm" id="copiaTexto">Copiar texto</button></div></details>
+      <details class="group" data-key="calc_medir"><summary>Como medir no local</summary><div class="body"><ul class="pop">${m.medir.map((x) => `<li>${esc(x)}</li>`).join('')}</ul>
+        ${m.entradas.some(ehK) ? `<p class="muted">Tabela de atrito: ${esc(ATRITO_FONTE)}. Use a faixa mínima e máxima; o resultado sai em faixa.</p>` : ''}</div></details>` : ''}
+    <div class="card">${formHtml(rec, TABLES.Calculo.fields.filter((f) => f.k === 'observacoes'))}</div>
+    <a class="btn block primary" href="${back}">Concluir</a>
+    <button class="btn block danger" data-act="excluir" data-id="${rec.id}" data-volta="${back}">Excluir</button>`;
+  const recalcula = () => {
+    if (!m) return;
+    const r = m.calcular(p);
+    document.getElementById('calcRes').textContent = fmtFaixa(r, m);
+    document.getElementById('calcTexto').textContent = r ? m.texto(p, r) : 'Preencha os dados para gerar o texto.';
+    rec.params = JSON.stringify(p); rec.resultado = r ? fmtFaixa(r, m) : '';
+    queueSave(rec);
+  };
+  document.getElementById('calcMetodo').addEventListener('change', async (e) => { rec.metodo = e.target.value; rec.params = '{}'; rec.resultado = ''; queueSave(rec); await flushSaves(); viewCalculo(rec); });
+  $app.querySelectorAll('[data-p]').forEach((el) => el.addEventListener(el.tagName === 'SELECT' ? 'change' : 'input', () => { p[el.dataset.p] = el.value.replace(',', '.'); recalcula(); }));
+  const setP = (k, v) => { p[k] = v; const el = $app.querySelector(`[data-p="${k}"]`); if (el) el.value = v; };
+  $app.querySelectorAll('.usar-medida').forEach((el) => el.addEventListener('change', () => { if (el.value) { setP(el.dataset.alvo, el.value); recalcula(); } el.value = ''; }));
+  $app.querySelectorAll('.tab-atrito').forEach((el) => el.addEventListener('change', () => { if (el.value) { const [a, b] = el.value.split('|'); setP(el.dataset.alvo + '_min', a); setP(el.dataset.alvo + '_max', b); recalcula(); } el.value = ''; }));
+  document.getElementById('copiaTexto')?.addEventListener('click', () => { navigator.clipboard?.writeText(document.getElementById('calcTexto').textContent); toast('Texto copiado.'); });
+  if (m) recalcula();
 }
 
 function atualizaLinkFicha(tipo) {
@@ -629,8 +694,9 @@ async function montarVersao(localId) {
     if (f.type === 'datetime') return brDate(x);
     return x || '';
   };
-  const linhas = (r, table, ctx) => TABLES[table].fields.map((f) => {
+  const linhas = (r, table, ctx) => TABLES[table].fields.filter((f) => !(table === 'Calculo' && f.k === 'params')).map((f) => {
     let val = v(r, f);
+    if (table === 'Calculo' && f.k === 'metodo') val = metodoCalc(val)?.titulo || val;
     if (f.type === 'ref' && ctx) val = ctx.nomes[val] || '';
     return [f.label, val];
   });

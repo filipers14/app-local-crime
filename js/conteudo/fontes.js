@@ -17,6 +17,7 @@ export const FONTES = {
   'James et al.': 'JAMES, S. H.; KISH, P. E.; SUTTON, T. P. Principles of Bloodstain Pattern Analysis: Theory and Practice. Boca Raton: CRC Press, 2005.',
   'Bodziak (calçados)': 'BODZIAK, W. J. Footwear Impression Evidence: Detection, Recovery and Examination. 2. ed. Boca Raton: CRC Press, 2000.',
   'Bodziak (pneus)': 'BODZIAK, W. J. Tire Tread and Tire Track Evidence: Recovery and Forensic Examination. Boca Raton: CRC Press, 2008.',
+  'Leite': 'LEITE, Lino. Manual de Perícias em Acidentes de Trânsito (capítulos 9 a 17: cálculo de velocidade).',
   'Fricke': 'FRICKE, L. B. Traffic Accident Reconstruction. Evanston: Northwestern University Traffic Institute, 1990.',
   'Baker & Fricke': 'BAKER, J. S.; FRICKE, L. B. The Traffic-Accident Investigation Manual. Evanston: Northwestern University Traffic Institute, 1986.',
   'UNODC': 'UNODC. Crime scene and physical evidence awareness for non-forensic personnel. New York: United Nations, 2009.',

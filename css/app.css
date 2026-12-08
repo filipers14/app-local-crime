@@ -115,3 +115,7 @@ h2.secao { border-top: 1px solid var(--line); padding-top: 18px; margin-top: 26p
 .doc .fontes { margin-top: 14px; font-size: .9em; opacity: .85; } .doc .fontes summary { cursor: pointer; }
 .refs { display: flex; flex-wrap: wrap; gap: 6px; margin: 6px 0 10px; }
 details.group { scroll-margin-top: 76px; }
+.faixa { display: flex; gap: 8px; align-items: center; } .faixa input { flex: 1; min-width: 0; }
+.usar-medida, .tab-atrito { margin-top: 6px; width: 100%; font-size: .9em; }
+.formula { font-family: ui-monospace, monospace; background: var(--panel2); padding: 10px; border-radius: 8px; white-space: pre-wrap; }
+.resultado .big { font-size: 1.6em; font-weight: 700; color: var(--acc); }
