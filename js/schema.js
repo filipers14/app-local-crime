@@ -205,6 +205,80 @@ export const TABLES = {
       { k: 'relato', label: 'Relato', type: 'textarea' },
     ],
   },
+
+  // ---------- Módulos por natureza (1 registro por local) ----------
+  CompVida: {
+    label: 'Crime contra a vida / morte',
+    parent: 'local_id',
+    single: true,
+    fields: [
+      { k: 'n_cadaveres', label: 'Nº de cadáveres', type: 'number' },
+      { k: 'hipotese_inicial', label: 'Hipótese inicial', type: 'enum', list: 'CompVida|hipotese_inicial' },
+      { k: 'acesso', label: 'Acessos ao ambiente', type: 'enum', list: 'CompVida|acesso' },
+      { k: 'sinais_luta', label: 'Sinais de luta', type: 'enum', list: 'CompVida|sinais_luta' },
+      { k: 'desordem', label: 'Estado do ambiente', type: 'enum', list: 'CompVida|desordem' },
+      { k: 'indicios_limpeza', label: 'Indícios de limpeza ou alteração', type: 'enum', list: 'CompVida|indicios_limpeza' },
+      { k: 'instrumentos', label: 'Armas ou instrumentos no local', type: 'enumlist', list: 'CompVida|instrumentos' },
+      { k: 'vigilancia', label: 'Câmeras / vigilância', type: 'enum', list: 'CompVida|vigilancia' },
+      { k: 'violencia_mulher', label: 'Violência contra a mulher (POP 6.03)', type: 'enum', list: 'CompVida|violencia_mulher' },
+      { k: 'observacoes', label: 'Observações', type: 'textarea' },
+    ],
+  },
+
+  CompPatrimonio: {
+    label: 'Crime contra o patrimônio',
+    parent: 'local_id',
+    single: true,
+    fields: [
+      { k: 'ponto_acesso', label: 'Ponto(s) de acesso', type: 'enumlist', list: 'CompPatrimonio|ponto_acesso' },
+      { k: 'modo_violacao', label: 'Modo de violação', type: 'enumlist', list: 'CompPatrimonio|modo_violacao' },
+      { k: 'ferramenta', label: 'Instrumento / ferramenta presumível', type: 'text' },
+      { k: 'rotas', label: 'Rotas de entrada e saída', type: 'textarea' },
+      { k: 'revolvimento', label: 'Revolvimento', type: 'enum', list: 'CompPatrimonio|revolvimento' },
+      { k: 'bens', label: 'Bens atingidos', type: 'enumlist', list: 'CompPatrimonio|bens' },
+      { k: 'vigilancia', label: 'Câmeras / alarme', type: 'enum', list: 'CompPatrimonio|vigilancia' },
+      { k: 'epoca', label: 'Época provável do fato (CPP art. 171)', type: 'text' },
+      { k: 'observacoes', label: 'Observações', type: 'textarea' },
+    ],
+  },
+
+  CompIncendio: {
+    label: 'Incêndio / explosão',
+    parent: 'local_id',
+    single: true,
+    fields: [
+      { k: 'objeto', label: 'O que foi atingido', type: 'enum', list: 'CompIncendio|objeto' },
+      { k: 'area_m2', label: 'Área atingida (m²)', type: 'number' },
+      { k: 'intervencao', label: 'Intervenção dos bombeiros', type: 'enum', list: 'CompIncendio|intervencao' },
+      { k: 'focos', label: 'Focos', type: 'enum', list: 'CompIncendio|focos' },
+      { k: 'zona_origem', label: 'Zona de origem provável', type: 'textarea' },
+      { k: 'padroes_queima', label: 'Padrões de queima', type: 'enumlist', list: 'CompIncendio|padroes_queima' },
+      { k: 'fonte_ignicao_presente', label: 'Fontes de ignição presentes', type: 'enumlist', list: 'CompIncendio|fonte_ignicao_presente' },
+      { k: 'instalacao_eletrica', label: 'Instalação elétrica', type: 'enum', list: 'CompIncendio|instalacao_eletrica' },
+      { k: 'combustiveis', label: 'Combustíveis / acelerantes', type: 'text' },
+      { k: 'perigo', label: 'Perigo resultante para vida ou patrimônio (CPP art. 173)', type: 'textarea' },
+      { k: 'extensao_dano', label: 'Extensão do dano e valor estimado (CPP art. 173)', type: 'textarea' },
+      { k: 'observacoes', label: 'Observações', type: 'textarea' },
+    ],
+  },
+
+  CompTrabalho: {
+    label: 'Acidente de trabalho',
+    parent: 'local_id',
+    single: true,
+    fields: [
+      { k: 'atividade', label: 'Atividade / setor', type: 'enum', list: 'CompTrabalho|atividade' },
+      { k: 'mecanismo', label: 'Mecanismo', type: 'enum', list: 'CompTrabalho|mecanismo' },
+      { k: 'maquina', label: 'Máquina, equipamento ou estrutura envolvida', type: 'text' },
+      { k: 'protecoes', label: 'Proteções da máquina / estrutura', type: 'enum', list: 'CompTrabalho|protecoes' },
+      { k: 'parada_emergencia', label: 'Dispositivo de parada de emergência', type: 'enum', list: 'CompTrabalho|parada_emergencia' },
+      { k: 'epi_disponivel', label: 'EPIs disponíveis no local', type: 'enumlist', list: 'CompTrabalho|epi' },
+      { k: 'epi_em_uso', label: 'EPIs em uso pela vítima', type: 'enumlist', list: 'CompTrabalho|epi' },
+      { k: 'altura_queda_m', label: 'Altura de queda (m)', type: 'number' },
+      { k: 'nr_aplicavel', label: 'NR aplicável', type: 'enumlist', list: 'CompTrabalho|nr' },
+      { k: 'observacoes', label: 'Observações', type: 'textarea' },
+    ],
+  },
 };
 
 // Tabelas filhas exibidas na tela do local, na ordem.
@@ -230,4 +304,22 @@ export function isTransito(ocorrencia, local) {
   const n = (ocorrencia && ocorrencia.natureza) || '';
   const t = (local && local.tipo_local) || '';
   return /tr[âa]nsito/i.test(n) || /tr[âa]nsito/i.test(t);
+}
+
+// Módulos por natureza: qual tabela aparece para qual natureza ou tipo de local.
+const VIDA = /vida|morte|homic|feminic|latroc|suic|cad[áa]ver|ossada|les[ãa]o corporal/i;
+const PATR = /patrim|furto|roubo|arromb|latroc|dano ao/i;
+const INC = /inc[êe]ndio|explos/i;
+const TRAB = /trabalho/i;
+export const MODULOS = [
+  { table: 'CompTransito', titulo: 'Via e sinalização (trânsito)', teste: (n, t) => /tr[âa]nsito/i.test(n) || /tr[âa]nsito/i.test(t) },
+  { table: 'CompVida', titulo: 'Crime contra a vida / morte', teste: (n, t) => VIDA.test(n) || VIDA.test(t) },
+  { table: 'CompPatrimonio', titulo: 'Crime contra o patrimônio', teste: (n, t) => PATR.test(n) || PATR.test(t) },
+  { table: 'CompIncendio', titulo: 'Incêndio / explosão', teste: (n, t) => INC.test(n) || INC.test(t) },
+  { table: 'CompTrabalho', titulo: 'Acidente de trabalho', teste: (n, t) => TRAB.test(n) || TRAB.test(t) },
+];
+export function modulosDo(ocorrencia, local) {
+  const n = (ocorrencia && ocorrencia.natureza) || '';
+  const t = (local && local.tipo_local) || '';
+  return MODULOS.filter((m) => m.teste(n, t));
 }

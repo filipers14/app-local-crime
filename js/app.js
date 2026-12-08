@@ -1,5 +1,5 @@
 import * as db from './db.js';
-import { TABLES, LOCAL_LISTS, isTransito } from './schema.js';
+import { TABLES, LOCAL_LISTS, MODULOS, modulosDo } from './schema.js';
 import { LISTAS_PADRAO } from './listas-padrao.js';
 import * as syncer from './sync.js';
 import { solve, distances, fmt, num } from './geo.js';
@@ -138,7 +138,7 @@ function setValue(el, value) {
   rec[el.dataset.k] = value;
   queueSave(rec);
   if (rec._table === 'Medida' && el.dataset.k === 'metodo') flushSaves().then(render);
-  if (rec._table === 'Ocorrencia' && el.dataset.k === 'natureza' && location.hash.startsWith('#/local/')) flushSaves().then(render);
+  if (((rec._table === 'Ocorrencia' && el.dataset.k === 'natureza') || (rec._table === 'Local' && el.dataset.k === 'tipo_local')) && location.hash.startsWith('#/local/')) flushSaves().then(render);
   if (rec._table === 'Ocorrencia' && el.dataset.k === 'bu') checkBu(rec);
 }
 
@@ -362,7 +362,7 @@ async function loadLocalCtx(localId) {
   if (!local) return null;
   const oc = await db.get(local.ocorrencia_id);
   const sib = {};
-  for (const t of ['Preservacao', 'CompTransito', ...LOCAL_LISTS]) {
+  for (const t of ['Preservacao', ...MODULOS.map((m) => m.table), ...LOCAL_LISTS]) {
     sib[t] = (await db.children(t, 'local_id', localId)).sort((a, b) =>
       String(a.rotulo || a.created_at).localeCompare(String(b.rotulo || b.created_at), 'pt', { numeric: true }));
   }
@@ -396,8 +396,8 @@ async function viewLocal(id) {
   if (!ctx || ctx.local.deleted === '1') return go('#/');
   const { local, oc, sib } = ctx;
   const pres = sib.Preservacao[0] || { id: db.uuid(), _table: 'Preservacao', local_id: id, deleted: '0' };
-  const tran = sib.CompTransito[0] || { id: db.uuid(), _table: 'CompTransito', local_id: id, deleted: '0' };
-  const transito = isTransito(oc, local);
+  const novo = (t) => ({ id: db.uuid(), _table: t, local_id: id, deleted: '0' });
+  const modulos = modulosDo(oc, local).map((m) => `<details class="group"><summary>${esc(m.titulo)}</summary><div class="body">${formHtml(sib[m.table][0] || novo(m.table), TABLES[m.table].fields)}</div></details>`).join('');
   const listas = LOCAL_LISTS.map((t) => `
     <h2>${esc(TABLES[t].plural || TABLES[t].label)} <span class="pill">${sib[t].length}</span></h2>
     ${sib[t].map((r) => `<a class="item" href="#/rec/${t}/${r.id}"><div class="t">${esc(r.rotulo || r.metodo || r.fonte || TABLES[t].label)}</div>
@@ -413,7 +413,7 @@ async function viewLocal(id) {
       <a class="btn block" href="#/oc/${oc.id}">Abrir ocorrência${outros > 0 ? ` (mais ${outros} local${outros > 1 ? 'is' : ''})` : ''}</a></div></details>
     ${groupedForm(local, 'Local', false)}
     <details class="group"><summary>Isolamento e preservação</summary><div class="body">${formHtml(pres, TABLES.Preservacao.fields)}</div></details>
-    ${transito ? `<details class="group"><summary>Via e sinalização (trânsito)</summary><div class="body">${formHtml(tran, TABLES.CompTransito.fields)}</div></details>` : ''}
+    ${modulos || '<p class="muted">Escolha a natureza (na Ocorrência) ou o tipo de local (em Identificação) para abrir o módulo específico.</p>'}
     ${listas}
     <h2>Encerramento</h2>
     <p class="muted">Pasta no Drive: qualquer pasta em OCORRÊNCIAS cujo nome comece com o nº do BU. Se não existir, o app cria <b>${esc(pastaSugerida(oc, local))}</b>.</p>
@@ -525,7 +525,7 @@ async function montarVersao(localId) {
   const secoes = [{ titulo: 'Ocorrência', linhas: linhas(oc, 'Ocorrencia') }];
   secoes.push({ titulo: `Local ${l.rotulo || ''}`, linhas: linhas(l, 'Local') });
   if (ctx.sib.Preservacao[0]) secoes.push({ titulo: 'Isolamento e preservação', nivel: 2, linhas: linhas(ctx.sib.Preservacao[0], 'Preservacao') });
-  if (ctx.sib.CompTransito[0]) secoes.push({ titulo: 'Via e sinalização', nivel: 2, linhas: linhas(ctx.sib.CompTransito[0], 'CompTransito') });
+  for (const m of MODULOS) if (ctx.sib[m.table][0]) secoes.push({ titulo: m.titulo, nivel: 2, linhas: linhas(ctx.sib[m.table][0], m.table) });
   for (const t of LOCAL_LISTS) {
     for (const r of ctx.sib[t]) {
       secoes.push({ titulo: `${TABLES[t].label} ${r.rotulo || resumoItem(t, r, ctx)}`, nivel: 2, linhas: linhas(r, t, ctx) });

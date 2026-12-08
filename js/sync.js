@@ -91,7 +91,8 @@ export function sync(onStatus = () => {}) {
       }
       // Registro já sincronizado que sumiu da planilha: foi apagado lá; remove do celular.
       for (const r of await db.everything()) {
-        if (r._synced && !r._dirty && !seen.has(r.id)) await db.remove(r.id);
+        // Só vale para abas que a planilha devolveu (um script antigo pode não conhecer tabelas novas).
+        if (r._synced && !r._dirty && !seen.has(r.id) && data.tables[r._table]) await db.remove(r.id);
       }
       if (data.listas) await db.setMeta('listas', parseListas(data.listas));
       await db.setMeta('last_sync', new Date().toISOString());

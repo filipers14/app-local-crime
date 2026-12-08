@@ -16,7 +16,10 @@
 var OCORRENCIAS_FOLDER_ID = '1sZNTiKg6esUyW1NmtPHAD8KN3iKmt27O';
 var HIST_FOLDER_NAME = 'HISTORICO DE ATUALIZACOES';
 var TABLES = ['Ocorrencia', 'Local', 'Preservacao', 'CompTransito', 'Veiculo', 'Envolvido',
-              'Vestigio', 'PontoRef', 'Medida', 'Relato'];
+              'Vestigio', 'PontoRef', 'Medida', 'Relato',
+              'CompVida', 'CompPatrimonio', 'CompIncendio', 'CompTrabalho', 'Diligencia'];
+// Tabelas futuras: o app pode pedir qualquer nome simples; a aba é criada na primeira gravação.
+function tabelaValida_(t) { return TABLES.indexOf(t) >= 0 || /^[A-Z][A-Za-z0-9]{2,30}$/.test(String(t)); }
 var LISTAS_SHEET = 'cfg_listas';
 var SPREADSHEET_ID = '1alvV9IYzXiLw9qSJSdBvaoTAX4WO3PunDswTRhXQXl0';
 function ss_() { return SpreadsheetApp.openById(SPREADSHEET_ID); }
@@ -46,7 +49,7 @@ function doPost(e) {
     lock.waitLock(30000);
     try {
       if (req.action === 'ping') out = { app: 'local-crime-sync' };
-      else if (req.action === 'pull') out = pull_();
+      else if (req.action === 'pull') out = pull_(req);
       else if (req.action === 'push') out = push_(req.changes || []);
       else if (req.action === 'snapshot') out = snapshot_(req);
       else throw new Error('Ação desconhecida: ' + req.action);
@@ -96,9 +99,10 @@ function readTable_(name) {
   return rows;
 }
 
-function pull_() {
+function pull_(req) {
   var tables = {};
-  TABLES.forEach(function (t) { tables[t] = readTable_(t); });
+  var pedidas = (req && req.tables && req.tables.length) ? req.tables.filter(tabelaValida_) : TABLES;
+  pedidas.forEach(function (t) { tables[t] = ss_().getSheetByName(t) ? readTable_(t) : []; });
   var listas = [];
   var ls = ss_().getSheetByName(LISTAS_SHEET);
   if (ls) listas = ls.getDataRange().getValues().slice(1).map(function (r) { return r.map(String); });
@@ -108,7 +112,7 @@ function pull_() {
 function push_(changes) {
   var byTable = {};
   changes.forEach(function (c) {
-    if (TABLES.indexOf(c.table) < 0) throw new Error('Tabela inválida: ' + c.table);
+    if (!tabelaValida_(c.table)) throw new Error('Tabela inválida: ' + c.table);
     (byTable[c.table] = byTable[c.table] || []).push(c.record);
   });
   var count = 0;
