@@ -333,6 +333,16 @@ function refOptions(table, siblingsByTable) {
     }
     return out;
   }
+  if (table === 'PONTO') {
+    // Referências: primeiro os PRs fixos, depois qualquer ponto que já possa ter sido medido.
+    const out = [];
+    for (const t of ['PontoRef', 'Vestigio', 'Veiculo', 'Envolvido']) {
+      for (const r of siblingsByTable[t] || []) {
+        out.push([r.id, `${r.rotulo || ''} · ${r.tipo || r.especie || r.papel || TABLES[t].label}`]);
+      }
+    }
+    return out;
+  }
   return (siblingsByTable[table] || []).map((r) => [r.id, `${r.rotulo || ''} ${r.tipo || r.especie || r.papel || r.descricao || ''}`.trim()]);
 }
 
@@ -446,9 +456,11 @@ async function viewMedidas(localId) {
     ${warnings.map((w) => `<div class="card warn">${esc(w)}</div>`).join('')}
     ${svg}
     <h2>Coordenadas</h2>
-    <table class="grid"><tr><th>Ponto</th><th class="n">X</th><th class="n">Y</th><th class="n">Controle</th></tr>
+    <table class="grid"><tr><th>Ponto</th><th class="n">X</th><th class="n">Y</th><th class="n">Controle</th><th class="n">Nível</th></tr>
     ${ids.map((i) => `<tr><td>${esc(ctx.nomes[i] || '')}</td><td class="n">${fmt(pos[i].x)}</td><td class="n">${fmt(pos[i].y)}</td>
-      <td class="n">${pos[i].rms !== undefined ? `±${fmt(pos[i].rms * 100, 0)} cm (${pos[i].nrefs} ref.)` : ''}</td></tr>`).join('')}</table>
+      <td class="n">${pos[i].rms !== undefined ? `±${fmt(pos[i].rms * 100, 0)} cm (${pos[i].nrefs} ref.)` : ''}</td>
+      <td class="n">${pos[i].nivel || '—'}</td></tr>`).join('')}</table>
+    <p class="muted">Nível 1 = medido a partir de pontos de referência fixos. Nível 2 ou mais = medido a partir de outro ponto já medido (encadeado); cada nível soma o erro dos pontos usados. Para distâncias que entram em cálculo de velocidade, meça direto com a trena (método Avulsa).</p>
     <h2>Distâncias entre pontos</h2>
     <table class="grid"><tr><th>De</th><th>Até</th><th class="n">Distância</th></tr>
     ${dists.map((d) => `<tr><td>${esc(d.a)}</td><td>${esc(d.b)}</td><td class="n">${fmt(d.d)}</td></tr>`).join('')}</table>

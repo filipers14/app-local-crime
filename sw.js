@@ -1,5 +1,5 @@
 // Service worker: guarda o app no celular para abrir sem internet.
-const VERSION = 'v1.0.0';
+const VERSION = 'v1.1.0';
 const CACHE = 'local-crime-' + VERSION;
 const FILES = ['./', 'index.html', 'css/app.css', 'js/app.js', 'js/db.js', 'js/schema.js', 'js/sync.js', 'js/geo.js',
   'js/listas-padrao.js', 'manifest.webmanifest', 'icons/icon-192.png', 'icons/icon-512.png'];

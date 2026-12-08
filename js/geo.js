@@ -67,21 +67,22 @@ export function solve(pontos, medidas, nomes = {}) {
     warnings.push(`Informe a distância de ${eixo.rotulo || 'PR-B'} até a origem (campo do ponto de referência).`);
     return { pos, warnings };
   }
-  pos[origem.id] = { x: 0, y: 0, nrefs: 0, fonte: 'origem' };
-  pos[eixo.id] = { x: d, y: 0, nrefs: 0, fonte: 'eixo' };
+  pos[origem.id] = { x: 0, y: 0, nrefs: 0, fonte: 'origem', nivel: 0 };
+  pos[eixo.id] = { x: d, y: 0, nrefs: 0, fonte: 'eixo', nivel: 0 };
 
   const tri = medidas.filter((m) => m.metodo === 'Trilateração' && m.alvo_id);
   const xy = medidas.filter((m) => m.metodo === 'Cartesiano' && m.alvo_id);
 
   for (const m of xy) {
     const x = num(m.x_m), y = num(m.y_m);
-    if (Number.isFinite(x) && Number.isFinite(y)) pos[m.alvo_id] = { x, y, nrefs: 0, fonte: 'cartesiano' };
+    if (Number.isFinite(x) && Number.isFinite(y)) pos[m.alvo_id] = { x, y, nrefs: 0, fonte: 'cartesiano', nivel: 1 };
     else warnings.push(`${nomes[m.alvo_id] || 'Medida'}: X e Y precisam ser preenchidos.`);
   }
 
-  // Resolve em passadas: um PR de controle posicionado passa a servir de referência.
+  // Resolve em passadas: qualquer ponto já posicionado (PR de controle ou vestígio) passa a servir de referência.
+  // nivel: 0 = PR-A/PR-B; 1 = medido de pontos nível 0; n+1 = medido a partir de um ponto de nível n (encadeado).
   let pending = tri.slice();
-  for (let pass = 0; pass < 10 && pending.length; pass++) {
+  for (let pass = 0; pass < 200 && pending.length; pass++) {
     const next = [];
     for (const m of pending) {
       const refs = [];
@@ -89,26 +90,29 @@ export function solve(pontos, medidas, nomes = {}) {
         const rid = m[`ref${i}_id`], r = num(m[`dist${i}_m`]);
         if (rid && Number.isFinite(r) && pos[rid]) refs.push({ id: rid, c: pos[rid], r });
       }
+      const name0 = nomes[m.alvo_id] || 'Medida';
+      if ([1, 2, 3, 4].some((i) => m[`ref${i}_id`] === m.alvo_id)) { warnings.push(`${name0}: o ponto medido não pode ser referência de si mesmo.`); continue; }
       const declared = [1, 2, 3, 4].filter((i) => m[`ref${i}_id`] && Number.isFinite(num(m[`dist${i}_m`]))).length;
       if (refs.length < declared || refs.length < 2) { next.push(m); continue; }
       const side = (m.lado || '').startsWith('Direita') ? -1 : 1;
+      const nivel = Math.max(...refs.map((r) => pos[r.id].nivel || 0)) + 1;
       const first = intersect2(refs[0].c, refs[0].r, refs[1].c, refs[1].r, side);
       const name = nomes[m.alvo_id] || 'Medida';
       if (first.error) { warnings.push(`${name}: ${first.error}`); continue; }
       if (!m.lado) warnings.push(`${name}: lado não informado; foi assumido "Esquerda".`);
       if (refs.length >= 3) {
         const ls = leastSquares(refs, first);
-        pos[m.alvo_id] = { x: ls.x, y: ls.y, rms: ls.rms, nrefs: refs.length, fonte: 'trilateração' };
+        pos[m.alvo_id] = { x: ls.x, y: ls.y, rms: ls.rms, nrefs: refs.length, fonte: 'trilateração', nivel };
         if (ls.rms > 0.10) warnings.push(`${name}: divergência de ${fmt(ls.rms * 100, 0)} cm entre as referências. Confira as medidas.`);
       } else {
-        pos[m.alvo_id] = { x: first.x, y: first.y, nrefs: 2, fonte: 'trilateração' };
+        pos[m.alvo_id] = { x: first.x, y: first.y, nrefs: 2, fonte: 'trilateração', nivel };
       }
     }
     if (next.length === pending.length) break;
     pending = next;
   }
   for (const m of pending) {
-    warnings.push(`${nomes[m.alvo_id] || 'Medida'}: precisa de duas referências já posicionadas, com distância preenchida.`);
+    warnings.push(`${nomes[m.alvo_id] || 'Medida'}: precisa de duas referências já posicionadas, com distância preenchida (confira se uma referência não depende deste próprio ponto).`);
   }
   return { pos, warnings };
 }
