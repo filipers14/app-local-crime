@@ -1,0 +1,267 @@
+# Marca de ferramenta
+> Marca deixada por uma ferramenta ou instrumento (pé de cabra, chave de fenda, alicate, corta-vergalhão, faca, martelo) na superfície que ela forçou, cortou ou golpeou.
+## Tipos
+- Por compressão ou impressão: a ferramenta pressiona e deixa a forma de sua ponta (alavancamento, golpe).
+- Por deslizamento ou estriada: a ferramenta escorrega e deixa estrias paralelas (raspagem, corte).
+- Por corte: corte de cadeados, correntes, fios, telas (alicate, serra, corta-vergalhão).
+- Combinadas (alavanca que primeiro comprime e depois escorrega).
+## Análises aplicáveis
+- Características de classe: largura e forma da ponta, tipo de corte (cisalhamento, serra, alicate).
+- Microcomparação das estrias com padrões produzidos pela ferramenta suspeita no laboratório.
+- Busca de vestígios de transferência: tinta da porta na ferramenta, metal da ferramenta na porta.
+## Importância no local
+- Mostra o ponto de entrada, o método e o sentido da força (de fora para dentro).
+- Indica o tipo e a largura da ferramenta usada; responde ao CPP, art. 171 (instrumento e meio usados no rompimento de obstáculo).
+- Permite ligar locais diferentes (mesma ferramenta em vários furtos) e ligar a ferramenta apreendida ao local.
+- Marca recente versus antiga: metal brilhante sem oxidação, lascas de tinta soltas, poeira ausente.
+## Mecanismos de criação e dinâmica
+- O metal mais duro da ferramenta marca o material mais macio; as imperfeições da ferramenta (uso, afiação) criam estrias próprias.
+- O ângulo e a pressão mudam a aparência da marca.
+## Coleta, acondicionamento e transporte
+- Nunca encaixar a ferramenta suspeita na marca: altera os dois vestígios.
+- Se a peça for removível (cilindro, fechadura, cadeado, pedaço da esquadria), recolher a peça, proteger a área marcada com papel, em caixa.
+- Se fixa: moldar com silicone de adição (partes iguais de base e catalisador, misturar cerca de 1 min, sem luvas de látex nessa etapa, aplicar e aguardar a presa; POP 6.03, 4.2.4.11).
+- Ferramenta encontrada: proteger a ponta, coletar em caixa, segurando pelo cabo (pode ter impressões e DNA).
+## Forma de documentação
+- Fotografia de localização, médio alcance e detalhe com escala, perpendicular, com luz oblíqua.
+- Medir largura e profundidade da marca e altura em relação ao piso; descrever orientação.
+## Reconhecimento
+- Observe batentes, fechaduras, trincos, dobradiças, cadeados, janelas, cofres, caixas eletrônicos e gavetas.
+- Lanterna em luz rasante. Procure lascas de tinta e madeira no chão sob o ponto marcado.
+@fontes: POP 6.02; POP 6.03; CPP; Velho et al.
+
+# Marca de arrombamento
+> Conjunto de danos e marcas produzidos para vencer um obstáculo (porta, janela, portão, cadeado, cofre, muro, telhado, veículo) e permitir o acesso ou a subtração.
+## Tipos
+- Rompimento por força: alavancamento, golpes (chute, ombro, aríete), arrancamento de grades.
+- Corte: cadeado, corrente, tela, grade, cerca.
+- Quebra ou extração do cilindro da fechadura.
+- Destruição de parede, telhado ou forro (entrada por cima).
+- Quebra de vidro.
+- Abertura sem dano aparente (chave falsa, mixa, uso da chave verdadeira): procurar marcas finas no cilindro.
+- Escalada (marca de calçado em muros, telhas deslocadas, vegetação quebrada).
+## Análises aplicáveis
+- Ver fichas de Marca de ferramenta, Fragmentos de vidro e Marca de calçado.
+- Exame da fechadura e do cilindro em laboratório (abertura por manipulação).
+## Importância no local
+- Caracteriza o rompimento de obstáculo e a escalada (qualificadoras do furto; CPP, art. 171: os peritos devem descrever os vestígios e indicar com que instrumentos, por que meios e em que época presumem ter sido o fato praticado).
+- Define o ponto e o sentido do acesso (de fora para dentro). Força aplicada de dentro para fora, fragmentos do lado errado ou dano incapaz de permitir a passagem sugerem simulação.
+- Estimativa de época: oxidação, poeira, teias, umidade nas superfícies expostas.
+## Mecanismos de criação e dinâmica
+- A força concentra-se na região da lingueta da fechadura e nos pontos de fixação (dobradiças, parafusos); a deformação aponta o lado onde a força foi aplicada.
+- Lascas e fragmentos caem para o lado para onde o obstáculo foi empurrado.
+## Coleta, acondicionamento e transporte
+- Cilindros, cadeados, fragmentos de esquadria e ferramentas abandonadas: coletar conforme a ficha de Marca de ferramenta.
+- Buscar impressões papilares e DNA de toque no obstáculo e nas superfícies de apoio antes de manipular.
+## Forma de documentação
+- Fotografar o acesso dos dois lados, antes de abrir ou fechar; detalhes com escala.
+- Descrever: tipo de obstáculo, material, estado do mecanismo de travamento, danos, sentido da força, se o vão aberto permite a passagem de uma pessoa (medir).
+## Reconhecimento
+- Examine todos os acessos, não só o informado. Verifique telhados, forros, muros, janelas de banheiro e áreas de serviço.
+- Compare com dano antigo (pintura sobre a marca, sujeira acumulada).
+@fontes: POP 6.02; CPP; Velho et al.
+
+# Arma de fogo
+> Arma que lança projéteis pela expansão dos gases da queima de propelente. Liga autor, vítima e local pelos elementos de munição que produz.
+## Tipos
+- Curtas: revólver (estojos ficam no tambor), pistola (estojos ejetados).
+- Longas: espingarda (alma lisa, cartuchos com balins), carabina, fuzil, rifle.
+- Artesanais ou de fabricação caseira; armas de pressão e simulacros (registrar o que é).
+## Análises aplicáveis
+- Exame de eficiência e funcionamento (aptidão para disparos).
+- Identificação (marca, modelo, calibre, número de série; revelação de numeração raspada).
+- Microcomparação balística com projéteis e estojos questionados; inclusão em banco de perfis balísticos.
+- Papiloscopia e DNA de toque (empunhadura, gatilho, ferrolho, carregador, cartuchos).
+- Pesquisa de sangue e tecidos no cano (disparo encostado).
+## Importância no local
+- Ligada aos estojos e projéteis, comprova qual arma disparou.
+- Posição e estado da arma (cão armado, trava, cartuchos deflagrados no tambor, cartucho na câmara) são essenciais para avaliar suicídio, homicídio ou simulação.
+- Arma na mão do cadáver: verificar se a posição é compatível com a queda; espasmo cadavérico é raro.
+- Ausência de arma em morte por disparo afasta o suicídio, salvo remoção por terceiros.
+## Mecanismos de criação e dinâmica
+- No disparo, a arma imprime marcas próprias no estojo (percussor, culatra, extrator, ejetor) e no projétil (raiamento do cano).
+- Pistolas ejetam o estojo, em geral para a direita e para trás, mas o padrão varia por arma e por posição de tiro, e o estojo pode quicar e rolar.
+## Coleta, acondicionamento e transporte
+- Segurança primeiro: em local adequado, retirar o carregador, depois o cartucho da câmara, desarmar o cão, acionar as travas e manter o ferrolho aberto, nessa ordem (POP 6.03, 4.2.4.8).
+- Antes de manusear, avaliar coleta de DNA e impressões (POP 6.03 prioriza DNA e depois papiloscopia na arma).
+- Revólver: antes de abrir, marcar a câmara alinhada ao cano; registrar a posição de cada cartucho e estojo no tambor (desenho numerado).
+- Segurar pelo guarda-mato (com barbante ou pelos dedos com luva), pela placa da empunhadura ou pela argola da coronha; nunca introduzir objetos no cano.
+- Acondicionar em caixa rígida, fixada para não se mover; munição em embalagem separada e transparente (Manual de Cadeia de Custódia PCES). Lacrar e identificar.
+## Forma de documentação
+- Fotografar no local exato, antes de tocar, nos dois lados, com escala; registrar distância e posição em relação ao corpo e pontos fixos.
+- Descrever: tipo, marca, modelo, calibre, número de série, acabamento, estado de conservação, estado das travas e do cão, conteúdo do carregador e do tambor.
+## Reconhecimento
+- Procure sob o corpo e móveis, em gavetas, lixeiras, caixas d'água, vasos sanitários, matas e terrenos vizinhos, interior de veículos.
+@fontes: POP 6.01; POP 6.03; MCC-PCES; Tocchetto; Velho et al.
+
+# Munição
+> Cartucho íntegro (não disparado) ou com falha de disparo. Composto por estojo, espoleta, carga propelente e projétil (ou balins e bucha, em cartuchos de espingarda).
+## Tipos
+- Cartucho íntegro, nunca percutido.
+- Cartucho percutido e não deflagrado (negas ou falha): tem marca de percussão na espoleta.
+- Cartuchos de alma lisa (espingarda) com balins ou balote.
+- Munição recarregada ou artesanal.
+## Análises aplicáveis
+- Identificação de calibre e fabricante pela inscrição na base do estojo (headstamp).
+- Microcomparação da marca de percussão (cartucho com falha) com a arma.
+- Papiloscopia e DNA de toque (quem municiou a arma).
+## Importância no local
+- Indica calibre e tipo de munição usada; liga lotes encontrados com suspeito.
+- Cartucho com falha mostra tentativa de disparo e pode ser ligado à arma.
+- Cartuchos caídos junto à arma ou no trajeto indicam recarga ou pane.
+## Mecanismos de criação e dinâmica
+- O percussor amassa a espoleta; se não deflagra, fica a marca sem a queima.
+- Cartuchos podem ser ejetados manualmente em panes ou ao desmuniciar.
+## Coleta, acondicionamento e transporte
+- Pegar com dedos protegidos por luvas (POP 6.03, 4.2.4.8), sem pinça metálica.
+- Embalagem plástica transparente ou envelope de papel, um por cartucho quando precisar de confronto; em caixa protegida contra impacto.
+- Nunca transportar dentro da arma.
+## Forma de documentação
+- Fotografar no lugar com escala e número; medir posição; descrever inscrições da base, tipo de projétil e marcas.
+## Reconhecimento
+- Procure próximo à arma, no trajeto do atirador, em bolsos, mochilas e veículos.
+@fontes: POP 6.03; MCC-PCES; Tocchetto
+
+# Projétil
+> Parte da munição que é lançada pelo cano: projétil inteiro, deformado, fragmentado, camisa (jaqueta), núcleo, balins ou balote.
+## Tipos
+- Encamisado (total ou parcial), de chumbo nu, expansivo (ponta oca), balins (espingarda).
+- Íntegro, deformado, fragmentado.
+- Encontrado livre no chão, alojado em parede, móvel, veículo ou corpo.
+## Análises aplicáveis
+- Calibre nominal, peso e tipo.
+- Características de classe do raiamento (número de cheios e raias, sentido de giro, largura) e individualizadoras (estrias), para microcomparação com a arma.
+- DNA e tecidos aderidos (projétil que transfixou o corpo).
+## Importância no local
+- Liga a arma ao local e à vítima; o número de projéteis ajuda a estimar o número de disparos.
+- Projétil alojado fixa um ponto da trajetória; com o orifício de entrada e a altura, permite reconstruir a direção e a posição aproximada do atirador.
+- Projétil transfixante no chão sob o corpo indica que a vítima estava caída ao ser atingida.
+## Mecanismos de criação e dinâmica
+- O raiamento do cano grava estrias no projétil; impactos deformam e podem apagar parte delas.
+- Ricochete muda a trajetória e deixa marcas de raspagem no anteparo e no projétil.
+## Coleta, acondicionamento e transporte
+- Pegar com dedos protegidos por luvas ou pinça plástica; nunca com alicate, chave de fenda ou pinça metálica (POP 6.03, 4.2.2 e 4.2.4.8).
+- Alojado: analisar o ângulo do disparo antes; escavar em volta da perfuração com instrumento limpo, sem tocar o projétil, até soltá-lo.
+- Com sangue ou tecido e interesse em DNA: não lavar; deixar secar e embalar em papel.
+- Cada projétil ou fragmento em embalagem própria, envolvido em papel ou algodão para não atritar, dentro de pote ou caixa rígida; identificar origem (MCC-PCES).
+## Forma de documentação
+- Fotografar o orifício e o projétil no lugar, com escala; medir altura do chão e distância de pontos fixos; descrever ângulo aparente do orifício.
+## Reconhecimento
+- Siga a trajetória além do corpo: paredes, forros, móveis, colchões, vidraças, portas, carroceria e bancos de veículos, solo.
+- Detector de metais em áreas externas.
+@fontes: POP 6.01; POP 6.03; MCC-PCES; Tocchetto
+
+# Estojo
+> Cápsula metálica (ou plástica, em cartuchos de espingarda) que contém a espoleta e a carga do cartucho e fica após o disparo. Em armas semiautomáticas e automáticas, é ejetado no local.
+## Tipos
+- Estojo de arma curta (pistola), de arma longa (fuzil, carabina), de espingarda (plástico com base metálica).
+- Estojo deflagrado ejetado no chão ou retido no tambor do revólver.
+## Análises aplicáveis
+- Calibre e fabricante pela inscrição da base.
+- Microcomparação das marcas de percussão, culatra, extrator e ejetor com a arma ou com outros estojos (liga ocorrências diferentes).
+- Inclusão em banco de perfis balísticos.
+- Papiloscopia e DNA de toque (quem municiou).
+## Importância no local
+- Prova disparo naquele local e o número mínimo de tiros por arma.
+- Calibres ou marcas de culatra diferentes indicam mais de uma arma e podem indicar mais de um atirador.
+- A distribuição dos estojos sugere a área de onde o atirador disparou e se ele se deslocou (com cautela: o padrão de ejeção varia e os estojos rolam e quicam).
+- Ausência de estojos com vítima de disparo: revólver, recolhimento pelo autor ou disparo de outro local.
+## Mecanismos de criação e dinâmica
+- O extrator puxa o estojo e o ejetor o lança para fora, geralmente à direita e para trás do atirador; superfícies duras, inclinação e obstáculos mudam a posição final.
+## Coleta, acondicionamento e transporte
+- Com dedos protegidos por luvas, sem pinça metálica (POP 6.03, 4.2.4.8).
+- Cada estojo em embalagem separada e identificada com o número do vestígio, em caixa protegida.
+- Avaliar coleta de DNA de toque antes de manusear (estojo tocado na municiação).
+## Forma de documentação
+- Numerar com placa, fotografar com escala, medir posição de cada estojo por coordenadas (aba Medidas).
+- Registrar a superfície (asfalto, terra, piso) e possíveis interferências (pisoteio, veículos).
+## Reconhecimento
+- Varredura em linha ou em espiral, com lanterna; procure em ralos, valetas, vegetação, sob veículos, em telhados e no interior de veículos (painel, bancos, assoalho).
+@fontes: POP 6.01; POP 6.03; Tocchetto
+
+# Arma branca
+> Instrumento com gume ou ponta, feito ou adaptado para ferir: faca, facão, punhal, canivete, foice, machado, estilete, tesoura, vidro quebrado usado como arma.
+## Tipos
+- Perfurante (ponta): furador, chave de fenda, espeto.
+- Cortante (gume): navalha, lâmina.
+- Perfurocortante (ponta e gume): faca, punhal.
+- Cortocontundente (gume e peso): facão, machado, foice.
+## Análises aplicáveis
+- Compatibilidade de dimensões (largura, comprimento, número de gumes, serrilha) com as lesões (exame em conjunto com o médico-legista).
+- Sangue e DNA na lâmina e na junção lâmina-cabo; DNA de toque e impressões no cabo.
+- Fibras de roupa presas à lâmina.
+## Importância no local
+- Instrumento provável das lesões; liga vítima (sangue) e autor (DNA de toque, impressões).
+- Faca da própria casa (faqueiro incompleto) versus trazida de fora.
+- Posição e limpeza aparente (lavada na pia, escondida) indicam conduta após o fato.
+## Mecanismos de criação e dinâmica
+- O sangue escorre e se acumula na junção entre a lâmina e o cabo, área que resiste à limpeza.
+- Movimentos de golpe deixam projeções por lançamento no ambiente (ver Mancha de sangue).
+## Coleta, acondicionamento e transporte
+- Levantar pela ponta do cabo; proteger a lâmina com gaze, papel ou algodão (POP 6.03, 4.2.4.8).
+- Fixar em caixa rígida (amarras ou tiras), com aviso "objeto cortante". Se houver sangue úmido, secar antes de fechar.
+## Forma de documentação
+- Fotografar no lugar, com escala; medir lâmina (comprimento, largura máxima, espessura) e cabo; descrever gumes, serrilha, ponta e manchas.
+## Reconhecimento
+- Procure pia, ralo, lixo, faqueiros, gavetas, máquina de lavar, matas, telhados, caixas de esgoto.
+@fontes: POP 6.01; POP 6.03; Velho et al.
+
+# Instrumento ou ferramenta
+> Objeto usado como meio de agressão ou de execução do fato que não é arma de fogo nem arma branca: pau, pedra, barra de ferro, martelo, tijolo, corda, fio, cinto, fita adesiva, travesseiro, ferramentas de arrombamento.
+## Tipos
+- Contundentes: pedra, pau, martelo, barra, tijolo, garrafa.
+- Constritores (asfixia): cordas, fios, cintos, lençóis, abraçadeiras.
+- Meios de contenção: fita adesiva, amarras, algemas, mordaças, vendas.
+- Ferramentas de arrombamento ou de subtração.
+## Análises aplicáveis
+- Compatibilidade com lesões (forma da superfície de impacto) e com marcas no local.
+- Sangue, cabelos, tecido e DNA na superfície de impacto; DNA de toque e impressões na pegada.
+- Nós: tipo de nó e lateralidade, exame de fibras e da extremidade cortada.
+- Fita adesiva: encaixe das pontas rasgadas com o rolo, impressões e DNA no lado adesivo.
+## Importância no local
+- Define o meio empregado (crueldade, asfixia, contenção) e liga autor e vítima.
+- Amarras e mordaças indicam subjugação, cárcere ou violência sexual (POP 6.03, 4.2.2).
+- Em suspensão (enforcamento): o ponto de fixação, o tipo de laço e a altura mostram se a pessoa poderia ter se colocado sozinha.
+## Mecanismos de criação e dinâmica
+- Golpes deixam projeções de sangue e impactos no ambiente; ligaduras deixam marcas com a forma do material na pele.
+## Coleta, acondicionamento e transporte
+- Segurar pela parte menos provável de ter vestígios (POP 6.03, 4.2.4.8).
+- Nunca desatar nós: cortar longe do nó e amarrar as pontas cortadas com barbante, identificando qual ponta é corte do perito.
+- Fita adesiva: não desgrudar partes coladas entre si; embalar sobre papel siliconado ou em saco de papel.
+- Embalagem de papel ou caixa, separada por item; secar antes se houver material úmido.
+## Forma de documentação
+- Fotografar no lugar e em detalhe; medir; descrever material, dimensões, manchas e nós; em suspensão, medir altura do ponto de fixação, comprimento do laço e distância dos pés ao chão.
+## Reconhecimento
+- Procure objetos fora do lugar habitual, com manchas, quebrados, ou que não pertencem ao ambiente.
+@fontes: POP 6.01; POP 6.03; Velho et al.
+
+# Resíduo de disparo
+> Partículas expelidas pela arma no disparo, vindas principalmente da mistura iniciadora da espoleta (chumbo, bário e antimônio) e da queima do propelente. Depositam-se nas mãos, rosto e roupas de quem atira e em superfícies próximas.
+## Tipos
+- Partículas inorgânicas da espoleta (chumbo, bário, antimônio), com forma esférica típica.
+- Resíduos orgânicos do propelente (nitratos, nitritos, pólvora parcialmente queimada).
+- Munição "limpa" ou sem chumbo: composição diferente, que dificulta o exame.
+- Na roupa e na pele da vítima: zona de esfumaçamento e de tatuagem (pólvora incrustada), que indicam distância curta de disparo.
+## Análises aplicáveis
+- Microscopia eletrônica de varredura com espectroscopia de raios X (MEV/EDS) em stubs: identifica partículas características.
+- Testes colorimétricos em vestes (ex.: rodizonato de sódio para chumbo; reação de Griess para nitritos), usados para estimar distância de tiro comparando com disparos de teste com a mesma arma e munição.
+## Importância no local
+- Nas mãos de uma pessoa, indica que ela disparou, manuseou arma disparada ou esteve próxima de um disparo. Não distingue as três situações.
+- Na vítima, a distribuição na roupa e na pele ajuda a estimar a distância do disparo, importante para separar suicídio de homicídio.
+- Ausência de resíduo não exclui o disparo (lavagem, tempo, luvas, munição).
+## Mecanismos de criação e dinâmica
+- A nuvem de gases sai pelo cano e por aberturas da arma (tambor do revólver, janela de ejeção) e se deposita nas mãos e superfícies próximas.
+- As partículas se perdem rapidamente com a atividade das mãos, lavagem e tempo; a coleta deve ser feita o quanto antes, idealmente nas primeiras horas.
+## Coleta, acondicionamento e transporte
+- Máscara e luvas novas; não tocar a fita do stub em nada além da área de coleta (POP 6.03, 4.2.4.8).
+- Pressionar o stub sem esfregar ou girar, no mínimo 50 toques ou até a fita perder a cola; um stub por mão, no dorso, ao longo do indicador, do polegar e na região entre eles.
+- Evitar áreas sujas de sangue, saliva ou óleo; fechar o stub imediatamente e identificar (mão direita, mão esquerda).
+- Se não for coletar no local, proteger as mãos do cadáver com sacos de papel (POP 6.03, 4.2.3).
+- Roupas: recolher inteiras, cada peça em embalagem de papel própria, sem dobrar sobre a região dos orifícios.
+- Embalagem de papel por local de coleta (Manual de Cadeia de Custódia PCES).
+## Forma de documentação
+- Registrar hora da coleta e o intervalo desde o fato, se a pessoa lavou as mãos, se usou luvas, e quem manuseou a arma antes.
+- Fotografar orifícios na roupa com escala antes de recolher.
+## Reconhecimento
+- Não é visível a olho nu. Zonas de esfumaçamento (cinza escuro) e tatuagem (pontos escuros incrustados) podem ser vistas na pele e no tecido claro.
+@fontes: POP 6.03; MCC-PCES; Tocchetto; Velho et al.

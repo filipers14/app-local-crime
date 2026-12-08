@@ -1,0 +1,234 @@
+# POP 6.03 · Local de crime contra a mulher (pontos específicos)
+> Resumo dos procedimentos próprios do POP SENASP 6.03 (2024), itens 4.1 a 5. O check-list do Anexo 2 não consta do PDF disponível; estes pontos foram extraídos do corpo do texto, com o número do item. Os procedimentos gerais seguem o check-list do POP 6.01.
+@tipos: Feminicídio
+@fontes: POP 6.03; CPP
+## Chegada (4.1.2)
+- Registrar quem entrou primeiro, trajeto, ações, equipe de socorro que mexeu nas vestes e no corpo, manuseio de pertences.
+- Escolher o padrão de busca (espiral, quadrantes, linha cruzada, varredura).
+## Ações iniciais (4.2.1)
+- Em via pública, examinar construções, vegetação e anteparos que o autor possa ter usado como esconderijo e buscar vestígios de presença nesses pontos.
+- Verificar se há mais de um local (imediato, mediato e relacionado) e garantir que todos sejam periciados.
+- Localizar sistemas de vigilância e orientar a investigação.
+## Vestígios no local (4.2.2)
+- Registrar a ausência de vestígios esperados (pode indicar limpeza ou alteração).
+- Buscar vínculo e presença habitual da vítima e do agressor: correspondências, pertences, registros de entrada e saída, impressões papilares.
+- Vítima nua ou seminua: mapear as peças de roupa pelo local.
+- Inspecionar vasos sanitários, pias, bidês, lixeiras e ralos: preservativos, testes de gravidez, papéis com material biológico, medicamentos abortivos, placenta e cordão umbilical, objetos descartados.
+- Arrombamento ou entrada forçada.
+- Sinais de cárcere ou confinamento: cordas, correntes, cadeados, fitas, mordaças, vendas, bloqueio de acessos, quebra de maçanetas e da face interna de portas e janelas; indícios de tentativa de fuga; sinais de exploração sexual ou de trabalho escravo.
+- Objetos usados em atos ou fantasias sexuais.
+- Dispositivos eletrônicos com mensagens entre vítima, agressor e terceiros.
+- Violência simbólica: destruição de documentos, objetos de valor afetivo, instrumentos de estudo e trabalho da vítima; maus-tratos a animais dela.
+- Busca de sêmen, sangue e saliva em toda a cena, não só junto ao corpo, com luminol, luz forense e lupas.
+- Desova ou cadáver encontrado: correlacionar o local do corpo com o local do crime (armas, achados complementares, manchas no local, no corpo e nas vestes, veículos).
+- Bilhetes, cartas e mensagens com ameaças, ofensas, despedidas.
+- Instrumentos de agressões anteriores e do crime; ligação com vítima (sangue, fibras, pelos) e autor (DNA, impressões).
+- Superfícies que o agressor pode ter tocado: impressões, DNA de contato, pegadas.
+- Substâncias sedativas ou que causam inconsciência; copos e frascos com bebidas de cor e odor incomuns.
+- Sem cadáver (tentativa): vestígios da presença da vítima, objetos danificados, anteparos violados, escritos e dispositivos.
+- Presença de filhos ou parentes no momento: pegadas pequenas em sangue, brinquedos, fraldas, alimentos.
+## Exame perinecroscópico (4.2.3)
+- Fotografar o corpo como encontrado e os detalhes (face, tatuagens, piercings, pertences, vestes, lesões antes e depois da limpeza), primeiro sem e depois com placas e escala.
+- Posição do corpo, da cabeça e dos membros sugestiva de violência sexual, dominação ou subjugação.
+- Todas as lesões, inclusive as antigas: mutilações em regiões vitais ou de significado sexual; marcas de amarras e mordaças; uso de mais de um meio; meio cruel ou insidioso (veneno, fogo, asfixia, tortura).
+- Lesões de defesa e material subungueal (pelo menos um swab por mão).
+- Cronologia das lesões (habitualidade da violência: feridas cicatrizadas, hematomas de cores diferentes).
+- Mordidas: swab para saliva do agressor, principalmente em regiões de significado sexual.
+- Lesões post mortem.
+- Gestação aparente e lesões dirigidas ao ventre.
+- Placenta e cordão umbilical exteriorizados: descrever e fotografar.
+- Disparo de arma de fogo sem coleta residuográfica no local: proteger as mãos e áreas de interesse.
+- Coletar material biológico do agressor nas superfícies do corpo (nunca em cavidades: competência do médico-legista).
+- Individualizar o cadáver e coletar as vestes; sugere-se vestir roupa íntima absorvente descartável para não perder vestígios no traslado; transferir a custódia ao IML.
+## Coletas específicas (4.2.4)
+- Material subungueal, pelos (separados se de origem diferente; pente fino na região pubiana se houver pelos estranhos), saliva em objetos e alimentos.
+- Veículo envolvido: swabs de DNA de contato no volante, alavancas de câmbio e freio de estacionamento e maçanetas internas e externas.
+- Imagens de câmeras: recolher a mídia original ou espelhar no local; anotar marca e modelo do equipamento.
+## Recomendações e pontos críticos (4.3 e 5)
+- Considerar entrevista preliminar com testemunhas para orientar a busca.
+- Evitar contato com envolvidos, parentes, advogados e imprensa.
+- Refrigerar amostras biológicas no transporte; secar vestes em local limpo e restrito.
+- Acompanhar, se possível, o exame no IML e compartilhar fotografias com o médico-legista.
+- Usar a nômina anatômica do item 9.1 ao descrever regiões do corpo.
+- Registrar deficiências de equipamentos e materiais ao superior.
+
+# POP · Local de sinistro de trânsito
+> Procedimento de referência para exame de local de sinistro de trânsito, elaborado na estrutura dos POPs SENASP com base nas fontes listadas. Não é documento oficial; deve ser validado pela chefia antes de uso institucional.
+@tipos: Sinistro de trânsito com vítima fatal; Sinistro de trânsito sem vítima fatal
+@fontes: POP 6.01; CPP; CTB; NBR 10697; Fricke; Baker & Fricke; MCC-PCES
+## 1. Objetivo e aplicação
+- Padronizar o exame de local de sinistro de trânsito (colisão, abalroamento, choque, atropelamento, capotamento, tombamento, saída de pista e outros, conforme a terminologia da ABNT NBR 10697), com ou sem vítima fatal.
+- Produzir elementos para determinar a dinâmica, a área de conflito, as trajetórias, as velocidades e a evitabilidade.
+## 2. Base legal
+- CPP, arts. 6º, I, 158, 158-A a 158-F, 164, 165 e 169.
+- CTB, art. 176 (dever do condutor de preservar o local), art. 312 (inovação artificiosa) e art. 105, II, com as resoluções do CONTRAN sobre registrador de velocidade (tacógrafo).
+- Lei 5.970/1973: permite remover vítimas e veículos que estejam no leito da via prejudicando o tráfego antes da perícia, com registro da ocorrência pela autoridade.
+## 3. Material
+- EPI: colete refletivo, luvas, máscara, botas; cones e sinalizadores; lanterna.
+- Câmera com flash, escalas, placas numeradas, trena longa e roda de medição, nível ou inclinômetro, giz ou spray de marcação, GPS, prancheta ou o app.
+- Kit de coleta (swabs, envelopes, caixas, lacres, etiquetas de cadeia de custódia).
+## 4. Antes do deslocamento
+- Confirmar endereço, rodovia e quilômetro, natureza (com ou sem vítima fatal), número e tipo de veículos, se há vítima no local, condições de segurança e se a via está interditada.
+- Anotar horários de acionamento e de saída e a equipe.
+## 5. Chegada ao local
+- Posicionar a viatura protegendo a área; sinalizar com cones a montante, considerando velocidade e visibilidade da via.
+- Identificar-se ao responsável pelo isolamento; anotar nomes e unidades dos policiais, bombeiros e socorristas.
+- Perguntar e registrar: veículos ou vítimas removidos, por quem, de onde para onde; objetos recolhidos; limpeza da pista; condutores e testemunhas identificados.
+- Avaliar o isolamento: incluir as marcas de pneu antes da área de conflito e toda a área de dispersão.
+- Anotar horário de chegada, condições climáticas e de luz.
+## 6. Ações iniciais
+- Fotografias gerais nos dois sentidos de aproximação, a partir da distância de percepção de cada condutor, e fotos aéreas ou de ponto elevado, se possível.
+- Identificar e registrar primeiro os vestígios efêmeros: marcas tênues, fluidos, posição de vítimas e motocicletas, objetos na pista com tráfego próximo.
+- Georreferenciar o local (GPS) e escolher pontos de referência fixos e duráveis (postes com número, marcos quilométricos, cantos de meio-fio, eixos de bueiros).
+## 7. Exame da via
+- Classificação e características: tipo, número de faixas e sentidos, largura das faixas e do acostamento, perfil horizontal (reta, curva, raio) e vertical (aclive, declive, medindo a inclinação), interseções.
+- Pavimento: tipo e estado (seco, molhado, com areia, óleo, buracos), coeficiente de atrito estimado ou medido por teste.
+- Sinalização vertical, horizontal e semafórica; velocidade regulamentada; obras e obstáculos.
+- Iluminação pública e visibilidade; obstáculos à visão (vegetação, veículos estacionados, construções).
+## 8. Vestígios na via
+- Marcas de pneus (frenagem, derrapagem, aceleração, rolamento), sulcos e riscos, marcas de arrastamento e fricção.
+- Fragmentos, terra caída do veículo, fluidos, sangue, objetos da vítima (calçados, capacete).
+- Numerar, fotografar com escala e medir cada vestígio em relação às referências.
+- Determinar a área de conflito pela convergência de indícios e indicar o grau de confiança.
+## 9. Exame dos veículos
+- Identificação (placa, chassi, marca, modelo, ano, cor) e posição final (dois pontos de cada veículo).
+- Danos: região (usar as siglas de regiões do app), direção da força, profundidade, altura em relação ao solo, transferências de tinta, marcas de contato com pedestre.
+- Sistemas de segurança: freios (nível de fluido, pedal), direção, pneus (pressão, sulcos, cortes, tipo), iluminação (lâmpadas para exame de filamento), limpadores, retrovisores, para-brisa.
+- Interior: posição do câmbio, chave, banco, cintos (marcas de carga), airbags acionados, sangue e cabelos, objetos soltos, ocupação aparente.
+- Tacógrafo e equipamentos eletrônicos: verificar obrigação e recolher ou extrair conforme a ficha de Dispositivo eletrônico.
+- Motocicletas e bicicletas: posição, danos no garfo, guidão, pedaleiras, carenagens; marcas no capacete.
+## 10. Exame das vítimas
+- Posição final e distância da área de conflito; vestes (marcas de pneu, rasgos, sujeira da pista); lesões aparentes; relação com o veículo.
+- Atropelamento: altura das marcas de contato no veículo e nas pernas da vítima, distância de projeção, posição dos calçados.
+- Exame perinecroscópico conforme o POP 6.01 e transferência de custódia ao IML.
+## 11. Medições e croqui
+- Medir por trilateração ou coordenadas cartesianas todos os vestígios, veículos e vítimas, a partir das referências fixas (aba Medidas do app).
+- Medir diretamente as distâncias que entram em cálculos de velocidade (comprimento de marcas, distâncias de deslocamento pós-impacto, raio de curva por corda e flecha).
+- Croqui com escala, norte, sentidos de tráfego, sinalização e legenda.
+## 12. Coleta de vestígios
+- Fragmentos para identificação de veículo evadido, lâmpadas, tintas, material biológico em veículos (definir quem dirigia: swabs no volante, câmbio, airbag e banco), amostras de fluidos quando necessário.
+- Seguir a ficha de cada vestígio e a cadeia de custódia.
+## 13. Encerramento e liberação
+- Última varredura nas margens, canteiros e valetas; conferir fotos e medidas.
+- Comunicar a liberação ao responsável pelo isolamento; anotar o horário de término.
+## 14. Pontos críticos
+- Movimentação de veículos e vítimas antes da perícia: registrar como relato e indicar a influência na análise.
+- Marcas de pneu desaparecem com tráfego e chuva: medir primeiro.
+- Veículos com ABS podem não deixar marcas de frenagem: não concluir ausência de frenagem.
+- Coeficiente de atrito: sempre declarar a origem (teste no local ou faixa tabelada com fonte).
+- Segurança da equipe na via: posição da viatura e sinalização a montante.
+## 15. Estrutura sugerida do laudo
+- Histórico, objetivo, isolamento e preservação, descrição do local e da via, vestígios, veículos, vítimas, croqui, análise (área de conflito, trajetórias, velocidades com metodologia e faixas de incerteza, visibilidade e tempo de percepção-reação), evitabilidade quando possível, conclusão e respostas aos quesitos.
+
+# POP · Local de acidente de trabalho
+> Procedimento de referência para exame de local de acidente de trabalho com lesão grave ou morte. Não é documento oficial; deve ser validado pela chefia. A perícia descreve as condições materiais; a apuração de responsabilidades cabe à autoridade e aos órgãos de fiscalização.
+@tipos: Acidente de trabalho
+@fontes: POP 6.01; CPP; NRs; MCC-PCES
+## 1. Objetivo e aplicação
+- Padronizar o exame de local de acidente ocorrido no exercício do trabalho (indústria, construção civil, zona rural, comércio, serviços), para descrever o mecanismo do acidente, as condições da máquina, do ambiente e dos meios de proteção.
+## 2. Base legal e normativa
+- CPP, arts. 6º, I, 158, 158-A a 158-F, 164, 165 e 169.
+- Lei 8.213/1991, art. 19 (definição de acidente do trabalho).
+- Normas Regulamentadoras do MTE como referência técnica: NR-10 (eletricidade), NR-11 (transporte e movimentação de materiais), NR-12 (máquinas e equipamentos), NR-18 (construção), NR-22 (mineração), NR-31 (trabalho rural), NR-33 (espaços confinados), NR-35 (trabalho em altura).
+## 3. Material
+- EPI adequado ao risco (capacete, botas de segurança, óculos, luvas; detector de gases se espaço confinado).
+- Câmera, escalas, trena, nível, lanterna, kit de coleta, app.
+## 4. Antes do deslocamento
+- Confirmar endereço, atividade da empresa, tipo de acidente, se a vítima ainda está no local, se a máquina foi desligada e se há risco remanescente (eletricidade, gás, estrutura instável, produtos químicos).
+## 5. Chegada ao local
+- Identificar o responsável pelo local e o responsável técnico de segurança, se houver.
+- Exigir condições seguras: máquina desligada e bloqueada contra religamento, energia elétrica seccionada, pressão hidráulica e pneumática aliviada, cargas suspensas apoiadas, atmosfera testada em espaços confinados.
+- Registrar o que foi alterado (resgate, desmontagem para retirar a vítima, religamento, limpeza) e por quem.
+## 6. Ações iniciais
+- Fotografias gerais do estabelecimento, do setor, da máquina e do entorno.
+- Descrever a atividade que a vítima realizava, segundo relatos (registrar como relato).
+## 7. Exame da vítima
+- Posição ou local de onde foi retirada, relação com a máquina ou estrutura, vestes e EPIs (uso, tipo, dano), lesões aparentes; perinecroscopia conforme POP 6.01.
+## 8. Exame da máquina, equipamento ou estrutura
+- Identificação: fabricante, modelo, número de série, ano, placa de dados, manual disponível.
+- Estado dos comandos no momento do exame (posição de chaves, botões, alavancas) e do sistema de parada de emergência.
+- Zonas de perigo e ponto de contato com a vítima (sangue, tecidos, vestes presas).
+- Proteções fixas e móveis, intertravamentos, sensores, cortinas de luz: existência, estado, sinais de remoção ou burla (fios em ponte, sensores tapados, chaves alteradas).
+- Componentes rompidos ou desprendidos: superfícies de fratura (ruptura recente ou fadiga antiga), corrosão, desgaste.
+- Teste de funcionamento só com segurança e, de preferência, com técnico habilitado presente.
+## 9. Exame por tipo de acidente
+- Queda de altura: altura de queda, ponto de origem, guarda-corpos, linhas de vida, ancoragens, cinto e talabarte (estado e uso), andaimes e escadas (NR-35 e NR-18).
+- Choque elétrico: tensão, fonte, condutores expostos, aterramento, marcas de arco e de entrada e saída de corrente, se houve desenergização (NR-10).
+- Prensagem, corte, aprisionamento: zona de perigo, partes móveis, ciclo da máquina, acesso à zona (NR-12).
+- Movimentação de cargas: equipamento de içamento, cabos, ganchos, cintas, carga, rota (NR-11).
+- Soterramento ou desabamento: talude, escoramento, profundidade, tipo de solo, carga próxima à borda (NR-18).
+- Espaço confinado: atmosfera, ventilação, permissão de entrada, vigia, resgate (NR-33).
+- Máquinas agrícolas e tratores: estrutura de proteção contra capotamento, cinto, declividade do terreno, tomada de potência e eixos cardã protegidos (NR-31).
+## 10. Ambiente de trabalho
+- Piso, organização, iluminação, ruído, calor, sinalização de segurança, circulação de pessoas e veículos.
+## 11. Documentos
+- Solicitar e registrar: ordem de serviço, permissão de trabalho, análise de risco, registros de treinamento, manutenção e inspeção da máquina, manuais. Anotar o que foi apresentado e o que não foi.
+## 12. Medições, croqui e coleta
+- Medir posições da vítima, da máquina, alturas e distâncias; croqui do setor.
+- Coletar componentes rompidos, EPIs danificados, amostras de produtos, conforme a ficha de cada vestígio e a cadeia de custódia.
+## 13. Encerramento e liberação
+- Última varredura; comunicar a liberação; orientar que a máquina permaneça como está se houver exame complementar.
+## 14. Pontos críticos
+- Segurança da equipe pericial antes de tudo: nunca entrar na zona de perigo sem bloqueio confirmado.
+- Alterações por resgate e por religamento da máquina são frequentes: registrar.
+- Não atribuir culpa no local; descrever condições e mecanismos.
+## 15. Estrutura sugerida do laudo
+- Histórico, objetivo, local e atividade, vítima, máquina ou estrutura, dispositivos de segurança, ambiente, documentos apresentados, análise do mecanismo do acidente e das condições materiais, conclusão e quesitos.
+
+# POP · Local de incêndio e explosão
+> Procedimento de referência para exame de local de incêndio e de explosão, baseado na metodologia científica da NFPA 921. Não é documento oficial; deve ser validado pela chefia.
+@tipos: Incêndio; Explosão
+@fontes: NFPA 921; CPP; POP 6.01; MCC-PCES
+## 1. Objetivo e aplicação
+- Padronizar o exame para determinar a origem (área e ponto onde o fogo começou), a causa (fonte de ignição, primeiro material ignizado e a circunstância que os uniu) e, na explosão, o centro, o tipo e o combustível.
+- Responder ao CPP, art. 173: causa, lugar de início, perigo para vida ou patrimônio, extensão do dano, valor e demais circunstâncias.
+## 2. Base legal e metodológica
+- CPP, arts. 6º, I, 158, 158-A a 158-F, 164, 169 e 173. Código Penal, arts. 250 (incêndio) e 251 (explosão).
+- NFPA 921 (ed. 2024): método científico (identificar o problema, coletar dados, analisar, formular hipóteses, testar hipóteses, selecionar a hipótese final). Hipótese que não resiste ao teste é descartada; se nenhuma resistir, a causa é indeterminada.
+## 3. Material
+- EPI: capacete, botas com biqueira e palmilha de aço, luvas de raspa, máscara com filtro para particulados e vapores, óculos.
+- Lanternas potentes, pás, colher de pedreiro, peneira, pincéis, câmera com flash potente, trena, latas metálicas novas e potes de vidro para amostras, sacos de nylon próprios para resíduos de incêndio, se disponíveis.
+## 4. Antes do deslocamento
+- Confirmar com os bombeiros se o fogo está extinto, se há vítimas, risco estrutural, gás ou produtos perigosos; em explosão, se o esquadrão antibombas foi acionado.
+## 5. Chegada ao local
+- Liberação formal dos bombeiros (e do esquadrão antibombas, em explosão com suspeita de artefato).
+- Entrevistar o comandante da guarnição: horário de chegada, local das chamas e fumaça, cor da fumaça, portas e janelas abertas ou fechadas, ventilação, ações de combate, o que foi movido ou derrubado.
+- Identificar testemunhas e quem descobriu o fogo; registrar como relato.
+- Verificar o isolamento: em explosão, ampliar para além do fragmento mais distante.
+## 6. Exame externo
+- Volta completa no imóvel: padrões de fumaça e queima nas aberturas, vidros (quebrados por calor, com bordas onduladas e fuligem, ou por impacto), acessos violados, recipientes, marcas de pneu e calçado, câmeras.
+## 7. Exame interno: do menos para o mais danificado
+- Avaliar a intensidade dos danos ambiente por ambiente; registrar padrões de fogo (marcas em V, linhas de demarcação, profundidade de carbonização, calcinação do gesso, deformação de metais e vidros, áreas limpas e protegidas).
+- Considerar ventilação e combustão generalizada (flashover): após ela, os danos no piso podem não indicar a origem.
+- Formular hipótese de área de origem e testá-la com a sequência de propagação.
+## 8. Escavação e reconstrução
+- Remover escombros por camadas na área de origem, documentando cada camada; peneirar.
+- Reposicionar móveis e objetos na posição original (com ajuda de fotos e relatos) para verificar a coerência dos padrões.
+## 9. Fontes de ignição e primeiro material
+- Listar todas as fontes possíveis na área de origem; examinar circuitos, disjuntores, tomadas, aparelhos, aquecedores, fogões, chamas abertas, cigarros.
+- Mapeamento de arcos elétricos quando a instalação permitir.
+- Eliminar fontes incompatíveis com a evidência; declarar as não eliminadas.
+## 10. Incêndio provocado: indicadores
+- Múltiplos focos sem ligação, trilhas de combustível, recipientes de acelerante, dispositivos de ignição retardada, remoção prévia de bens, obstrução de acessos, alarmes desativados. Nenhum indicador isolado prova a intenção.
+## 11. Explosão
+- Mapear fragmentos (distância e direção) e deformações estruturais para localizar o centro.
+- Distinguir explosão concentrada (cratera, fragmentação fina, dano localizado) de difusa (gás ou vapor, dano distribuído, estrutura empurrada para fora).
+- Examinar botijões, tubulações, válvulas e aparelhos a gás; lembrar que o GLP se acumula embaixo e o gás natural em cima.
+- Componentes de artefato: só após liberação do esquadrão; registrar posição antes de recolher.
+## 12. Coleta de amostras
+- Escombros suspeitos de acelerante: lata metálica nova sem revestimento, preenchida até cerca de dois terços, bem fechada; amostra de comparação do mesmo material de área sem suspeita (MCC-PCES; NFPA 921).
+- Líquidos em frasco de vidro com tampa vedada.
+- Componentes elétricos e dispositivos: caixa rígida, sem limpar.
+- Luvas novas a cada amostra para evitar contaminação cruzada; não usar combustível nos equipamentos da equipe perto da área.
+## 13. Vítimas
+- Posição em relação às saídas, vestes, fuligem nas vias aéreas visível, queimaduras; registrar antes de remover; perinecroscopia conforme POP 6.01.
+## 14. Documentação
+- Fotografia sistemática externa e interna (todas as paredes, teto, piso de cada ambiente), com flash e iluminação adicional; croqui com área de origem, padrões, fontes examinadas, pontos de coleta e, em explosão, mapa de fragmentos.
+## 15. Encerramento e liberação
+- Comunicar a liberação ao responsável; registrar limitações (áreas inacessíveis, colapso, remoção de escombros).
+## 16. Pontos críticos
+- Segurança: colapso, eletricidade, gases tóxicos, artefatos secundários.
+- Viés de expectativa: testar todas as hipóteses; não presumir incêndio criminoso por padrões irregulares no piso.
+- Contaminação de amostras pelo combustível de equipamentos dos bombeiros ou da equipe.
+## 17. Estrutura sugerida do laudo
+- Histórico, objetivo, isolamento, descrição do imóvel, danos e padrões, área e ponto de origem, fontes de ignição consideradas e eliminadas, vestígios e amostras, análise (hipóteses e testes), causa (acidental, natural, provocada ou indeterminada), perigo e extensão do dano, conclusão e quesitos.

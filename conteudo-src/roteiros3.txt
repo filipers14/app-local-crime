@@ -1,0 +1,114 @@
+# Incêndio
+> Busca para determinar a origem (onde começou) e a causa (fonte de ignição, primeiro material e circunstância) do incêndio. CPP, art. 173: causa, lugar de início, perigo para a vida e o patrimônio, extensão e valor do dano.
+@tipos: Incêndio
+@fontes: NFPA 921; CPP; POP 6.01
+## 1. Antes de entrar
+- Peça aos bombeiros a liberação: estrutura estável, rescaldo concluído, energia e gás cortados, ar respirável.
+- EPI: capacete, botas, luvas, máscara com filtro.
+- Entreviste o comandante dos bombeiros e quem viu o início: onde viram fogo e fumaça primeiro, cor da fumaça, portas e janelas abertas, o que fizeram no combate.
+## 2. Exterior primeiro
+- Dê a volta no imóvel: danos externos, janelas quebradas (de dentro para fora pelo calor ou de fora para dentro), acessos violados, recipientes, pegadas.
+## 3. Das áreas menos danificadas para as mais danificadas
+- Compare a intensidade dos danos entre ambientes para chegar à área de origem.
+- Leia os padrões de fogo: marcas em V nas paredes, linhas de demarcação, profundidade da carbonização em madeira, calcinação do gesso, áreas limpas, áreas protegidas por objetos.
+- Cuidado: em ambiente que atingiu combustão generalizada (flashover), os padrões no piso perdem valor para indicar origem.
+## 4. Área de origem
+- Remova escombros por camadas, como escavação, documentando cada camada; recoloque móveis na posição original para ler as marcas.
+- Proteja a área de origem de pisoteio.
+## 5. Fontes de ignição
+- Liste todas as fontes possíveis na área de origem: instalações e aparelhos elétricos, aquecedores, fogões, velas, cigarros, fósforos, isqueiros, chamas abertas.
+- Elétrica: examine circuitos, disjuntores e condutores; faça o mapeamento de arcos elétricos quando possível. A presença de glóbulos de fusão não define causa sozinha.
+- Elimine as hipóteses uma a uma; registre as que não puderam ser eliminadas.
+## 6. Combustíveis e acelerantes
+- Recipientes, odores, padrões de derramamento, múltiplos focos sem ligação.
+- Colete escombros suspeitos em lata metálica nova, com amostra de comparação do mesmo material sem a suspeita.
+## 7. Ação humana
+- Arrombamento, objetos removidos antes do fogo (eletrônicos, documentos), portas de emergência obstruídas, alarmes desativados.
+## 8. Vítimas
+- Posição, orientação em relação às saídas, vestes, fuligem; registre antes de remover.
+## 9. Alterações do combate
+- O que os bombeiros quebraram, moveram ou molharam; ventilação forçada.
+## 10. Documentação e encerramento
+- Fotos externas e internas sistemáticas, croqui com área de origem e padrões; registre o que não pôde ser examinado. Se a causa não puder ser determinada, declare "indeterminada" (NFPA 921).
+
+# Explosão
+> Busca para determinar o centro da explosão, o tipo (difusa, como gás ou vapor, ou concentrada, como explosivo) e a causa, e para localizar vítimas e fragmentos.
+@tipos: Explosão
+@fontes: NFPA 921; CPP; POP 6.01
+## 1. Antes de entrar
+- Liberação do esquadrão antibombas, se houver suspeita de artefato (pode haver segundo artefato), e dos bombeiros (estrutura, gás, energia).
+- Isolamento com raio maior que a maior distância de fragmento encontrado, acrescido de margem.
+## 2. Dispersão
+- Mapeie a dispersão de fragmentos e vidros: a distância e a direção apontam para o centro.
+- Registre a deformação de portas, paredes, telhados e janelas: para que lado foram empurradas.
+## 3. Centro da explosão
+- Explosão concentrada (explosivo): cratera ou dano localizado intenso, fragmentação fina, marcas de perfuração e esburacamento próximas.
+- Explosão difusa (gás, vapores): dano distribuído, paredes deslocadas para fora, sem cratera; incêndio associado é comum.
+- GLP é mais pesado que o ar e se acumula embaixo; gás natural é mais leve e se acumula em cima.
+## 4. Fonte de combustível e ignição
+- Botijões, tubulações, registros, aparelhos a gás, tanques; estado das válvulas.
+- Fontes de ignição na área (interruptores, motores, chamas).
+## 5. Componentes de artefato
+- Fragmentos de recipientes, fios, baterias, temporizadores, estopins: não manuseie antes da liberação; registre posição.
+## 6. Vítimas e segmentos corporais
+- Posição e distância do centro; segmentos dispersos; vestes. Registre antes de mover.
+## 7. Ação humana e câmeras
+- Acessos, objetos estranhos ao ambiente, câmeras.
+## 8. Documentação e encerramento
+- Croqui com centro provável, dispersão de fragmentos e distâncias; fotos sistemáticas; limitações e alterações pelo resgate.
+
+# Sinistro de trânsito
+> Busca para sinistro de trânsito. O objetivo é reunir os elementos para localizar a área de conflito, as trajetórias e as velocidades, e responder sobre a dinâmica e a evitabilidade.
+@tipos: Sinistro de trânsito com vítima fatal; Sinistro de trânsito sem vítima fatal
+@fontes: Fricke; Baker & Fricke; CTB; POP 6.01
+## 1. Antes de começar
+- Sinalize e proteja a equipe (colete refletivo, cones, viatura posicionada).
+- Pergunte quem removeu veículos ou vítimas e de onde (Lei 5.970/1973; CTB, art. 176); marque posições relatadas como relato, não observação.
+- Identifique vestígios efêmeros e registre primeiro: marcas tênues, fluidos, posição de corpos e motos, pegadas em areia.
+## 2. Via e ambiente
+- Tipo de via, faixas, sentidos, largura, acostamento, perfil (curva, aclive, declive), pavimento e estado, sinalização vertical, horizontal e semafórica, iluminação, obstáculos visuais, clima.
+## 3. Marcas na via
+- Frenagem, derrapagem, sulcagem, arrastamento, fricção: identifique qual roda e qual veículo, meça início, fim e mudanças de direção.
+- Fragmentos, terra e fluidos: contorno e ponto de maior concentração.
+## 4. Área de conflito
+- Combine: mudança brusca nas marcas de pneu, sulcos, concentração de fragmentos e terra, início de fluidos, posição de objetos da vítima.
+## 5. Veículos
+- Posição final e orientação (dois pontos de cada veículo); danos por região, direção e profundidade; transferências de tinta.
+- Pneus (pressão, desgaste, cortes), freios, direção, iluminação (lâmpadas para exame de filamento), cintos, airbags, bancos, tacógrafo e equipamentos eletrônicos.
+## 6. Vítimas
+- Posição final, distância da área de conflito, vestes, calçados e capacete projetados, lesões aparentes, sangue.
+- Em atropelamento: marcas no veículo (altura no para-choque, capô e para-brisa), cabelos e tecidos.
+## 7. Visibilidade e percepção
+- Linhas de visão de cada condutor e pedestre; obstáculos; iluminação no horário do fato. Registre o ponto de onde cada um poderia perceber o outro.
+## 8. Medições
+- Use referências fixas e meça por trilateração ou coordenadas tudo o que entra no croqui; meça diretamente as distâncias que entram nos cálculos de velocidade (aba Medidas).
+## 9. Encerramento
+- Última varredura nas margens, valetas e canteiros; conferência dos registros; limitações e movimentações prévias.
+
+# Acidente de trabalho
+> Busca para acidente em atividade laboral. O objetivo é descrever a máquina, o ambiente, os meios de proteção e o mecanismo da lesão, sem atribuir culpa no local.
+@tipos: Acidente de trabalho
+@fontes: NRs; CPP; POP 6.01
+## 1. Antes de entrar
+- Exija a máquina parada e travada contra religamento (bloqueio e etiquetagem), energia elétrica cortada, pressão aliviada, área ventilada (espaço confinado).
+- Registre quem desligou, quem moveu peças, o que o resgate fez.
+## 2. Local e vítima
+- Posição da vítima ou de onde foi retirada, relação com a máquina, vestes e EPIs (uso, dano, adequação).
+## 3. Máquina ou equipamento
+- Identificação (placa, fabricante, modelo, ano); posição dos comandos e estado de cada um no momento do exame.
+- Zonas de perigo (prensagem, corte, aprisionamento, projeção) e o ponto de contato com a vítima (sangue, tecidos, vestes).
+## 4. Proteções e dispositivos de segurança
+- Proteções fixas e móveis, intertravamentos, parada de emergência, sensores, cortinas de luz: existem, funcionam, foram removidos ou burlados?
+## 5. Mecanismo
+- Queda: altura (NR-35 aplica-se a trabalho acima de 2 m), ponto de origem, linha de vida, guarda-corpo, ancoragem, cinto.
+- Choque elétrico: fonte, tensão, condutores expostos, aterramento, marcas de arco, sequência de desenergização (NR-10).
+- Esmagamento ou soterramento: cargas, escoramentos, taludes.
+- Espaço confinado: atmosfera (NR-33), permissão de entrada.
+## 6. Materiais e substâncias
+- Produtos químicos, combustíveis, cilindros: registrar e recolher amostras com segurança.
+## 7. Ambiente
+- Piso, iluminação, ruído, sinalização, organização, circulação de pessoas e veículos.
+## 8. Documentos
+- Ordens de serviço, permissões de trabalho, registros de treinamento e manutenção, manuais da máquina: solicitar e registrar o que foi apresentado.
+## 9. Documentação e encerramento
+- Fotos, medidas, croqui; registrar o que foi relatado separado do observado; limitações.

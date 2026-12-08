@@ -2,7 +2,8 @@ import * as db from './db.js';
 import { TABLES, LOCAL_LISTS, MODULOS, modulosDo, tiposDaNatureza } from './schema.js';
 const naturezaDoLocal = {}; // localId -> natureza da ocorrência (para filtrar o tipo de local)
 import { diligenciasDo, DILIGENCIAS } from './diligencias.js';
-import { POP_CHECKLISTS, ROTEIRO_ALIAS } from './consulta.js';
+import { POP_CHECKLISTS } from './consulta.js';
+import { FICHAS, ROTEIROS, POPS, FONTES, fichaDoTipo, roteiroDoTipo, popsDoTipo } from './conteudo/index.js';
 import { LISTAS_PADRAO } from './listas-padrao.js';
 import * as syncer from './sync.js';
 import { solve, distances, fmt, num } from './geo.js';
@@ -142,10 +143,11 @@ function setValue(el, value) {
   rec[el.dataset.k] = value;
   queueSave(rec);
   if (rec._table === 'Medida' && el.dataset.k === 'metodo') flushSaves().then(render);
+  if (rec._table === 'Vestigio' && el.dataset.k === 'tipo') atualizaLinkFicha(rec.tipo);
   if (rec._table === 'Diligencia' && el.dataset.k === 'situacao') flushSaves().then(render);
   if (rec._table === 'Local' && el.dataset.k === 'status' && value === 'Concluído') {
     const p = [...document.querySelectorAll('details.group > summary')].find((x) => /Diligências/.test(x.textContent) && x.querySelector('.pill.dirty'));
-    if (p) toast(`Atenção: ${p.querySelector('.pill.dirty').textContent} no checklist de diligências (logo após os formulários da natureza).`, 6000);
+    if (p) toast(`Atenção: ${p.querySelector('.pill.dirty').textContent} no checklist de diligências (seção 2).`, 6000);
   }
   if (((rec._table === 'Ocorrencia' && el.dataset.k === 'natureza') || (rec._table === 'Local' && el.dataset.k === 'tipo_local')) && location.hash.startsWith('#/local/')) flushSaves().then(render);
   if (rec._table === 'Ocorrencia' && el.dataset.k === 'bu') checkBu(rec);
@@ -317,6 +319,7 @@ async function viewHome() {
   }).join('');
   $app.innerHTML = `
     <nav class="tabs"><a href="#/" class="on">Registrar</a><a href="#/consultar">Consultar</a></nav>
+    <a class="btn block" href="#/ocorrencias">Ver lista de ocorrências (BU)</a>
     <input type="search" id="busca" placeholder="Buscar pelo nº do BU ou da REP" value="${esc(sessionStorage.getItem('busca') || '')}">
     ${grupos || '<div class="empty">Nenhum local registrado.<br>Toque em “+ Novo local”.</div>'}
     <p class="muted" style="text-align:center;margin-top:24px"><a href="#/config">Configurações e backup</a><br>versão ${esc(window.APP_VERSION || '')}</p>
@@ -326,45 +329,56 @@ async function viewHome() {
   if (q) { b.focus(); b.setSelectionRange(b.value.length, b.value.length); }
 }
 
-function roteiroDoTipo(consulta, tipo) {
-  if (!tipo) return null;
-  return (consulta.ConsultaRoteiro || []).find((r) => r.texto && (r.titulo === tipo || (ROTEIRO_ALIAS[r.titulo] || []).includes(tipo))) || null;
+// Check-lists de POP SENASP por tipo de local (os itens estão em js/consulta.js)
+const POP_CHECK_TIPOS = {
+  'POP 6.01': ['Homicídio', 'Tentativa de homicídio', 'Feminicídio', 'Latrocínio', 'Suicídio', 'Morte a esclarecer', 'Encontro de cadáver', 'Encontro de ossada', 'Lesão corporal'],
+  'POP 6.02': ['Furto', 'Roubo', 'Latrocínio', 'Arrombamento', 'Dano ao patrimônio'],
+};
+const checklistKey = (nome) => 'chk_' + nome.slice(4, 8).replace('.', '');
+function checklistsDoTipo(tipo) {
+  return Object.keys(POP_CHECKLISTS).filter((nome) => Object.entries(POP_CHECK_TIPOS).some(([k, ts]) => nome.startsWith(k) && ts.includes(tipo)));
 }
 
+function docHtml(d) {
+  const sec = (s) => {
+    const lis = s.itens.filter((i) => i.li), ps = s.itens.filter((i) => !i.li);
+    return `${s.titulo ? `<h3>${esc(s.titulo)}</h3>` : ''}${ps.map((i) => `<p>${esc(i.t)}</p>`).join('')}${lis.length ? `<ul>${lis.map((i) => `<li>${esc(i.t)}</li>`).join('')}</ul>` : ''}`;
+  };
+  return `<div class="doc">${d.resumo.map((r) => `<p class="resumo">${esc(r)}</p>`).join('')}
+    ${d.secoes.map(sec).join('')}
+    ${d.fontes.length ? `<details class="fontes"><summary>Fontes</summary><ul>${d.fontes.map((f) => `<li>${esc(FONTES[f] || f)}</li>`).join('')}</ul></details>` : ''}</div>`;
+}
+const docTexto = (d) => [d.titulo, ...d.resumo, ...d.tipos, ...d.secoes.flatMap((s) => [s.titulo, ...s.itens.map((i) => i.t)])].join(' ');
+
 async function viewConsultar(abrir) {
-  const consulta = await db.getMeta('consulta', {});
   const q = (sessionStorage.getItem('buscaConsulta') || '').trim().toLowerCase();
-  const casa = (...t) => !q || t.join(' ').toLowerCase().includes(q);
+  const casa = (...t) => !q || semAcento(t.join(' ')).includes(semAcento(q));
   const bloco = (key, titulo, corpo, extra = '') => `<details class="group" data-key="${esc(key)}" id="c_${esc(key)}" ${q || abrir === key ? 'open' : ''}>
     <summary>${esc(titulo)} ${extra}</summary><div class="body">${corpo}</div></details>`;
-  const texto = (t) => `<div class="texto">${esc(t)}</div>`;
-  const roteiros = (consulta.ConsultaRoteiro || []).filter((r) => casa(r.titulo, r.texto));
-  const fichas = (consulta.ConsultaFicha || []).filter((r) => r.texto && casa(r.titulo, r.texto));
-  const semRoteiro = roteiros.filter((r) => !r.texto).map((r) => r.titulo);
-  const pops = Object.entries(POP_CHECKLISTS).map(([nome, itens]) => [nome, itens.filter(([, t]) => casa(nome, t))]).filter(([, i]) => i.length);
+  const docs = (lista) => lista.filter((d) => casa(docTexto(d))).map((d) => bloco(d.id, d.titulo, docHtml(d), d.tipos.filter((t) => t !== d.titulo).length && !d.id.startsWith('rot_sinistro') ? `<span class="muted">· ${esc(d.tipos.filter((t) => t !== d.titulo).join(', '))}</span>` : '')).join('') || '<p class="muted">Nada encontrado.</p>';
+  const checks = Object.entries(POP_CHECKLISTS).map(([nome, itens]) => [nome, itens.filter(([, t]) => casa(nome, t))]).filter(([, i]) => i.length);
   const dils = DILIGENCIAS.filter((d) => casa(d.texto, d.base));
   const listaRef = [['Tipologia do sinistro', 'CompTransito|tipologia'], ['Regiões do veículo (siglas)', 'Veiculo|regioes_dano'],
     ['Sinalização vertical', 'CompTransito|sinalizacao_vertical'], ['Sinalização horizontal', 'CompTransito|sinalizacao_horizontal'], ['Tipo de via', 'CompTransito|tipo_via']]
     .map(([t, l]) => [t, opts(l).filter((o) => casa(t, o))]).filter(([, o]) => o.length);
   $app.innerHTML = `<nav class="tabs"><a href="#/">Registrar</a><a href="#/consultar" class="on">Consultar</a></nav>
     <input type="search" id="buscaC" placeholder="Buscar no material (ex.: arrombamento, lacre, sulcagem)" value="${esc(sessionStorage.getItem('buscaConsulta') || '')}">
-    ${!consulta.ConsultaRoteiro ? '<div class="card warn">Os roteiros e fichas chegam na primeira sincronização com internet.</div>' : ''}
+    <h2>Fichas de vestígio</h2>
+    ${docs(FICHAS)}
     <h2>Roteiros de busca por tipo de local</h2>
-    ${roteiros.filter((r) => r.texto).map((r) => bloco('rot_' + r.id, r.titulo, texto(r.texto))).join('') || '<p class="muted">Nada encontrado.</p>'}
-    ${semRoteiro.length && !q ? `<p class="muted">Ainda sem roteiro: ${esc(semRoteiro.join(', '))}. Dá para escrever na aba ConsultaRoteiro da planilha.</p>` : ''}
-    <h2>Check-lists do POP SENASP (vol. 6, 2024)</h2>
-    ${pops.map(([nome, itens]) => bloco('pop_' + nome.slice(4, 8), nome, `<ol class="pop">${itens.map(([n, t]) => `<li value="${esc(n)}">${esc(t)}</li>`).join('')}</ol>`)).join('')}
-    <p class="muted">O check-list do POP 6.03 (crime contra a mulher) não pôde ser extraído do PDF e será transcrito depois.</p>
+    ${docs(ROTEIROS)}
+    <h2>POPs</h2>
+    ${checks.map(([nome, itens]) => bloco(checklistKey(nome), nome + ' · check-list', `<ol class="pop">${itens.map(([n, t]) => `<li value="${esc(n)}">${esc(t)}</li>`).join('')}</ol>`)).join('')}
+    ${docs(POPS)}
     <h2>Diligências mínimas e base legal</h2>
     ${dils.length ? bloco('dil', 'Itens do checklist do local', `<ul class="pop">${dils.map((d) => `<li>${esc(d.texto)}<div class="muted">${esc(d.base)}</div></li>`).join('')}</ul>`) : ''}
-    <h2>Fichas de vestígio</h2>
-    ${fichas.map((r) => bloco('fic_' + r.id, r.titulo, texto(r.texto))).join('') || '<p class="muted">Nenhuma ficha encontrada.</p>'}
     <h2>Referências de trânsito</h2>
-    ${listaRef.map(([t, o]) => bloco('ref_' + t, t, `<ul class="pop">${o.map((x) => `<li>${esc(x)}</li>`).join('')}</ul>`)).join('')}`;
+    ${listaRef.map(([t, o]) => bloco('ref_' + t, t, `<ul class="pop">${o.map((x) => `<li>${esc(x)}</li>`).join('')}</ul>`)).join('')}
+    <p class="muted" style="text-align:center;margin-top:24px">Conteúdo versão ${esc(window.APP_VERSION || '')}. Fichas, roteiros e POPs de referência ficam no próprio app e funcionam sem internet.</p>`;
   const b = document.getElementById('buscaC');
   b.addEventListener('input', () => { sessionStorage.setItem('buscaConsulta', b.value); clearTimeout(b._t); b._t = setTimeout(() => viewConsultar(), 300); });
   if (q) { b.focus(); b.setSelectionRange(b.value.length, b.value.length); }
-  if (abrir) document.getElementById('c_' + abrir)?.scrollIntoView();
+  if (abrir) document.getElementById('c_' + abrir)?.scrollIntoView({ block: 'start' });
 }
 
 async function checkBu(oc) {
@@ -374,11 +388,21 @@ async function checkBu(oc) {
   el.innerHTML = outras.length ? `<span class="warn">Já existe ocorrência com este BU. <a href="#/oc/${outras[0].id}">Abrir a existente</a> e adicionar um local nela.</span>` : '';
 }
 
+async function viewOcorrencias() {
+  const ocs = (await db.all('Ocorrencia')).sort((a, b) => String(b.dh_fato || b.created_at).localeCompare(String(a.dh_fato || a.created_at)));
+  const locais = await db.all('Local');
+  $app.innerHTML = `<a class="back" href="#/">← Locais</a><h1>Ocorrências registradas <span class="pill">${ocs.length}</span></h1>
+    ${ocs.map((o) => { const ls = locais.filter((l) => l.ocorrencia_id === o.id); return `<a class="item" href="#/oc/${o.id}">
+      <div class="t">BU ${esc(o.bu || '(sem número)')}</div>
+      <div class="s">${esc([dataCurta(o.dh_fato || ls[0]?.dh_acionamento || o.created_at), o.natureza || 'natureza não informada'].filter(Boolean).join(' · '))}</div>
+      <div class="s">${ls.length} local${ls.length === 1 ? '' : 'is'}: ${esc(ls.map((l) => [l.rotulo, l.rep ? 'REP ' + l.rep : '', l.municipio].filter(Boolean).join(' ')).join(' | ') || '—')}</div></a>`; }).join('') || '<div class="empty">Nenhuma ocorrência.</div>'}`;
+}
+
 async function viewOcorrencia(id) {
   const oc = await db.get(id);
   if (!oc || oc.deleted === '1') return go('#/');
   const locais = (await db.children('Local', 'ocorrencia_id', id)).sort((a, b) => String(a.rotulo).localeCompare(String(b.rotulo)));
-  $app.innerHTML = `<a class="back" href="#/">← Locais</a>
+  $app.innerHTML = `<a class="back" href="#/ocorrencias">← Ocorrências</a>
     <h1>Ocorrência · BU ${esc(oc.bu || '(novo)')}</h1>
     <div class="card">${formHtml(oc, TABLES.Ocorrencia.fields)}<div id="buAviso"></div></div>
     <h2>Locais</h2>
@@ -471,26 +495,30 @@ async function viewLocal(id) {
     + (extras.length ? `<details class="group" data-key="addmod"><summary>+ Adicionar formulário de outra natureza</summary><div class="body">
       ${extras.map((m) => `<button class="btn block" data-act="addModulo" data-table="${m.table}" data-local="${id}">+ ${esc(m.titulo)}</button>`).join('')}</div></details>` : '');
   const listas = LOCAL_LISTS.map((t) => `<section class="lista">
-    <h2>${esc(TABLES[t].plural || TABLES[t].label)} <span class="pill">${sib[t].length}</span></h2>
+    <div class="lista-head"><h2>${esc(TABLES[t].plural || TABLES[t].label)} <span class="pill">${sib[t].length}</span></h2>
+      <div class="acoes">${t === 'Medida' ? `<a class="btn sm" href="#/medidas/${id}">Calculadas</a>` : ''}
+      <button class="btn sm primary" data-act="novoItem" data-table="${t}" data-local="${id}" aria-label="Adicionar ${esc(TABLES[t].label)}">+ Adicionar</button></div></div>
     ${sib[t].map((r) => `<a class="item" href="#/rec/${t}/${r.id}"><div class="t">${esc(r.rotulo || r.metodo || r.fonte || TABLES[t].label)}</div>
-      <div class="s">${esc(resumoItem(t, r, ctx))}</div></a>`).join('')}
-    <button class="btn block" data-act="novoItem" data-table="${t}" data-local="${id}">+ ${esc(TABLES[t].label)}</button>
-    ${t === 'Medida' ? `<a class="btn block primary" href="#/medidas/${id}">Ver posições e distâncias calculadas</a>` : ''}</section>`).join('');
+      <div class="s">${esc(resumoItem(t, r, ctx))}</div></a>`).join('') || '<p class="muted vazio">Nenhum registro.</p>'}</section>`).join('');
   const outros = (await db.children('Local', 'ocorrencia_id', oc.id)).length - 1;
-  const rot = roteiroDoTipo(await db.getMeta('consulta', {}), local.tipo_local);
+  const rot = roteiroDoTipo(local.tipo_local);
+  const refs = [rot && [rot.id, 'Roteiro de busca: ' + rot.titulo], ...checklistsDoTipo(local.tipo_local).map((n) => [checklistKey(n), n + ' · check-list']),
+    ...popsDoTipo(local.tipo_local).map((p) => [p.id, p.titulo])].filter(Boolean);
   $app.innerHTML = `<a class="back" href="#/">← Locais</a>
     <h1>BU ${esc(oc.bu || '(novo)')} · ${esc(local.rotulo || 'Local')}</h1>
     <p class="muted">${esc([local.rep ? 'REP ' + local.rep : '', oc.natureza, local.status].filter(Boolean).join(' · '))}</p>
-    ${rot ? `<a class="btn block" href="#/consultar/rot_${esc(rot.id)}">Roteiro de busca: ${esc(rot.titulo)}</a>` : ''}
-    <details class="group" ${oc.bu ? '' : 'open'}><summary>Ocorrência (BU, natureza, histórico)</summary><div class="body">
+    ${refs.length ? `<div class="refs">${refs.map(([id, t]) => `<a class="btn sm" href="#/consultar/${esc(id)}">${esc(t)}</a>`).join('')}</div>` : ''}
+    <h2 class="secao">1. Ocorrência e local</h2>
+    <details class="group" ${oc.bu ? '' : 'open'}><summary>Dados da ocorrência (BU, natureza, histórico)</summary><div class="body">
       ${formHtml(oc, TABLES.Ocorrencia.fields)}<div id="buAviso"></div>
       <a class="btn block" href="#/oc/${oc.id}">Abrir ocorrência${outros > 0 ? ` (mais ${outros} local${outros > 1 ? 'is' : ''})` : ''}</a></div></details>
     ${groupedForm(local, 'Local', false)}
     <details class="group"><summary>Isolamento e preservação</summary><div class="body">${formHtml(pres, TABLES.Preservacao.fields)}</div></details>
-    <h2 class="secao">Formulários da natureza</h2>
+    <h2 class="secao">2. Formulários da natureza do exame</h2>
     ${mods.length ? '' : '<p class="muted">Escolha a natureza (na Ocorrência) para abrir o formulário correspondente, ou adicione um abaixo.</p>'}
     ${modulos}
     ${dilHtml}
+    <h2 class="secao">3. Registros do exame</h2>
     ${listas}
     <h2 class="secao">Encerramento</h2>
     <p class="muted">Pasta no Drive: qualquer pasta em OCORRÊNCIAS cujo nome comece com o nº do BU. Se não existir, o app cria <b>${esc(pastaSugerida(oc, local))}</b>.</p>
@@ -518,8 +546,17 @@ async function viewRec(table, id) {
     <h1>${esc(titulo)}</h1>
     ${table === 'Medida' ? '<p class="muted">Lado: olhando de Ref1 para Ref2, o ponto medido está à esquerda ou à direita.</p>' : ''}
     <div class="card">${formHtml(rec, fields)}</div>
+    ${table === 'Vestigio' ? '<div id="fichaLink"></div>' : ''}
     <a class="btn block primary" href="${back}">Concluir</a>
     <button class="btn block danger" data-act="excluir" data-id="${id}" data-volta="${back}">Excluir</button>`;
+  if (table === 'Vestigio') atualizaLinkFicha(rec.tipo);
+}
+
+function atualizaLinkFicha(tipo) {
+  const el = document.getElementById('fichaLink');
+  if (!el) return;
+  const f = fichaDoTipo(tipo);
+  el.innerHTML = f ? `<a class="btn block" href="#/consultar/${esc(f.id)}">Ver ficha: ${esc(f.titulo)}</a>` : '';
 }
 
 async function viewMedidas(localId) {
@@ -677,6 +714,7 @@ async function render() {
     if (!h[0]) await viewHome();
     else if (h[0] === 'consultar') await viewConsultar(h[1]);
     else if (h[0] === 'oc') await viewOcorrencia(h[1]);
+    else if (h[0] === 'ocorrencias') await viewOcorrencias();
     else if (h[0] === 'local') await viewLocal(h[1]);
     else if (h[0] === 'rec') await viewRec(h[1], h[2]);
     else if (h[0] === 'medidas') await viewMedidas(h[1]);
@@ -695,7 +733,7 @@ async function render() {
   }
   refreshSyncBadge();
 }
-window.addEventListener('hashchange', async () => { await flushSaves(); render(); window.scrollTo(0, 0); });
+window.addEventListener('hashchange', async () => { await flushSaves(); render(); if (!location.hash.match(/^#\/consultar\/./)) window.scrollTo(0, 0); });
 
 // ---------- início ----------
 (async () => {

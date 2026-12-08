@@ -1,0 +1,149 @@
+# Homicídio
+> Busca orientada para morte violenta com suspeita de autoria de terceiro. Aplica-se também ao feminicídio, somando os pontos específicos do POP 6.03.
+@tipos: Homicídio; Feminicídio
+@fontes: POP 6.01; POP 6.03; CPP
+## 1. Antes de entrar
+- Confirme a segurança do local e a ausência de sinais vitais.
+- Anote quem chegou primeiro, quem entrou, que caminho fez e o que tocou ou moveu (socorro, policiais, familiares) (CPP, art. 169, parágrafo único).
+- Avalie se o isolamento é suficiente; amplie se houver vestígios fora da área isolada.
+- Defina um caminho único de entrada e saída para a equipe e o padrão de busca (espiral, faixas, quadrantes).
+## 2. Locais relacionados
+- Examine o entorno imediato do cadáver, os ambientes vizinhos, os acessos e as áreas externas.
+- Procure indícios de mais de um local (agressão, morte, ocultação, abandono): trilhas de sangue, arrasto, veículo usado.
+- Se houver suspeita de que este é local secundário, avise a autoridade policial (POP 6.03, 4.2.2).
+## 3. Vestígios sensíveis primeiro
+- Priorize o que pode se perder: pegadas e marcas em solo, sangue exposto à chuva, resíduo de disparo nas mãos, insetos, vestígios em áreas de passagem.
+- Proteja as mãos do cadáver com sacos de papel se a coleta não for imediata.
+## 4. Instrumentos e elementos de munição
+- Procure arma de fogo, estojos, projéteis, orifícios e ricochetes, armas brancas, instrumentos contundentes e ligaduras.
+- Siga as trajetórias para achar projéteis além do corpo.
+- Registre a posição exata de cada item antes de tocar (ver fichas de cada vestígio).
+## 5. Manchas de sangue
+- Identifique o tipo de cada padrão (gotejamento, poça, projeção, lançamento, transferência, arrasto).
+- Localize a área de origem das projeções e os trajetos da vítima.
+- Teste manchas suspeitas e use luminol em áreas que parecem limpas.
+## 6. Sinais de luta e de presença do autor
+- Desordem, móveis deslocados, objetos quebrados, cabelos arrancados, botões, unhas.
+- Impressões papilares e DNA de toque em superfícies que o autor pode ter tocado: maçanetas, interruptores, copos, torneiras.
+- Marcas de calçado, inclusive em sangue.
+## 7. Acessos e circulação
+- Portas, janelas e muros: arrombamento, escalada ou ausência de violação (a ausência também é registrada).
+- Rotas de entrada e de fuga, objetos descartados no trajeto, câmeras de vigilância nos imóveis vizinhos.
+## 8. Cadáver
+- Fotografe na posição em que foi encontrado (CPP, art. 164) antes de qualquer manipulação.
+- Exame perinecroscópico: vestes, pertences, lesões (inclusive de defesa), livores, rigidez, compatibilidade da posição com as manchas.
+- Faça as coletas de superfície (swabs, resíduo de disparo, material subungueal) antes da remoção.
+## 9. Encerramento
+- Última varredura com outro olhar (outro perito, se possível).
+- Confira fotos, medidas, croqui, numeração e cadeia de custódia de cada vestígio.
+- Registre ambientes não examinados, limitações e alterações anteriores.
+
+# Suicídio
+> Busca orientada para morte com hipótese inicial de autoextermínio. O objetivo é verificar se os vestígios sustentam ou contrariam essa hipótese, sem tomá-la como certa.
+@tipos: Suicídio
+@fontes: POP 6.01; CPP
+## 1. Antes de entrar
+- Confirme a segurança (arma carregada, gás, altura, eletricidade) e a ausência de sinais vitais.
+- Registre quem entrou, quem encontrou o corpo, se o corpo foi descido, desamarrado ou movido, e em que condição estava o acesso (porta trancada por dentro, chave na fechadura).
+## 2. Locais relacionados
+- Ambiente do corpo, cômodos vizinhos, acessos e áreas externas.
+- Procure sinais de deslocamento do corpo ou de objetos.
+## 3. Meio empregado
+- Arma de fogo: posição em relação ao corpo, estado (cão, trava, cartuchos), estojos, projéteis, orifícios, sangue e tecido na mão e na arma, resíduo de disparo nas duas mãos.
+- Suspensão: ponto de fixação, material do laço, tipo de nó (não desatar), altura do ponto, distância dos pés ao chão, objeto de apoio (cadeira, banco) e marcas nele.
+- Arma branca: lesões de hesitação, posição da lâmina, sangue compatível com a sequência.
+- Precipitação: ponto de queda provável, marcas no parapeito, objetos deixados, distância horizontal do corpo à base.
+- Intoxicação: embalagens, cartelas, copos, vômito, odores, quantidade faltante.
+## 4. Compatibilidade
+- A mão dominante e a posição da arma ou do instrumento são compatíveis com a lesão?
+- O meio estava ao alcance da vítima? Ela poderia ter se colocado sozinha naquela posição?
+- As manchas de sangue concordam com a posição final?
+- Registre também o que contraria a hipótese (lesões múltiplas incompatíveis, desordem, ausência do instrumento).
+## 5. Sinais de terceiros
+- Desordem, luta, acessos violados, objetos subtraídos, vestígios de outras pessoas. A ausência de sinais não prova o suicídio, e a presença não o exclui.
+## 6. Escritos e dispositivos
+- Bilhetes, cartas e mensagens: fotografar como encontrados, recolher com luva e coletar padrões de escrita para confronto.
+- Celulares e computadores: registrar e recolher conforme a ficha.
+## 7. Cadáver
+- Fotografe na posição encontrada (CPP, art. 164); exame perinecroscópico com atenção a lesões de defesa, sulco (em suspensão), livores (compatíveis com a posição?), cicatrizes antigas de automutilação.
+## 8. Encerramento
+- Última varredura; confira o registro e a cadeia de custódia; anote limitações e alterações prévias.
+
+# Morte a esclarecer
+> Busca para morte de causa e circunstância indefinidas (morte a esclarecer). Trabalhar sem hipótese fechada, registrando tudo o que possa apontar morte natural, acidental, suicida ou violenta.
+@tipos: Morte a esclarecer
+@fontes: POP 6.01; CPP
+## 1. Antes de entrar
+- Segurança (gases, monóxido de carbono, eletricidade, estrutura) e ausência de sinais vitais.
+- Quem encontrou, como estava o acesso, o que foi mexido. Separe relato de observação.
+## 2. Locais relacionados
+- Ambiente do corpo, cômodos vizinhos, acessos, áreas externas e possíveis locais de origem.
+## 3. Indícios de morte natural ou acidental
+- Medicamentos de uso contínuo, receitas, aparelhos médicos, sinais de doença.
+- Aquecedores, fogões, motores em ambiente fechado (monóxido de carbono), fiação exposta, escadas, pisos escorregadios.
+## 4. Indícios de violência
+- Lesões aparentes, sangue em outros pontos, instrumentos, elementos de munição, sinais de luta, desordem.
+- Sinais de limpeza, remoção ou ocultação.
+## 5. Cadáver e entorno
+- Posição original e relação com móveis e objetos; vestes; fenômenos cadavéricos (compatíveis com a posição e com o relato?).
+- Presença de insetos, decomposição, temperatura do ambiente: importantes para o intervalo pós-morte.
+## 6. Acessos e circulação
+- Portas e janelas, chaves, trancas, sinais de violação; câmeras.
+## 7. Documentos, dispositivos e substâncias
+- Escritos, celulares, medicamentos, drogas, bebidas: registrar e recolher conforme as fichas.
+## 8. Alterações do local
+- Movimentação do corpo e de objetos, limpeza, socorro, intervenção de familiares (CPP, art. 169).
+## 9. Encerramento
+- Última varredura; conferência de registros e da cadeia de custódia; limitações.
+
+# Encontro de cadáver
+> Busca para cadáver encontrado em local aberto ou fechado, em que é preciso definir se o local é o da morte ou de abandono (desova).
+@tipos: Encontro de cadáver
+@fontes: POP 6.01; POP 6.03; CPP
+## 1. Antes de entrar
+- Segurança, ausência de sinais vitais, quem encontrou e o que foi tocado.
+- Isolamento amplo em área aberta: trilhas de chegada podem guardar marcas de pneu e de calçado.
+## 2. Local de morte ou de abandono?
+- Há sangue no local em quantidade compatível com as lesões? Livores compatíveis com a posição atual?
+- Há marcas de arrasto, de transporte, de pneu, vegetação amassada até o corpo?
+- Roupas e corpo têm sujeira, vegetação ou solo diferentes do local?
+- Se o local for de abandono, registre os indícios e comunique a autoridade.
+## 3. Corpo e vestes
+- Posição original; vestes (desalinho, rasgos, peças faltando); pertences; amarras; lesões aparentes; fenômenos cadavéricos; insetos.
+## 4. Entorno
+- Instrumentos, elementos de munição, objetos descartados, embalagens, bitucas, preservativos.
+- Marcas de pneu e calçado nos acessos.
+## 5. Acessos e câmeras
+- Estradas, trilhas, porteiras, propriedades vizinhas; câmeras em estabelecimentos e rodovias.
+## 6. Alterações
+- Ação de animais, chuva, curiosos, socorro.
+## 7. Encerramento
+- Última varredura, conferência dos registros, limitações e área efetivamente examinada.
+
+# Encontro de ossada
+> Busca para restos esqueletizados ou em decomposição avançada, com técnica de arqueologia forense: o objetivo é recuperar todos os elementos e o contexto de deposição.
+@tipos: Encontro de ossada
+@fontes: POP 6.01; Velho et al.
+## 1. Antes de começar
+- Delimite a área ampla; defina uma referência fixa e uma malha ou linhas de busca.
+- Registre quem encontrou, o que foi tocado, se houve retirada de ossos.
+## 2. Busca de superfície
+- Varredura em linhas paralelas, com peritos próximos; marque cada elemento achado com bandeirola numerada antes de tirar qualquer coisa.
+- Siga declives, cursos d'água e trilhas de animais: ossos pequenos se deslocam.
+## 3. Contexto de deposição
+- Solo revolvido, depressões, vegetação diferente, valas, cobertura com galhos ou lona: indícios de ocultação.
+- Raízes atravessando ossos ou roupas: indicam tempo de deposição.
+## 4. Elementos ósseos
+- Registre cada osso no lugar (foto e coordenada) e o estado de articulação.
+- Atenção a dentes, falanges e ossos pequenos; peneire o solo da área do corpo.
+- Não descarte ossos de origem incerta.
+## 5. Elementos associados
+- Roupas, calçados, adornos, documentos, próteses, projéteis, amarras, sacos plásticos.
+- Não presuma que todos pertencem à mesma pessoa.
+## 6. Ação de fauna e ambiente
+- Marcas de dentes, dispersão por animais, umidade, sombra, exposição ao sol: descreva.
+## 7. Acessos
+- Trilhas, estradas, marcas de pneu e calçado, câmeras próximas.
+## 8. Documentação e encerramento
+- Croqui com malha, área de dispersão e posição de cada elemento.
+- Embalagem separada por região do corpo e por objeto; registro da área examinada e das limitações.

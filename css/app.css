@@ -102,3 +102,16 @@ svg.sketch { width: 100%; height: auto; background: var(--panel2); border-radius
 .lista .item { background: var(--panel2); }
 h2.secao { border-top: 1px solid var(--line); padding-top: 18px; margin-top: 26px; }
 .pill { white-space: nowrap; }
+
+.lista-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; margin: 10px 0 8px; }
+.lista-head h2 { margin: 0; }
+.lista-head .acoes { display: flex; gap: 8px; }
+.btn.sm { min-height: 40px; padding: 8px 12px; font-size: 14px; width: auto; display: inline-flex; align-items: center; }
+.vazio { margin: 4px 0; }
+.doc { line-height: 1.5; }
+.doc .resumo { font-size: 1.02em; margin: 0 0 8px; }
+.doc h3 { font-size: .95em; text-transform: uppercase; letter-spacing: .03em; margin: 16px 0 4px; color: var(--acc); }
+.doc ul { padding-left: 20px; margin: 4px 0; } .doc li { margin: 4px 0; }
+.doc .fontes { margin-top: 14px; font-size: .9em; opacity: .85; } .doc .fontes summary { cursor: pointer; }
+.refs { display: flex; flex-wrap: wrap; gap: 6px; margin: 6px 0 10px; }
+details.group { scroll-margin-top: 76px; }

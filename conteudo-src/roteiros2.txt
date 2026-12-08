@@ -1,0 +1,71 @@
+# Furto
+> Busca para subtração de bens sem violência contra a pessoa. Foco no ponto e no modo de acesso, na rota do autor e nos vestígios que identificam quem esteve no local.
+@tipos: Furto
+@fontes: POP 6.02; CPP
+## 1. Antes de entrar
+- Converse com a vítima: o que foi levado, de onde, quem mexeu no local depois, o que estava aberto ou fechado.
+- Peça que ninguém limpe ou arrume até o fim do exame.
+## 2. Ponto de acesso
+- Examine todos os acessos, não só o informado: portas, janelas, telhados, forros, muros, grades.
+- Houve rompimento de obstáculo ou escalada? Descreva instrumento, meio e época presumida (CPP, art. 171).
+- Ausência de violação também é registrada (chave, porta aberta, pessoa com acesso).
+## 3. Rota do autor
+- Marcas de calçado, objetos deslocados, gavetas abertas em sequência, objetos largados no trajeto.
+- Pontos de apoio para escalada (caixas, móveis, telhas quebradas).
+## 4. Vestígios de identificação
+- Impressões papilares em superfícies lisas tocadas: vidros, gavetas, caixas, objetos remexidos.
+- DNA de toque e saliva (bitucas, garrafas, alimentos consumidos no local).
+- Sangue de ferimento do autor em vidro quebrado.
+## 5. Local de guarda do bem
+- Registre de onde o bem foi retirado: suportes, cabos cortados, marcas na poeira com o contorno do objeto, embalagens.
+## 6. Câmeras e alarmes
+- Localização e orientação das câmeras, alarmes, sensores; danos a esses equipamentos.
+## 7. Encerramento
+- Última varredura; confira registros, numeração e cadeia de custódia; limitações e alterações prévias.
+
+# Arrombamento
+> Busca para caracterizar rompimento ou destruição de obstáculo e escalada. Responde a CPP, art. 171: vestígios, instrumentos, meios e época presumida.
+@tipos: Arrombamento
+@fontes: POP 6.02; CPP
+## 1. Ponto de violação
+- Identifique o obstáculo vencido e examine os dois lados (interno e externo).
+- Verifique se o vão aberto permite a passagem de uma pessoa (meça).
+## 2. Danos e sentido da força
+- Deformações, rupturas, lascas, fragmentos: para que lado caíram?
+- Fechadura, cilindro, trinco, dobradiças, cadeado: estado e marcas.
+- Indícios de simulação: força de dentro para fora, fragmentos do lado errado, dano incapaz de dar passagem.
+## 3. Marcas de ferramentas
+- Localize, fotografe com escala e luz oblíqua, meça largura; molde se necessário.
+- Não encaixe ferramenta suspeita na marca.
+## 4. Época presumida
+- Superfícies expostas: brilho do metal, oxidação, poeira, teias, umidade, pintura sobre a marca.
+## 5. Contato e circulação
+- Impressões papilares, DNA de toque, marcas de calçado em batentes, muros e pisos próximos.
+## 6. Ferramentas e objetos abandonados
+- Registre posição, colete segurando pelo cabo, proteja a ponta.
+## 7. Segurança eletrônica
+- Câmeras, alarmes, sensores, cercas elétricas: estado e danos.
+## 8. Encerramento
+- Última varredura; registros completos; limitações.
+
+# Dano ao patrimônio
+> Busca para dano, destruição ou deterioração de bem. Foco em extensão, meio empregado, época e, quando requisitado, valor.
+@tipos: Dano ao patrimônio
+@fontes: POP 6.02; CPP
+## 1. Bem danificado
+- Identifique o bem, a propriedade (pública ou particular) e o estado anterior, se houver referência (fotos, relatos).
+## 2. Danos
+- Descreva cada dano: tipo (quebra, corte, perfuração, queima, pichação), dimensões, profundidade, sentido da força.
+- Procure danos secundários e outros bens atingidos.
+## 3. Fragmentos e materiais
+- Distribuição dos fragmentos; materiais transferidos (tinta, metal, vidro).
+## 4. Instrumento ou meio
+- Ferramentas, pedras, objetos usados; marcas compatíveis. Não associe automaticamente.
+## 5. Época
+- Indícios de que o dano é recente ou antigo (oxidação, sujeira, reparos anteriores).
+## 6. Contato e circulação
+- Impressões, DNA, marcas de calçado, rotas de aproximação e fuga, câmeras.
+## 7. Documentação
+- Fotos gerais, de contexto e de detalhe com escala; medidas; croqui se houver vários pontos.
+## 8. Encerramento
+- Última varredura; registros; limitações.

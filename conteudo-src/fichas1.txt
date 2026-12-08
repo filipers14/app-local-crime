@@ -1,0 +1,234 @@
+# Mancha de sangue
+> Depósito de sangue sobre uma superfície (piso, parede, veste, veículo, objeto, cadáver). Pela forma, tamanho e distribuição, registra como o sangue saiu do corpo e chegou ao suporte (análise de padrões de manchas de sangue, APMS).
+## Tipos
+- Passivas (ação da gravidade): gota, gotejamento, escorrimento, poça, coágulo, embebição de tecido.
+- Por transferência (contato com objeto ensanguentado): impressão (mão, calçado, tecido, arma), arrasto (swipe: objeto com sangue desliza sobre superfície limpa) e limpeza (wipe: objeto limpo passa sobre mancha existente).
+- Projetadas: por impacto (golpe sobre fonte de sangue), por lançamento (cast-off: sangue que se solta do instrumento no arco do movimento), arterial (jorro pulsátil de vaso arterial), expirada (sangue expelido pela boca ou nariz, pode ter bolhas).
+- Alteradas: coaguladas, diluídas, secas, com sinais de limpeza, com insetos, com atividade de animais.
+## Análises aplicáveis
+- Teste orientativo no local (ex.: reagente de Kastle-Meyer ou fita) e teste imunocromatográfico para sangue humano, antes da coleta (POP 6.03, 4.2.4.1).
+- Luminol ou reagente quimioluminescente para sangue latente ou limpo (no escuro, fotografar durante a reação).
+- Perfil genético (DNA, STR) no laboratório de genética forense.
+- APMS: ângulo de impacto pela razão largura/comprimento da gota elíptica (sen α = L ÷ C); área de convergência pelo prolongamento dos eixos longos; área de origem em 3D com os ângulos.
+## Importância no local
+- Mostra onde a vítima sangrou, se ficou parada (poça) ou se deslocou (trilha de gotejamento), e para onde foi.
+- Indica posição da vítima e do agressor no momento dos golpes (área de origem das projeções por impacto).
+- Número mínimo de golpes: cada arco de cast-off corresponde a pelo menos um movimento do instrumento após haver sangue nele.
+- Sequência de eventos: mancha sobreposta a outra, sangue sobre pegada, pegada sobre sangue seco.
+- Movimentação do corpo após a morte (escorrimento contra a gravidade na posição final, poça distante do corpo, marcas de arrasto).
+- Tentativa de limpeza do local (manchas diluídas, padrões de limpeza, reação positiva ao luminol em área aparentemente limpa).
+- Vínculo de pessoa ao local ou ao instrumento, pelo DNA.
+- A ausência de sangue onde seria esperado também é vestígio: pode indicar morte em outro local.
+## Mecanismos de criação e dinâmica
+- Gota que cai na vertical forma mancha circular; se cai inclinada ou em movimento, forma elipse com cauda apontando para o sentido do deslocamento.
+- Superfície lisa e dura dá bordas regulares; superfície rugosa ou porosa dá bordas serrilhadas e manchas satélites. Não estimar altura de queda sem teste no mesmo tipo de superfície.
+- Impacto de maior energia produz gotículas menores (ex.: projeção por disparo ou golpe forte). O tamanho sozinho não define o mecanismo.
+- Lançamento por instrumento produz série linear de gotas cujo tamanho diminui ao longo do arco.
+- Sangue arterial forma padrão ondulado ou em "zigue-zague", em grande volume, em altura compatível com o vaso lesado.
+- Sangue começa a coagular em poucos minutos; o halo claro em volta da poça (separação de soro) indica que o sangue ficou um tempo parado.
+## Coleta, acondicionamento e transporte
+- Antes de qualquer coleta: fotografar e medir. Luvas novas a cada vestígio.
+- Objeto móvel com mancha: coletar o objeto inteiro (POP 6.03, 4.2.4.2).
+- Mancha seca em superfície não absorvente: dois swabs levemente umedecidos em água estéril (prova e contraprova), ou raspagem com lâmina estéril para envelope de papel (POP 6.03, 4.2.4.3).
+- Mancha úmida: dois swabs secos; grande volume: amostra em tubo.
+- Superfície absorvente (estofado, colchão, tapete): recortar a área com lâmina ou tesoura estéril (POP 6.03, 4.2.4.4). Coletar também uma área sem mancha próxima, como controle.
+- Secar os swabs ao ar, protegidos, antes de fechar. Embalagem de papel, nunca plástico fechado com material úmido.
+- Vestes ensanguentadas: secar à sombra, sem calor, cada peça separada, embalar em papel sem dobrar sobre as manchas.
+- Transporte refrigerado; até 48 h em geladeira (2 a 8 °C), acima disso congelar (−20 °C), conforme o Manual de Cadeia de Custódia da PCES.
+## Forma de documentação
+- Fotografia geral, de médio alcance e de detalhe, com escala e sem escala, câmera perpendicular à mancha.
+- Para padrões de projeção: escala em L (régua horizontal e vertical) e numeração das manchas selecionadas.
+- Descrever: tipo, forma, dimensões, cor, se seca ou úmida, localização (altura do chão, distância de pontos fixos) e relação com outros vestígios.
+- Lançar no croqui as manchas relevantes e as trilhas de gotejamento.
+## Reconhecimento
+- Coloração do vermelho vivo ao marrom quase preto, conforme o tempo e a superfície; em tecido escuro, aparece como área endurecida ou brilhante.
+- Use lanterna em luz rasante e fonte de luz forense: o sangue absorve luz e fica escuro (não fluoresce).
+- Confundíveis: ferrugem, tinta, molho, vinho, fluidos de veículo. Confirmar com teste.
+- Procure também em locais escondidos: sob móveis, ralos, sifões, rodapés, interruptores, maçanetas, toalhas e panos, roupa lavada recentemente.
+@fontes: POP 6.01; POP 6.03; MCC-PCES; James et al.; Velho et al.
+
+# Outro vestígio biológico
+> Material de origem humana ou animal, diferente do sangue, que pode conter DNA ou indicar uma atividade: sêmen, saliva, urina, fezes, vômito, suor, secreções, tecidos, unhas, dentes, produtos da gestação, DNA de toque.
+## Tipos
+- Sêmen e secreção vaginal (crimes sexuais).
+- Saliva: bitucas de cigarro, copos, garrafas, talheres, chicletes, marcas de mordida, máscaras e bonés.
+- Urina, fezes e vômito.
+- DNA de toque (células da pele deixadas em superfícies manuseadas: volante, maçanetas, cabos de armas e ferramentas).
+- Tecidos moles, fragmentos de pele, unhas, dentes.
+- Placenta e cordão umbilical (suspeita de aborto ou infanticídio).
+- Material subungueal da vítima (sob as unhas).
+- Insetos e larvas sobre o cadáver (entomologia forense).
+## Análises aplicáveis
+- Testes orientativos: fosfatase ácida e imunocromatografia de PSA (sêmen); alfa-amilase (saliva); fonte de luz forense (sêmen, saliva e urina fluorescem).
+- Microscopia (pesquisa de espermatozoides).
+- Perfil genético (DNA nuclear; DNA mitocondrial para material degradado).
+- Entomologia forense para estimativa do intervalo pós-morte.
+## Importância no local
+- Vincula pessoa ao local, à vítima ou ao objeto (DNA).
+- Sêmen e lesões no contexto indicam violência sexual.
+- Saliva em bituca, copo ou alimento mostra permanência de alguém no local e pode situar no tempo (bituca recente versus antiga).
+- DNA de toque no volante e nos comandos de um veículo ajuda a definir quem dirigia.
+- Vômito e conteúdo indicam ingestão de substâncias ou intoxicação.
+- Insetos permitem estimar há quanto tempo o corpo está exposto.
+## Mecanismos de criação e dinâmica
+- Deposição direta (ejaculação, cuspe, vômito), transferência por contato (mão, tecido) ou transferência secundária (de uma superfície para outra, sem contato direto da pessoa).
+- DNA de toque pode ser transferido indiretamente; presença de DNA não prova contato direto nem o momento do contato.
+- Material biológico degrada com calor, umidade, luz solar e microrganismos.
+## Coleta, acondicionamento e transporte
+- Luvas novas a cada vestígio; máscara para não contaminar com a própria saliva.
+- Objeto móvel: coletar inteiro (copo, bituca, garrafa, pente), salvo alimento ou quando o objeto precisar de outros exames; nesses casos, dois swabs levemente umedecidos (POP 6.03, 4.2.4.1 e 4.2.4.2).
+- DNA de toque em superfície fixa: dois swabs levemente umedecidos na área manuseada.
+- Em veículo: swabs no volante, alavancas de câmbio e freio de estacionamento e maçanetas internas e externas (POP 6.03, 4.2.4.3).
+- No cadáver: só superfícies externas (face, lábios, tórax, coxas, mordidas), com dois swabs umedecidos; cavidades e orifícios são de competência do médico-legista (POP 6.03).
+- Material subungueal: pelo menos um swab por mão, identificado (direita/esquerda). Se não for possível, proteger as mãos com sacos de papel e avisar o IML.
+- Secar ao ar, embalar em papel, refrigerar no transporte (2 a 8 °C até 48 h; congelar se mais).
+- Insetos: adultos em álcool 70%; larvas vivas em pote com alimento (carne); ovos em pote com papel-filtro úmido (POP 6.03, 4.2.4.6).
+## Forma de documentação
+- Fotografar antes de tocar, com escala, e registrar a posição exata (croqui e pontos fixos).
+- Descrever aspecto, cor, quantidade e suporte.
+- Anotar o que foi coletado de cada área (ex.: "swab 3A e 3B, maçaneta externa da porta do motorista").
+## Reconhecimento
+- Sêmen seco: manchas esbranquiçadas ou amareladas, contorno em "mapa", tecido endurecido; fluoresce sob luz forense.
+- Saliva: invisível; procure onde houve contato com a boca.
+- Procure em lençóis, colchões, sofás, toalhas, papel higiênico, lixeiras, vasos sanitários, ralos, preservativos e embalagens (POP 6.03, 4.2.2).
+- Unhas e dentes: procure próximo à vítima e em áreas de luta.
+@fontes: POP 6.03; POP Genética; MCC-PCES; Velho et al.
+
+# Pelo ou cabelo
+> Estrutura queratinizada que cresce de um folículo. Pode ser humana ou animal, e pode carregar DNA quando tem raiz.
+## Tipos
+- Humano ou animal (pela morfologia da medula, cutícula e escamas).
+- Por região do corpo: cabelo, pelo pubiano, pelo corporal, barba, sobrancelha.
+- Pela raiz: arrancado com raiz em fase de crescimento (anágena, com bainha visível; bom para DNA nuclear) ou caído naturalmente (telógena, raiz em forma de bulbo seco; DNA nuclear escasso, serve para DNA mitocondrial).
+- Pela ponta: cortado, quebrado, queimado, tingido ou tratado.
+## Análises aplicáveis
+- Exame microscópico comparativo (morfologia, cor, tratamento químico).
+- DNA nuclear (com raiz) ou mitocondrial (haste).
+- Toxicologia (drogas incorporadas ao fio ao longo do crescimento).
+## Importância no local
+- Fios com raiz em fase de crescimento sugerem arrancamento: indicam luta.
+- Pelos diferentes dos da vítima podem pertencer ao agressor; tufos presos na mão da vítima são vestígio de alta importância.
+- Pelos pubianos estranhos à vítima podem indicar contato sexual.
+- Pelos de animal podem ligar suspeito, veículo ou local.
+- Fios presos em ferramenta, veículo (para-brisa em atropelamento) ou arma relacionam o objeto ao corpo.
+## Mecanismos de criação e dinâmica
+- Queda natural contínua (cerca de dezenas por dia), por isso fio solto no chão da casa da vítima tem valor limitado.
+- Arrancamento em luta, transferência por contato entre roupas e superfícies, retenção em superfícies ásperas ou fraturas (vidro).
+## Coleta, acondicionamento e transporte
+- Pinça nova ou descontaminada; na falta, mão com luva nova (POP 6.03, 4.2.4.1).
+- Fios sem origem comum: cada um em embalagem separada, trocando pinça ou luva.
+- Embalar em papel dobrado (envelope de farmacêutico) dentro de envelope identificado.
+- Fio preso em objeto móvel: não retirar; coletar o objeto inteiro.
+- Na suspeita de agressão sexual, pode-se pentear a região pubiana do cadáver e encaminhar o pente ou swabs dele (POP 6.03).
+## Forma de documentação
+- Fotografia em detalhe com escala antes da coleta, mostrando onde estava preso.
+- Anotar quantidade, cor aparente, comprimento aproximado e se há raiz visível.
+## Reconhecimento
+- Luz rasante e lupa. Procure nas mãos e unhas da vítima, nas roupas, na cama, em tapetes, em armas e ferramentas, nos veículos (para-brisa, para-choque, assoalho).
+@fontes: POP 6.03; POP Genética; Velho et al.
+
+# Vestígio papiloscópico
+> Impressão deixada pelos desenhos das cristas da pele das mãos (digitais e palmares) ou dos pés. Permite identificar a pessoa por confronto papiloscópico.
+## Tipos
+- Latente: invisível a olho nu, formada por suor e gordura; precisa de revelação.
+- Visível ou patente: feita com substância colorida (sangue, tinta, graxa, poeira).
+- Moldada ou plástica: tridimensional, em material maleável (massa, cera, sabão, tinta fresca, poeira espessa).
+## Análises aplicáveis
+- Revelação no local por pós (cor e tipo escolhidos pelo contraste com a superfície), em superfície lisa e não porosa.
+- Revelação em laboratório: cianoacrilato (não porosos), ninidrina, DFO ou indandiona (papel e porosos), reagentes específicos para impressões em sangue.
+- Confronto com padrões e pesquisa em sistema automatizado (AFIS).
+- DNA de toque na mesma área: decidir a ordem com o papiloscopista. Em arma de fogo, o POP 6.03 prioriza DNA e depois papiloscopia.
+## Importância no local
+- Identifica pessoa e prova que ela tocou aquela superfície.
+- A posição e a direção dos dedos mostram como o objeto foi segurado ou empurrado (ex.: janela forçada de fora para dentro).
+- Impressão em sangue mostra que a pessoa tocou o local depois do sangramento.
+- Impressões em objetos levados ou deslocados ajudam a reconstituir o trajeto do autor.
+- Limite: não é possível datar uma impressão latente com segurança.
+## Mecanismos de criação e dinâmica
+- O suor das mãos (écrino) e a gordura transferida do rosto e cabelo se depositam nas cristas; a pressão e o deslizamento distorcem o desenho.
+- Superfícies lisas, limpas e secas conservam melhor; calor, chuva, poeira e manuseio destroem.
+- Luvas podem deixar marcas próprias (textura) e não excluem impressões dentro das luvas.
+## Coleta, acondicionamento e transporte
+- EPI completo: luvas, máscara e óculos.
+- Marcar a posição das impressões visíveis com setas ou etiquetas; buscar latentes com lanterna em luz rasante (POP 6.03, 4.2.4.12).
+- Fotografar com escala antes da revelação (fotografia de segurança) e depois de revelar.
+- Decalcar com fita e transferir para suporte secundário de contraste adequado; preencher no verso: número do vestígio, superfície e objeto de origem, data, local e responsável.
+- Impressão que não se pode decalcar: macrofotografia na própria superfície.
+- Impressão moldada: fotografar com luz oblíqua e moldar com silicone de adição (POP 6.03, 4.2.4.11).
+- Objeto móvel: coletar inteiro, segurando por áreas pouco prováveis de ter impressões, sem embrulhar com material que encoste nas áreas de interesse; fixar dentro de caixa.
+- Embalagens separadas e secas (Manual de Cadeia de Custódia PCES).
+## Forma de documentação
+- Fotografia de localização (onde está a superfície), de médio alcance e de detalhe com escala, câmera perpendicular.
+- Descrever superfície, posição, orientação dos dedos, técnica de revelação usada.
+- Lançar no croqui os pontos de levantamento.
+## Reconhecimento
+- Procure nos pontos de entrada e saída, maçanetas, vidros, interruptores, gavetas mexidas, objetos deslocados, copos e garrafas, embalagens, espelhos retrovisores e portas de veículos.
+- Use lanterna em ângulo baixo, de vários lados.
+- Superfícies porosas (papel, papelão): não aplicar pó; recolher o objeto para laboratório.
+@fontes: POP 6.03; POP Papiloscopia; MCC-PCES; Velho et al.
+
+# Marca de calçado
+> Impressão do solado de calçado deixada sobre uma superfície. Mostra presença, quantidade de pessoas, trajeto e, no confronto, pode individualizar o calçado.
+## Tipos
+- Bidimensional (2D): por depósito (poeira, sangue, lama, tinta sobre piso, papel, porta chutada) ou por remoção (o calçado tira poeira da superfície).
+- Tridimensional (3D) ou moldada: afundada em solo, areia, lama, neve.
+- Latente: invisível, revelada com luz oblíqua, luz forense, pó ou reagentes (para sangue).
+## Análises aplicáveis
+- Características de classe: desenho do solado, tamanho e forma. Permitem incluir ou excluir um modelo.
+- Características individualizadoras: cortes, desgastes, pedras incrustadas, defeitos. Permitem associar a um calçado específico.
+- Pesquisa em banco de padrões de solados; confronto com o calçado do suspeito.
+- Comprimento de passada e ângulo dos pés: indicam se a pessoa andava ou corria (interpretação cautelosa).
+## Importância no local
+- Prova presença no local e mostra rotas de entrada e de fuga.
+- Número de desenhos diferentes indica número mínimo de pessoas.
+- Pegada sobre sangue ou sangue sobre pegada ajuda a ordenar os eventos.
+- Marca de chute em porta indica arrombamento por impacto e o sentido da força.
+- Pegadas pequenas (infantis) em sangue indicam presença de crianças (POP 6.03, 4.2.2).
+- Atenção: separar as marcas da equipe de socorro, da polícia e de curiosos.
+## Mecanismos de criação e dinâmica
+- O calçado transfere material que carrega ou remove material da superfície; em solo macio, o peso do corpo afunda o solado.
+- O apoio do calcanhar e a impulsão da ponta deixam profundidades diferentes, que mostram o sentido da marcha.
+## Coleta, acondicionamento e transporte
+- Proteger imediatamente com caixa ou cobertura (chuva e pisoteio apagam).
+- Fotografar antes de qualquer coisa (ver documentação).
+- 2D em objeto móvel (papel, porta, tapete): coletar o objeto em papel ou caixa rígida, sem atrito sobre a marca.
+- 2D em superfície fixa: levantar com folha de gelatina, levantador eletrostático ou adesivo.
+- 3D: moldar com gesso. Retirar só o que está solto sobre a marca (folhas, galhos), nunca o incrustado. Gesso comum tipo I ou II: 100 g de gesso para 40 mL de água, primeiro a água, depois o pó, misturar cerca de 1 min 30 s, derramar fora da marca deixando escorrer para dentro, aguardar a presa (cerca de 30 min) e limpar com pincel macio (POP 6.03, 4.2.4.11). Gesso pedra odontológico dá melhor detalhe (Bodziak).
+- Marca em água ou lama muito úmida: polvilhar o pó de gesso seco sobre a área, com moldura (POP 6.03).
+- Embalar o molde seco em caixa, com identificação, sem lavar.
+## Forma de documentação
+- Fotografia geral (localização na sequência de pegadas) e de exame: câmera em tripé, perpendicular, com escala no mesmo nível da marca, preenchendo o quadro.
+- Fotos com luz oblíqua de pelo menos três direções.
+- Numerar cada marca; medir comprimento, largura, passada; lançar no croqui o trajeto.
+## Reconhecimento
+- Use lanterna em luz rasante com o ambiente escurecido.
+- Procure nas entradas, sob janelas, em terra de jardins, em cima de móveis usados para escalar, em portas chutadas, em papéis no chão e em áreas com sangue.
+@fontes: POP 6.03; Bodziak (calçados); Velho et al.
+
+# Marca de pneumático
+> Impressão da banda de rodagem de pneu sobre o solo ou outra superfície. Indica o tipo de veículo, sua trajetória e pode ser confrontada com os pneus de um veículo suspeito.
+## Tipos
+- Tridimensional: em terra, lama, areia, grama.
+- Bidimensional: por depósito (pneu molhado, sujo de óleo ou sangue sobre o asfalto ou o corpo da vítima) ou por remoção (poeira).
+- Rastro de rolamento normal, diferente das marcas de frenagem e derrapagem, que têm ficha própria.
+## Análises aplicáveis
+- Desenho da banda de rodagem e largura: identificar marca e modelo do pneu em catálogo e excluir pneus diferentes.
+- Bitola (distância entre centros das rodas de um mesmo eixo) e distância entre eixos, medidas nas curvas: indicam o porte do veículo.
+- Características individualizadoras (cortes, desgaste, remendos) para confronto com pneu apreendido.
+## Importância no local
+- Mostra que um veículo esteve no local e por onde entrou e saiu (ex.: desova de cadáver em área rural).
+- Rastro sobre a vítima ou marca de pneu na roupa indica passagem de roda sobre o corpo (atropelamento ou desova).
+- Em sinistro, a trajetória pós-impacto até a posição final.
+## Mecanismos de criação e dinâmica
+- O pneu girando sem escorregar imprime o desenho completo; em curva, as rodas traseiras seguem dentro da trajetória das dianteiras.
+- Superfície macia preserva melhor; chuva e tráfego apagam rapidamente.
+## Coleta, acondicionamento e transporte
+- Proteger o trecho; fotografar antes.
+- Moldar com gesso em segmentos sucessivos, se possível uma volta inteira do pneu (cerca de 2 m em carro de passeio), numerando os moldes em sequência (Bodziak, pneus).
+- Marca 2D em objeto móvel: recolher o objeto. Em roupa de vítima: secar e embalar em papel.
+## Forma de documentação
+- Fotografias perpendiculares com escala, em segmentos sobrepostos ao longo do rastro.
+- Medir largura da banda, bitola e raio de curvas; lançar no croqui com pontos de referência.
+## Reconhecimento
+- Luz rasante. Procure nos acostamentos, estradas de terra, entradas de propriedades, próximo ao local de encontro do cadáver e em áreas onde o veículo manobrou.
+@fontes: Bodziak (pneus); POP 6.03; Velho et al.

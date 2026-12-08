@@ -1,0 +1,232 @@
+# Marca de frenagem
+> Marca deixada no pavimento por pneu travado (que desliza sem girar) durante frenagem. É a base de cálculos de velocidade e um dos principais vestígios de sinistro de trânsito.
+## Tipos
+- Frenagem com rodas travadas: marcas retas, contínuas, de largura igual à da banda do pneu, geralmente mais escuras nas rodas dianteiras.
+- Frenagem interrompida ou "saltitante": trechos com falhas (irregularidade da via, soltura e nova aplicação do freio).
+- Marcas de veículo com ABS: muito tênues, intermitentes ou ausentes, pois o sistema evita o travamento. A ausência de marca não significa ausência de frenagem.
+- Marcas de frenagem de motocicleta: geralmente só uma roda (traseira, às vezes dianteira), estreitas, podem serpentear.
+## Análises aplicáveis
+- Estimativa de velocidade mínima no início da frenagem pela energia dissipada: v = √(2 · g · f · d), com g = 9,81 m/s², f = coeficiente de atrito pneu-pavimento e d = distância percorrida em derrapagem (método de Fricke; será tratado na fase 3 do app).
+- Coeficiente de atrito por teste de frenagem no local ou faixa tabelada para o tipo e estado do pavimento (seco, molhado), sempre registrando a fonte.
+- Combinação com outros trechos (frenagem antes do impacto + deslocamento pós-impacto) por conservação de energia e de quantidade de movimento.
+## Importância no local
+- Mostra que o condutor percebeu o perigo e reagiu, e onde começou a reagir.
+- Permite estimar a velocidade mínima, essencial para a análise de evitabilidade.
+- A trajetória e o desvio da marca no ponto de impacto ajudam a localizar a área de conflito (mudança brusca de direção, "pulo" ou interrupção).
+- Indica qual veículo freou e em qual faixa estava.
+## Mecanismos de criação e dinâmica
+- Com a roda travada, o pneu escorrega e esquenta; a borracha deposita ou "limpa" o pavimento, criando a marca.
+- O início costuma ser mais claro (marca de transição, quando a roda ainda gira com escorregamento) e escurece depois.
+- Marcas das rodas dianteiras e traseiras se sobrepõem; a distância efetivamente percorrida deve considerar a distância entre eixos.
+- Pavimento molhado deixa marcas mais tênues e de curta duração.
+## Coleta, acondicionamento e transporte
+- Não há coleta física; o vestígio é registrado por fotografia e medição.
+- Medir antes da liberação da via: marcas desaparecem com tráfego e chuva.
+- Se possível, teste de frenagem com veículo semelhante para obter o coeficiente de atrito real, ou medidor de atrito.
+## Forma de documentação
+- Fotografar ao nível do olhar e de posição elevada, ao longo de todo o comprimento, com escala e cones nos pontos de início, interrupções, mudanças de direção e fim.
+- Medir cada marca de cada roda separadamente: início, fim, falhas, comprimento total e largura. Usar trena e, em marcas longas, levantamento por coordenadas a partir de pontos de referência fixos (aba Medidas do app).
+- Registrar tipo e estado do pavimento, declividade (aclive/declive), condições climáticas e se o veículo tem ABS.
+## Reconhecimento
+- Observe de longe, contra a luz e ao nível do chão, e depois de perto. Marcas tênues aparecem melhor com o sol baixo ou com luz rasante à noite.
+- Siga a marca até o veículo na posição final ou até o ponto de impacto.
+- Distinguir de marcas antigas: borda nítida, borracha solta, ausência de sujeira sobre a marca, coincidência com a trajetória e com os pneus do veículo.
+@fontes: Fricke; Baker & Fricke; POP 6.01; Velho et al.
+
+# Marca de derrapagem
+> Marca curva deixada pelo pneu que gira e, ao mesmo tempo, escorrega lateralmente quando o veículo descreve curva acima do limite de aderência (derrapagem lateral ou "yaw").
+## Tipos
+- Derrapagem lateral crítica em curva: marcas curvas de raio decrescente, com estrias diagonais em relação à direção da marca.
+- Derrapagem com rotação do veículo (o veículo gira em torno de si).
+- Marcas de manobra brusca de desvio.
+## Análises aplicáveis
+- Velocidade crítica de curva: v = √(f · g · R), em que R é o raio da trajetória do centro de massa (Fricke).
+- Raio pela corda e flecha: R = C² ÷ (8 · M) + M ÷ 2, com C = corda medida sobre a marca (geralmente no início, onde a marca é mais nítida) e M = flecha (distância do meio da corda à marca). O método vale para o primeiro trecho da derrapagem, antes de frenagem significativa (fase 3 do app).
+## Importância no local
+- Indica perda de controle em curva ou manobra brusca de desvio (reação a um perigo).
+- Permite estimar velocidade no início da derrapagem.
+- Mostra a trajetória até o ponto de saída da pista ou de impacto.
+## Mecanismos de criação e dinâmica
+- O veículo continua em frente por inércia enquanto as rodas apontam para a curva; o pneu externo dianteiro, mais carregado, marca mais forte.
+- As estrias diagonais são feitas pelos sulcos do pneu girando enquanto escorrega para o lado: diferenciam derrapagem lateral de frenagem.
+- As marcas dos pneus traseiros ficam fora das dianteiras quando o veículo gira.
+## Coleta, acondicionamento e transporte
+- Sem coleta física. Registro por fotografia e medição antes da liberação.
+## Forma de documentação
+- Fotografar todo o comprimento, com cones a intervalos regulares e escala nas estrias.
+- Medir a marca por coordenadas a intervalos (ex.: a cada 1 ou 2 m) a partir de referência fixa; medir corda e flecha em mais de um trecho, para conferência.
+- Identificar qual roda produziu cada marca, a posição das estrias e a superelevação da via.
+## Reconhecimento
+- Marca curva, sem o traçado reto da frenagem, com estrias oblíquas visíveis de perto.
+- Comum em curvas, saídas de pista e antes de colisões frontais e capotamentos.
+@fontes: Fricke; Baker & Fricke; Velho et al.
+
+# Marca de sulcagem
+> Sulcos, riscos e lascamentos produzidos no pavimento por partes metálicas ou rígidas do veículo (chassi, carcaça do motor, rodas, pedaleiras de moto) quando entram em contato com o solo.
+## Tipos
+- Sulco ou cava (gouge): escavação mais profunda, com retirada de material.
+- Riscos (scratches): finos, contínuos, produzidos por peças que se arrastam.
+- Lascamentos (chips): pequenos arrancamentos pontuais, sem direção bem definida.
+- Marcas de raspagem por aro de roda ou por pedaleira, guidão ou carenagem de motocicleta.
+## Análises aplicáveis
+- Correspondência física entre a marca no pavimento e as avarias e restos de asfalto nas peças do veículo.
+- Localização do ponto de impacto e da trajetória pós-impacto.
+## Importância no local
+- É um dos melhores indicadores da área de impacto: o veículo é comprimido contra o pavimento no momento da colisão (máximo engajamento), produzindo sulcos curtos e profundos.
+- Riscos longos de moto indicam queda e deslizamento antes ou depois do impacto; ajudam a definir se a moto caiu antes de colidir.
+- Mostram a direção do deslocamento pós-impacto.
+## Mecanismos de criação e dinâmica
+- No impacto, as forças verticais comprimem a suspensão e fazem peças baixas tocarem o solo.
+- Após o impacto, o veículo tombado ou com peças soltas arrasta-se até parar, riscando o pavimento.
+## Coleta, acondicionamento e transporte
+- Sem coleta da marca. Examinar e fotografar as peças do veículo com material do pavimento (raspado, polido, com asfalto aderido) para correlacionar.
+## Forma de documentação
+- Fotografia geral e de detalhe com escala; cones no início e no fim; direção indicada.
+- Medir por coordenadas o início, o fim e o ponto mais profundo; relacionar com fragmentos e marcas de pneu.
+## Reconhecimento
+- Material claro e recém-exposto no asfalto, bordas vivas, pó ou grânulos soltos.
+- Procure dentro e logo depois da área de concentração de fragmentos.
+@fontes: Fricke; Baker & Fricke; Velho et al.
+
+# Marca de arrastamento
+> Marca alongada produzida quando um corpo (veículo tombado, peça, carga, vítima, objeto) é arrastado sobre uma superfície.
+## Tipos
+- Arrastamento de veículo tombado ou de motocicleta caída.
+- Arrastamento de vítima (atropelamento, corpo carregado por veículo) ou de cadáver (desova, ocultação).
+- Arrastamento de objetos e móveis (crimes contra o patrimônio).
+## Análises aplicáveis
+- Distância e direção do arrasto; estimativa de velocidade pós-impacto pela distância de deslizamento até a parada (coeficiente de atrito adequado ao objeto e à superfície; fase 3 do app).
+- Correspondência com tecidos, tinta, sangue e desgaste nas vestes da vítima e nas peças do veículo.
+## Importância no local
+- Liga a posição de impacto à posição final da vítima ou do veículo.
+- Em local de crime contra a vida: indica que o corpo foi movimentado, de onde veio e para onde foi (marcas paralelas dos calcanhares, trilha de sangue, solo e vegetação deitados).
+- Em local de furto: mostra a rota de retirada do bem.
+## Mecanismos de criação e dinâmica
+- O atrito remove ou deposita material (tinta, borracha, sangue, tecido, solo) ao longo do caminho.
+- Calcanhares arrastados deixam dois sulcos paralelos; o padrão sugere que o corpo foi puxado pelos braços ou ombros.
+## Coleta, acondicionamento e transporte
+- Coletar material depositado ao longo da marca (sangue, fibras, tinta) conforme a ficha de cada um.
+- Vestes da vítima: coletar e secar, preservando as áreas de abrasão.
+## Forma de documentação
+- Fotografia em segmentos com cones numerados; medir início, fim e mudanças de direção por coordenadas.
+- Descrever largura, continuidade, material depositado e relação com outros vestígios.
+## Reconhecimento
+- No asfalto: polimento e depósito de material; na terra e vegetação: plantas deitadas na mesma direção, sulcos paralelos; no piso: trilha de sangue com bordas alongadas.
+@fontes: Fricke; POP 6.01; POP 6.03; Velho et al.
+
+# Marca de fricção
+> Marca de roçamento entre duas superfícies que se tocam deslizando, sem travamento de rodas: pneu contra meio-fio, veículo contra veículo, veículo contra obstáculo, corpo contra veículo.
+## Tipos
+- Roçamento de pneu girando com escorregamento (aceleração brusca, pneu murcho, toque em meio-fio).
+- Transferência de tinta e material entre veículos (colisão lateral raspante).
+- Marcas de contato de tecido, pele ou cabelo na carroceria (atropelamento: marcas de limpeza na poeira do capô e do para-choque).
+- Marcas de contato em postes, muros, guard-rails e defensas.
+## Análises aplicáveis
+- Correspondência de altura, forma e material entre as superfícies envolvidas.
+- Exame de tintas (comparação física e química) para ligar veículos.
+## Importância no local
+- Define as partes que se tocaram e o sentido do movimento relativo.
+- A altura da marca em relação ao solo no veículo e no pedestre ajuda a reconstituir a posição da vítima e a fase de frenagem (mergulho da dianteira).
+- Liga um veículo evadido ao sinistro (tinta transferida).
+## Mecanismos de criação e dinâmica
+- O deslizamento entre superfícies retira e deposita material; a direção das estrias indica o sentido do movimento relativo.
+## Coleta, acondicionamento e transporte
+- Tinta transferida: raspar com lâmina limpa, incluindo todas as camadas, para envelope de papel; coletar também amostra padrão da área não danificada de cada veículo.
+- Fibras de tecido presas: pinça, papel dobrado.
+## Forma de documentação
+- Fotografia de detalhe com escala; medir altura em relação ao solo e posição em relação a pontos do veículo (eixo, extremidades).
+- Usar as siglas de regiões do veículo do app ao descrever.
+## Reconhecimento
+- Áreas polidas ou limpas na poeira, riscos horizontais, tinta de outra cor, borracha preta em meio-fio.
+@fontes: Fricke; Baker & Fricke; Velho et al.
+
+# Fragmentos de veículo
+> Peças e pedaços que se desprendem dos veículos no impacto: plástico de para-choque, lentes de faróis e lanternas, retrovisores, frisos, emblemas, terra e lama do assoalho, tinta.
+## Tipos
+- Fragmentos plásticos e de lentes; peças inteiras (retrovisor, calota).
+- Terra e lama acumuladas sob para-lamas e assoalho, que caem no impacto.
+- Tinta em lascas.
+- Lâmpadas e filamentos.
+## Análises aplicáveis
+- Encaixe físico (quebra correspondente) entre o fragmento e a peça do veículo: liga o veículo ao local e é decisivo em evasão do local.
+- Identificação de marca e modelo pela peça (número de peça, formato).
+- Exame de lâmpadas: filamento esticado e deformado indica lâmpada acesa (quente) no impacto; filamento quebrado sem deformação indica lâmpada apagada (Fricke).
+- Comparação de tintas.
+## Importância no local
+- A área de maior concentração de fragmentos e a queda de terra e lama do veículo indicam a região aproximada do impacto (os fragmentos continuam se deslocando no sentido do movimento, então a área real fica um pouco antes).
+- A dispersão mostra a direção pós-impacto.
+- Identificação de veículo que fugiu.
+- Faróis acesos ou apagados no momento do impacto (sinistros noturnos).
+## Mecanismos de criação e dinâmica
+- Os fragmentos são lançados com a velocidade do veículo no impacto e espalham-se em leque no sentido do movimento.
+- Terra e lama caem quase no ponto de impacto, por serem soltas pela vibração.
+## Coleta, acondicionamento e transporte
+- Coletar fragmentos que possam identificar veículo não localizado ou que precisem de encaixe; cada conjunto em embalagem separada (papel, caixa).
+- Lâmpadas: recolher o conjunto inteiro, envolvido em material macio, em caixa rígida.
+- Peças cortantes: proteger com papel ou gaze.
+## Forma de documentação
+- Fotografar a área de dispersão de cima, com cones; medir o contorno da área e o ponto de maior concentração por coordenadas.
+- Fotografar o encaixe dos fragmentos no veículo, quando feito no local.
+## Reconhecimento
+- Varredura em linha ou em faixas paralelas na pista, acostamentos, canteiros e valetas; atenção a fragmentos pequenos de lentes.
+@fontes: Fricke; Baker & Fricke; POP 6.03; Velho et al.
+
+# Fragmentos de vidro
+> Pedaços de vidro de janelas, portas, vitrines, para-brisas, garrafas ou faróis. Mostram de que lado veio a força, a ordem de impactos e podem ser ligados à origem.
+## Tipos
+- Vidro comum (recozido): quebra em lascas grandes e cortantes, com trincas radiais e concêntricas.
+- Vidro temperado (janelas laterais e traseiras de veículos, portas de vidro): estilhaça em pequenos cubos.
+- Vidro laminado (para-brisa): trinca em teia, fica preso à película plástica.
+- Vidro de garrafa, de lâmpada, de lente de farol.
+## Análises aplicáveis
+- Encaixe físico (quebra correspondente).
+- Índice de refração e composição elementar, para comparar fragmentos encontrados com a origem (roupa do suspeito, veículo).
+- Determinação do lado do impacto pelas marcas nas bordas das trincas radiais.
+- Ordem dos impactos pela terminação das trincas: trinca nova para ao encontrar trinca anterior.
+## Importância no local
+- Arrombamento: indica se o vidro foi quebrado de fora para dentro ou de dentro para fora (simulação de arrombamento).
+- Disparo através do vidro: o orifício tem a forma de cone que se abre no lado de saída do projétil; ajuda a definir direção e sequência dos tiros.
+- Sinistro: localiza a área de impacto e liga veículo ao local.
+- Fragmentos na roupa, calçado ou cabelo de suspeito ligam a pessoa ao vidro quebrado.
+## Mecanismos de criação e dinâmica
+- No vidro comum, o lado oposto ao impacto rompe primeiro (tração), gerando trincas radiais; nas bordas das trincas radiais, as marcas curvas ("rib marks") ficam em ângulo reto com a face oposta ao impacto (regra dos 3R, em inglês: Radial, Right angle, Reverse side).
+- A maior parte dos fragmentos cai no lado oposto ao impacto, mas há projeção para trás; avaliar com cautela.
+## Coleta, acondicionamento e transporte
+- Luvas e cuidado: bordas cortantes.
+- Recolher os fragmentos ainda presos à moldura, marcando faces interna e externa e posição (alto, baixo).
+- Envolver em papel ou gaze, caixas rígidas; fragmentos de locais diferentes em embalagens separadas (POP 6.03, 4.2.4.7).
+- Coletar amostra padrão do vidro de origem para comparação.
+- Roupas e calçados de suspeito: embalar separadamente em papel.
+## Forma de documentação
+- Fotografar o vidro ainda no lugar, dos dois lados, com escala; depois, os fragmentos no chão com sua distribuição.
+- Medir distância de projeção dos fragmentos e altura do ponto de quebra.
+## Reconhecimento
+- Use lanterna em luz rasante para achar fragmentos pequenos no piso e no carpete.
+- Verifique se há vidro do lado de fora e do lado de dentro, e se há fragmentos sobre ou sob outros objetos (indica ordem dos eventos).
+@fontes: POP 6.02; POP 6.03; Velho et al.
+
+# Mancha de fluido veicular
+> Mancha de óleo do motor, fluido de arrefecimento, combustível, fluido de freio ou de direção, liberada por rompimento de componentes do veículo.
+## Tipos
+- Respingos no impacto (dispersão em leque).
+- Trilha de gotejamento (do impacto até a posição final, ou de veículo que fugiu).
+- Poça (veículo parado por algum tempo).
+- Escorrimento contra a gravidade em declive.
+## Análises aplicáveis
+- Identificação do fluido pela cor, odor e local de vazamento no veículo; análise química quando necessário (combustível, por exemplo, em incêndio veicular).
+## Importância no local
+- Respingos e o início da trilha ajudam a localizar a área do impacto.
+- A trilha mostra a trajetória pós-impacto até a posição final; se termina longe do veículo, ele foi removido ou fugiu.
+- Poça sob o veículo confirma a posição final.
+- Vazamento pré-existente (manchas antigas, componentes com sujeira acumulada) versus rompimento no impacto.
+## Mecanismos de criação e dinâmica
+- O impacto rompe radiador, cárter ou reservatórios; o fluido é lançado no sentido do movimento e depois goteja enquanto o veículo se desloca.
+## Coleta, acondicionamento e transporte
+- Normalmente apenas documentar. Se necessária análise: amostra em frasco de vidro limpo e vedado (líquidos) ou recorte de material absorvente em lata metálica.
+## Forma de documentação
+- Fotografar a mancha e a trilha com cones; medir início, fim e contorno da poça por coordenadas.
+- Relacionar com o componente danificado no veículo.
+## Reconhecimento
+- Óleo: escuro, escorregadio, irisado na água. Arrefecimento: verde, rosa ou azul, cheiro adocicado. Combustível: evapora rápido, cheiro característico.
+- Atenção: pode haver risco de incêndio e de queda de pessoas.
+@fontes: Fricke; Baker & Fricke; Velho et al.

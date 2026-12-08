@@ -1,0 +1,10 @@
+import { FICHAS_TXT, ROTEIROS_TXT, POPS_TXT } from './dados.js';
+import { parseConteudo, slug } from './parse.js';
+export { FONTES } from './fontes.js';
+export { slug };
+export const FICHAS = parseConteudo(FICHAS_TXT).map((d) => ({ ...d, id: 'fic_' + slug(d.titulo) }));
+export const ROTEIROS = parseConteudo(ROTEIROS_TXT).map((d) => ({ ...d, id: 'rot_' + slug(d.titulo) }));
+export const POPS = parseConteudo(POPS_TXT).map((d) => ({ ...d, id: 'pop_' + slug(d.titulo) }));
+export const fichaDoTipo = (tipo) => FICHAS.find((f) => f.titulo === tipo) || null;
+export const roteiroDoTipo = (tipo) => (tipo ? ROTEIROS.find((r) => r.tipos.includes(tipo)) || null : null);
+export const popsDoTipo = (tipo) => (tipo ? POPS.filter((p) => p.tipos.includes(tipo)) : []);

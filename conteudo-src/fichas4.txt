@@ -1,0 +1,295 @@
+# Substância química
+> Líquido, pó ou sólido com potencial tóxico, inflamável ou corrosivo: medicamentos, venenos, pesticidas, raticidas, soda cáustica, ácidos, combustíveis, solventes, bebidas.
+## Tipos
+- Medicamentos (cartelas, frascos, comprimidos soltos).
+- Agrotóxicos e raticidas (comuns em suicídio na zona rural).
+- Acelerantes de incêndio (gasolina, etanol, querosene, diluentes).
+- Corrosivos (ácidos, soda cáustica).
+- Bebidas e alimentos suspeitos de adulteração.
+- Gases (monóxido de carbono, GLP): perigo para a equipe.
+## Análises aplicáveis
+- Identificação química (cromatografia gasosa com espectrometria de massas e outras técnicas).
+- Toxicologia nas amostras do cadáver (IML), confrontada com o que foi achado no local.
+- Resíduos de acelerantes em escombros de incêndio.
+## Importância no local
+- Indica meio da morte (intoxicação), conduta suicida (embalagens vazias, quantidade, bilhete) ou envenenamento por terceiro.
+- Recipientes e copos com resíduos de bebida de cor ou odor incomum podem indicar substância administrada sem consentimento (POP 6.03, 4.2.2).
+- Acelerante fora do lugar habitual sugere incêndio provocado.
+## Mecanismos de criação e dinâmica
+- Ingestão, inalação, contato com a pele, injeção; vômito e espuma na boca e nariz são achados associados.
+## Coleta, acondicionamento e transporte
+- EPI completo: luvas, máscara e óculos de proteção (POP 6.03, 4.2.4.7). Nunca cheirar ou provar. Em ambiente fechado com suspeita de gás, ventilar e acionar bombeiros antes de entrar.
+- Recolher de preferência no recipiente original, fechado e em pé.
+- Recipiente fixo ou perigoso: amostra em frasco de vidro limpo com tampa vedada, principalmente se o produto é desconhecido.
+- Pequena quantidade: swab seco.
+- Material absorvente embebido (roupa, tapete, banco): recolher inteiro ou recortar a área.
+- Escombros com suspeita de acelerante: lata metálica nova, limpa e bem fechada (Manual de Cadeia de Custódia PCES); líquidos em vidro. Coletar amostra de comparação do mesmo material sem a substância.
+- Separar de vestígios biológicos e manter longe de calor.
+## Forma de documentação
+- Fotografar rótulos, quantidade restante, posição em relação ao cadáver, copos e embalagens.
+- Anotar nome comercial, lote, validade, número de comprimidos faltantes na cartela.
+## Reconhecimento
+- Procure em lixeiras, mesas de cabeceira, bolsos, banheiro, sob a cama, galpões e depósitos (agrotóxicos), veículos.
+- Sinais: odor, embalagens abertas, copos, manchas e vômito.
+@fontes: POP 6.03; MCC-PCES; NFPA 921; Velho et al.
+
+# Entorpecente ou substância suspeita
+> Material com suspeita de ser droga ilícita: maconha, cocaína (pó e crack), drogas sintéticas (comprimidos, selos, pó), lança-perfume, outras.
+## Tipos
+- Vegetal (folhas, flores, sementes, plantas vivas).
+- Pó, pedra, pasta.
+- Comprimidos, selos (micropontos), cristais.
+- Líquidos.
+- Resíduos em utensílios: cachimbos, balanças, pratos, cédulas, volante de veículo.
+## Análises aplicáveis
+- Constatação preliminar (testes colorimétricos), base do laudo de constatação (Lei 11.343/2006, art. 50, § 1º).
+- Exame definitivo (cromatografia, espectrometria) e pesagem.
+- Botânica (identificação da Cannabis sativa).
+- DNA e impressões nas embalagens.
+## Importância no local
+- Materialidade do tráfico ou do uso; contexto de crimes ligados ao tráfico.
+- Na morte, indica uso prévio da vítima (relacionar com toxicologia).
+- Embalagens, balanças, material de fracionamento e anotações devem ser descritos objetivamente; a tipificação é da autoridade.
+## Mecanismos de criação e dinâmica
+- Não se aplica; registrar forma de apresentação e local de guarda.
+## Coleta, acondicionamento e transporte
+- Luvas, máscara e óculos (POP 6.03, 4.2.4.7).
+- Pós e pedras: embalagem plástica selada, separada por apresentação.
+- Plantas: papel, nunca plástico fechado (umidade e fungos; Manual de Cadeia de Custódia PCES).
+- Comprimidos e selos: mão com luva ou pinça limpa.
+- Utensílios (cachimbo): recolher inteiros, preservando vestígios biológicos; retirar a substância com utensílio auxiliar se necessário.
+- Superfície com suspeita de resíduo de cocaína: esfregaço (POP 6.03, 4.3).
+- Pesar e contar no local, quando possível, e registrar.
+## Forma de documentação
+- Fotografar como encontrado, com escala, antes de abrir embalagens; descrever forma, cor, quantidade de porções, embalagem e peso.
+## Reconhecimento
+- Procure em fundos falsos, forros, caixas de energia, bolsos, carro (painel, bancos, estepe), vasos, quintal.
+@fontes: POP 6.03; MCC-PCES; Velho et al.
+
+# Documento
+> Suporte com escrita, impressão ou imagem: bilhetes, cartas, anotações, cadernos, documentos de identidade, receitas, recibos, cheques, cédulas, mapas, listas, pichações.
+## Tipos
+- Manuscritos, impressos, digitados.
+- Documentos de identificação e de veículos (CRLV, CNH).
+- Escritos em paredes, pisos, espelhos (não removíveis).
+- Papéis queimados, rasgados ou molhados.
+## Análises aplicáveis
+- Grafoscopia (autoria de manuscritos, com padrões de escrita).
+- Documentoscopia (autenticidade, adulterações).
+- Papiloscopia em papel (reagentes de laboratório) e DNA (envelopes e selos lambidos).
+- Recuperação de escritos queimados ou apagados (laboratório).
+## Importância no local
+- Bilhete de despedida em suspeita de suicídio (confrontar autoria antes de concluir).
+- Ameaças, ofensas e mensagens de despedida da vítima (POP 6.03, 4.2.2).
+- Identificação da vítima e de pessoas presentes, vínculo e presença habitual (correspondências, documentos pessoais).
+- Documentos de veículos (tacógrafo, notas fiscais de carga, manutenção).
+## Mecanismos de criação e dinâmica
+- Não se aplica; registrar posição e contexto.
+## Coleta, acondicionamento e transporte
+- Pegar com luva ou pinça limpa, pelas bordas (POP 6.03, 4.2.4.7).
+- Não dobrar, não grampear, não escrever por cima; pasta ou envelope de papel maior que o documento (Manual de Cadeia de Custódia PCES).
+- Coletar o instrumento de escrita (caneta, lápis, impressora) e padrões de escrita da pessoa (cadernos, contratos, documentos assinados).
+- Papel queimado: transportar no próprio suporte (gaveta, cesto, lençol), em caixa rígida.
+- Escritos em superfície fixa: só fotografia (com escala e iluminação adequada).
+## Forma de documentação
+- Fotografar como encontrado e em detalhe; descrever tipo, número de folhas, conteúdo relevante (transcrever o essencial), posição.
+## Reconhecimento
+- Procure em mesa de cabeceira, bolsos, lixeiras, carteira, celular (mensagens), veículos, caixas de correio.
+@fontes: POP 6.03; MCC-PCES; Velho et al.
+
+# Dispositivo eletrônico
+> Equipamento que guarda dados: celular, computador, tablet, câmera, cartão de memória, pen drive, HD, gravador de câmeras (DVR/NVR), rastreador, tacógrafo digital, central multimídia de veículo.
+## Tipos
+- Portáteis (celulares, tablets, notebooks, relógios inteligentes).
+- Computadores de mesa (coletar só o gabinete).
+- Mídias (cartões, pen drives, HDs, CDs).
+- Sistemas de vigilância (DVR/NVR, câmeras IP).
+- Dispositivos veiculares (tacógrafo, rastreador, central multimídia, módulo de airbag).
+## Análises aplicáveis
+- Extração e análise de dados (computação forense), seguindo a NBR ISO/IEC 27037.
+- Papiloscopia e DNA de toque no aparelho.
+- Análise de imagens de vigilância (horários, trajetos, características).
+## Importância no local
+- Mensagens, ligações, localização e fotografias situam pessoas no tempo e no espaço; histórico de ameaças (POP 6.03, 4.2.2).
+- Imagens de câmeras mostram a dinâmica do fato; precisam ser solicitadas logo, antes de serem sobrescritas.
+- Em sinistro: tacógrafo e módulos eletrônicos guardam velocidade e eventos.
+## Mecanismos de criação e dinâmica
+- Dados se perdem por sobrescrita automática (DVRs), apagamento remoto, bateria descarregada, calor e campos magnéticos.
+## Coleta, acondicionamento e transporte
+- Equipamento desligado: não ligar (POP 6.03, 4.2.4.9; Manual de Cadeia de Custódia PCES).
+- Ligado com atividade de apagamento visível: retirar da tomada. Com dados de interesse na tela: fotografar a tela e chamar perito de informática antes de desligar.
+- Celular: modo avião ou bolsa que bloqueia sinal, para evitar apagamento remoto; anotar senha de desbloqueio na embalagem, se fornecida. O POP 6.03 orienta desligar portáteis antes da coleta.
+- Notebook, tablet e celular: levar fonte e cabo.
+- Mídia inserida em máquina ligada: interromper a atividade e remover com segurança.
+- Câmeras: recolher a mídia original ou espelhar no local, anotar marca e modelo do equipamento e a diferença entre o horário do sistema e o horário real (POP 6.03, 4.2.4.9).
+- Embalagem antiestática ou de papel, longe de calor e ímãs; proteger contra impacto.
+## Forma de documentação
+- Fotografar estado (ligado, desligado, tela), conexões e cabos antes de desconectar; anotar marca, modelo, IMEI ou número de série.
+## Reconhecimento
+- Procure aparelhos com a vítima, sob o corpo, em veículos, em gavetas; câmeras em fachadas, comércios e postes vizinhos.
+@fontes: POP 6.03; MCC-PCES; ISO 27037
+
+# Objeto relacionado ao fato
+> Qualquer objeto que não se enquadra nos outros tipos e que pode ter relação com o fato: vestes, calçados, bonés, capacetes, bolsas, embalagens, utensílios, cobertores, objetos pessoais, peças de roupa espalhadas.
+## Tipos
+- Pertences da vítima ou do autor.
+- Objetos deslocados, quebrados ou fora do lugar.
+- Objetos com vestígios (sangue, impressões, fibras).
+- Capacetes, calçados e objetos projetados em sinistros.
+## Análises aplicáveis
+- Conforme o vestígio presente no objeto: DNA, papiloscopia, fibras, encaixe físico.
+- Identificação de propriedade.
+## Importância no local
+- Vincula pessoas ao local (pertences particulares, presença habitual; POP 6.03, 4.2.2).
+- Roupas espalhadas com vítima nua ou seminua indicam a sequência da violência (POP 6.03).
+- Destruição de objetos de valor afetivo da vítima indica violência simbólica (POP 6.03).
+- Em sinistros, capacete, calçados e objetos projetados mostram trajetória e ponto de impacto.
+## Mecanismos de criação e dinâmica
+- Avaliar se o objeto caiu, foi lançado, deixado ou colocado ali (posição sobre ou sob outros vestígios, poeira, sangue).
+## Coleta, acondicionamento e transporte
+- Coletar inteiro, quando transportável; embalagem conforme o vestígio de maior exigência (biológico: papel e seco; eletrônico: antiestática).
+- Cada objeto em embalagem própria, lacrado e identificado.
+## Forma de documentação
+- Fotografar no lugar e medir posição; descrever material, cor, marca, estado e vestígios aparentes.
+## Reconhecimento
+- Procure objetos que destoam do ambiente ou que estão fora do lugar habitual.
+@fontes: POP 6.01; POP 6.03; MCC-PCES
+
+# Dano em estrutura ou objeto
+> Alteração física em parede, porta, móvel, veículo, equipamento, cerca ou outro bem, produzida por impacto, corte, fogo, pressão, arrancamento ou outra ação.
+## Tipos
+- Quebras, trincas, fissuras, amassamentos, perfurações.
+- Cortes e arrancamentos (fios, cabos, grades, cercas).
+- Danos térmicos (fogo) e por explosão.
+- Pichação e outros danos por aplicação de material.
+- Danos em veículos (deformações, rompimentos).
+## Análises aplicáveis
+- Determinação do instrumento ou meio (CPP, art. 171) e do sentido da força.
+- Estimativa de época do dano (oxidação, poeira, umidade, envelhecimento das superfícies expostas).
+- Encaixe de fragmentos.
+- Avaliação do valor do dano quando requisitado (laudo de avaliação).
+## Importância no local
+- Materialidade do crime de dano e de rompimento de obstáculo.
+- Dano recente versus antigo; dano compatível ou não com a versão apresentada.
+- Em veículos, a profundidade e a direção das deformações indicam direção da força e severidade do impacto.
+## Mecanismos de criação e dinâmica
+- Materiais frágeis quebram com pouca deformação; materiais dúcteis se deformam. A direção das deformações aponta o lado da força.
+## Coleta, acondicionamento e transporte
+- Coletar fragmentos e peças soltas que possam identificar instrumento ou origem; os danos fixos são documentados.
+## Forma de documentação
+- Fotografia geral, contexto e detalhe com escala; medir dimensões e altura do dano.
+- Descrever material, extensão, profundidade, sentido e características; não concluir o instrumento sem base material.
+## Reconhecimento
+- Procure além do ponto informado: o mesmo ato pode ter produzido danos secundários em outros pontos.
+@fontes: POP 6.02; CPP; Velho et al.
+
+# Vestígio de impacto / trajetória
+> Orifício, ricochete, marca de impacto ou dano que registra a passagem de um projétil ou de um objeto lançado, permitindo reconstituir trajetórias.
+## Tipos
+- Orifícios de entrada e de saída de projétil em paredes, portas, vidros, chapas de veículos, móveis e roupas.
+- Marcas de ricochete (raspagem alongada, com o projétil desviado).
+- Impactos sem perfuração (amassamento, descascamento).
+- Impactos de objetos lançados ou de corpo em queda (marcas em telhados, beirais, solo).
+## Análises aplicáveis
+- Direção e ângulos (vertical e horizontal) da trajetória com hastes, cordões ou laser e transferidor ou inclinômetro.
+- Teste de chumbo e cobre no orifício (reagentes colorimétricos) para confirmar passagem de projétil.
+- Reconstrução da posição aproximada do atirador combinando dois pontos da trajetória.
+## Importância no local
+- Mostra de onde e para onde foram feitos os disparos, a altura e a posição de atiradores e vítimas, e se havia troca de tiros.
+- Ordem de disparos em vidro (ver Fragmentos de vidro).
+- Disparos de dentro para fora de um veículo ou imóvel, ou vice-versa.
+## Mecanismos de criação e dinâmica
+- Em chapa metálica, a borda da entrada se dobra para dentro; em madeira, a saída fica com lascas; em vidro, o cone abre para o lado de saída.
+- Orifício elíptico indica incidência oblíqua: o eixo maior aponta a direção de chegada.
+- Superfícies inclinadas favorecem ricochete; o ângulo de saída geralmente é menor que o de chegada.
+## Coleta, acondicionamento e transporte
+- Projéteis alojados: ver ficha de Projétil.
+- Peças removíveis com orifícios (portas de veículo, chapas, painéis) podem ser recolhidas para laboratório quando necessário.
+## Forma de documentação
+- Numerar cada orifício; fotografar com escala, perpendicular e com a haste mostrando a trajetória (foto lateral e de cima).
+- Medir altura do chão, posição em relação a referências fixas, diâmetros e ângulos; lançar no croqui com as trajetórias.
+## Reconhecimento
+- Procure atrás e além do alvo: paredes, forros, telhados, móveis, veículos estacionados, postes, árvores.
+@fontes: POP 6.01; Tocchetto; Velho et al.
+
+# Cadáver
+> Corpo humano sem vida no local. É o vestígio central em locais de morte: posição, vestes, lesões e fenômenos cadavéricos informam sobre a dinâmica e o tempo de morte. A causa da morte é determinada pelo médico-legista.
+## Tipos
+- Cadáver íntegro em posição original.
+- Cadáver manipulado (socorro, populares, policiais): registrar.
+- Cadáver em decomposição, carbonizado, esquartejado, submerso.
+## Análises aplicáveis
+- Exame perinecroscópico no local: posição, vestes, pertences, lesões aparentes, fenômenos cadavéricos (POP 6.01; POP 6.03, 4.2.3).
+- Necropsia no IML (causa da morte), toxicologia, identificação (papiloscopia, odontologia, DNA).
+- Coletas no local: resíduo de disparo nas mãos, material subungueal, swabs de superfície (ver fichas).
+## Importância no local
+- Posição e relação com o ambiente mostram se o corpo foi movimentado (livores em regiões que não estão em declive, rigidez incompatível com a posição, manchas de sangue escorrendo contra a gravidade).
+- Lesões de defesa (mãos, antebraços) indicam luta; lesões de hesitação sugerem autoextermínio.
+- Posições de subjugação e roupas deslocadas podem indicar violência sexual (POP 6.03).
+- Fenômenos cadavéricos orientam o intervalo pós-morte, a ser confirmado pelo IML.
+## Mecanismos de criação e dinâmica
+- Livores (manchas arroxeadas nas partes baixas) surgem nas primeiras horas e se fixam com o tempo; a rigidez aparece em horas, generaliza-se e depois desaparece. Os tempos variam muito com temperatura, constituição e causa da morte: descrever o que se observa e não concluir hora exata.
+- Livores em áreas superiores ou em dois padrões indicam mudança de posição após a morte.
+## Coleta, acondicionamento e transporte
+- O cadáver não é "coletado" pela perícia de local: após o exame, é individualizado (saco mortuário, pulseira de identificação) e a custódia é transferida à equipe do IML (POP 6.03, 4.2.3).
+- Antes da remoção: coletar ou proteger vestígios perecíveis (mãos em sacos de papel, resíduo de disparo, swabs de superfícies).
+- Vestes: recolher para exame quando de interesse, secas, cada uma em papel.
+## Forma de documentação
+- Fotografar o cadáver na posição em que foi encontrado (CPP, art. 164), com visão geral, de médio alcance e detalhes de face, mãos, lesões, tatuagens; primeiro sem e depois com placas e escala.
+- Representar as lesões com fotografias, esquemas ou desenhos (CPP, art. 165).
+- Descrever: sexo, faixa etária aparente, compleição, vestes, pertences, posição (decúbito, membros), lesões (região anatômica, forma, dimensões), fenômenos cadavéricos, temperatura ambiente.
+- Medir a posição por pelo menos dois pontos do corpo (cabeça e pés, ou pelve) em relação a referências fixas.
+## Reconhecimento
+- Antes de entrar, verificar a ausência de sinais vitais e quem tocou ou moveu o corpo (POP 6.03, 4.1.2).
+@fontes: POP 6.01; POP 6.03; CPP; Velho et al.
+
+# Restos mortais
+> Ossada, partes de corpo ou restos esqueletizados, carbonizados ou em decomposição avançada, que exigem busca ampla e técnica de arqueologia e antropologia forense.
+## Tipos
+- Ossada completa ou parcial, articulada ou dispersa.
+- Segmentos corporais (esquartejamento, explosão, atropelamento ferroviário).
+- Restos carbonizados.
+- Ossos de origem não confirmada (humana ou animal).
+## Análises aplicáveis
+- Antropologia forense: humano ou não, número mínimo de indivíduos, sexo, idade, estatura, lesões nos ossos (perimortem, antemortem, post mortem).
+- Odontologia legal e DNA para identificação.
+- Entomologia e botânica (raízes, sementes) para tempo e local de deposição.
+## Importância no local
+- Identificação da pessoa e estimativa de tempo de deposição.
+- Lesões ósseas (fraturas, cortes, perfurações) indicam violência.
+- Sinais de enterramento, ocultação ou transporte indicam ação humana.
+- Dispersão por animais e água explica a posição dos ossos sem ação humana.
+## Mecanismos de criação e dinâmica
+- Decomposição e ação de animais espalham ossos; a enxurrada e a declividade levam ossos pequenos para baixo.
+## Coleta, acondicionamento e transporte
+- Não retirar nada antes do registro completo. Escavar por camadas com ferramentas finas (colher de pedreiro, pincel), não com enxada.
+- Cada osso ou conjunto em saco de papel identificado, por região (crânio, membros, mãos, pés); ossos úmidos secam ao ar antes do fechamento.
+- Peneirar o solo da área para achar dentes, falanges e projéteis.
+- Coletar amostra de solo, insetos e raízes associados. Objetos pessoais em embalagens separadas.
+- Não descartar osso de origem incerta (ver roteiro de Encontro de ossada).
+## Forma de documentação
+- Delimitar a área com malha ou linhas de referência; fotografar e mapear cada elemento por coordenadas antes de remover (aba Medidas).
+- Croqui com a área de dispersão, posições, profundidades e características do terreno.
+## Reconhecimento
+- Varredura em linhas paralelas com distância curta entre os peritos; atenção a desníveis, depressões, vegetação diferente, solo revolvido e locais de concentração de animais.
+@fontes: POP 6.01; POP 6.03; Velho et al.
+
+# Outro
+> Vestígio que não se enquadra nos tipos anteriores. Use as orientações gerais abaixo e descreva-o com precisão.
+## Tipos
+- Fibras, tintas, solo, vegetais, cinzas, poeiras, alimentos, objetos raros.
+## Análises aplicáveis
+- Definir com o laboratório antes da coleta, se possível.
+## Importância no local
+- Todo elemento que possa ter relação com o fato. A ausência de um vestígio esperado também deve ser registrada (POP 6.03, 4.2.2).
+## Mecanismos de criação e dinâmica
+- Pergunte como chegou ali, quando e por quem.
+## Coleta, acondicionamento e transporte
+- Regras gerais da cadeia de custódia (CPP, arts. 158-A a 158-F): fixar antes de coletar, embalagem adequada à natureza, lacre, identificação e registro de cada transferência.
+- Poeiras, pós e cinzas: espátula ou swab seco (quantidade grande) ou swab umedecido (pouca quantidade) (POP 6.03, 4.2.4.7).
+- Vegetais: papel (Manual de Cadeia de Custódia PCES).
+## Forma de documentação
+- Fotografia geral, média e de detalhe com escala; medidas; descrição completa.
+## Reconhecimento
+- Busca sistemática (espiral, quadrantes, faixas ou linhas) escolhida conforme o ambiente (POP 6.03, 4.1.2).
+@fontes: POP 6.03; MCC-PCES; CPP
