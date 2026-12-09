@@ -248,6 +248,50 @@ export const METODOS = [
     texto(p, r) { return `Velocidade de V1 no instante do impacto calculada pelo Princípio da Conservação da Quantidade de Movimento (NEGRINI NETO e KLEINÜBING, cap. VII), com massas de ${f1(n(p.m1))} kg e ${f1(n(p.m2))} kg e velocidades pós-impacto obtidas pelos percursos até a imobilização: entre ${f1(r.min)} e ${f1(r.max)} km/h.`; },
   },
   {
+    id: 'pcqm2d',
+    titulo: 'Conservação da quantidade de movimento em duas dimensões (colisão em ângulo)',
+    fonte: `${FONTE_LINO}, cap. 11 (método PCQM gráfico), resolvido aqui pelas componentes x e y; ${FONTE_NEGRINI}`,
+    formula: 'Antes = depois, em cada eixo:\nx: m₁·v₁·cos α₁ + m₂·v₂·cos α₂ = m₁·u₁·cos β₁ + m₂·u₂·cos β₂\ny: m₁·v₁·sen α₁ + m₂·v₂·sen α₂ = m₁·u₁·sen β₁ + m₂·u₂·sen β₂\nv₁ = (Px·sen α₂ − Py·cos α₂) ÷ (m₁·sen(α₂ − α₁))   v₂ = (Py·cos α₁ − Px·sen α₁) ÷ (m₂·sen(α₂ − α₁))\nÂngulos medidos no sentido anti-horário a partir do eixo X (adote o eixo X na direção de entrada de V1).',
+    entradas: [
+      { k: 'm1', label: 'Massa de V1 (kg), com ocupantes e carga', tipo: 'num' },
+      { k: 'm2', label: 'Massa de V2 (kg), com ocupantes e carga', tipo: 'num' },
+      { k: 'a1', label: 'Ângulo de entrada de V1 (graus; 0 se o eixo X é a direção de V1)', tipo: 'num', padrao: 0 },
+      { k: 'a2', label: 'Ângulo de entrada de V2 (graus, anti-horário a partir do eixo X)', tipo: 'faixa' },
+      { k: 'b1', label: 'Ângulo de saída de V1 (graus): direção do sítio de colisão à posição final', tipo: 'faixa' },
+      { k: 'u1', label: 'Velocidade de V1 logo após o impacto (km/h; frenagem/deslizamento pós-impacto)', tipo: 'faixa' },
+      { k: 'b2', label: 'Ângulo de saída de V2 (graus)', tipo: 'faixa' },
+      { k: 'u2', label: 'Velocidade de V2 logo após o impacto (km/h)', tipo: 'faixa' },
+    ],
+    _resolve(q) {
+      const m1 = n(q.m1), m2 = n(q.m2); if (!m1 || !m2 || [q.a2, q.b1, q.b2, q.u1, q.u2].some((x) => x === null || x === undefined)) return null;
+      const a1 = rad(n(q.a1) || 0), a2 = rad(q.a2), b1 = rad(q.b1), b2 = rad(q.b2);
+      const Px = m1 * q.u1 * Math.cos(b1) + m2 * q.u2 * Math.cos(b2), Py = m1 * q.u1 * Math.sin(b1) + m2 * q.u2 * Math.sin(b2);
+      const s = Math.sin(a2 - a1); if (Math.abs(s) < Math.sin(rad(15))) return null;
+      const v1 = (Px * Math.sin(a2) - Py * Math.cos(a2)) / (m1 * s), v2 = (Py * Math.cos(a1) - Px * Math.sin(a1)) / (m2 * s);
+      const ec = (m, v) => 0.5 * m * ms(v) ** 2;
+      return { v1, v2, dE: ec(m1, v1) + ec(m2, v2) - ec(m1, q.u1) - ec(m2, q.u2), P: Math.hypot(Px, Py) / 3.6 };
+    },
+    _faixa(p, c) { return faixa(p, ['a2', 'b1', 'u1', 'b2', 'u2'], (q) => { const r = this._resolve(q); return r ? r[c] : null; }); },
+    calcular(p) { return this._faixa(p, 'v1'); },
+    detalhe(p) {
+      const v2 = this._faixa(p, 'v2'), dE = this._faixa(p, 'dE'); const out = [];
+      if (n(p.a2_min) !== null && Math.abs(Math.sin(rad(n(p.a2_min) - (n(p.a1) || 0)))) < Math.sin(rad(15))) out.push('As direções de entrada são quase paralelas (menos de 15°): use o método em linha.');
+      if (v2) out.push(`Velocidade de V2 no impacto: ${f1(v2.min)} a ${f1(v2.max)} km/h`);
+      if (dE) out.push(dE.min < 0 ? 'ATENÇÃO: em parte da faixa a energia depois do impacto ficou maior que a de antes (energia dissipada negativa). Reveja ângulos, massas e percursos pós-impacto.' : `Energia dissipada nas deformações: ${f1(dE.min / 1000)} a ${f1(dE.max / 1000)} kJ (deve ser positiva)`);
+      const neg = this._faixa(p, 'v1'); if (neg && neg.min < 0) out.push('Velocidade negativa indica sentido de entrada contrário ao informado: confira os ângulos.');
+      return out;
+    },
+    medir: [
+      'Sítio de colisão bem definido: é a origem de todos os ângulos e percursos.',
+      'Adote um eixo X no local (normalmente a direção de V1 antes do impacto) e meça os ângulos de entrada de cada veículo pelas marcas, pela via ou pela sede dos danos.',
+      'Ângulo de saída: direção do sítio de colisão ao centro de massa de cada veículo na posição final (ou pela marca pós-impacto). Use transferidor sobre o croqui em escala ou as coordenadas da tela de medidas.',
+      'Percursos pós-impacto de cada veículo, do sítio à posição final, para calcular u₁ e u₂ (frenagem, rolamento, deslizamento tombado). Use "usar resultado de outro cálculo".',
+      'Massas: peso em ordem de marcha mais ocupantes e carga.',
+      'Fotografe as marcas de saída de cada veículo e o giro (rotação) que eles sofreram.',
+    ],
+    texto(p, r) { const v2 = this._faixa(p, 'v2'); return `Velocidades no instante da colisão calculadas pelo Princípio da Conservação da Quantidade de Movimento em duas dimensões (ALMEIDA, 2010, cap. 11; NEGRINI NETO e KLEINÜBING), decompondo as quantidades de movimento nos eixos x e y, com massas de ${f1(n(p.m1))} kg e ${f1(n(p.m2))} kg, ângulos de entrada de ${f1(n(p.a1) || 0)}° e ${f1(n(p.a2_min))}°, ângulos de saída de ${f1(n(p.b1_min))}° a ${f1(n(p.b1_max ?? p.b1_min))}° e ${f1(n(p.b2_min))}° a ${f1(n(p.b2_max ?? p.b2_min))}°, e velocidades pós-impacto obtidas pelos percursos até a imobilização. V1: ${f1(r.min)} a ${f1(r.max)} km/h${v2 ? `; V2: ${f1(v2.min)} a ${f1(v2.max)} km/h` : ''}.`; },
+  },
+  {
     id: 'evitabilidade',
     titulo: 'Evitabilidade (distância de parada × distância disponível)',
     fonte: `${FONTE_NEGRINI}, cap. VII, itens 2, 3.1 e 6 (método da cinemática reversa; tempos de reação segundo Taoka)`,
@@ -431,6 +475,23 @@ export const OUTROS_K = [
 // Aplicabilidade de cada método: requisitos que o local precisa ter (o perito confere no local),
 // locais ideais e limitações. Baseado nas mesmas fontes de cada método.
 const APLICABILIDADE = {
+  pcqm2d: {
+    requisitos: [
+      'Colisão em ângulo entre dois veículos (direções de entrada diferindo em pelo menos 15°).',
+      'Sítio de colisão bem definido.',
+      'Direções de entrada de cada veículo determináveis (via, marcas, sede dos danos).',
+      'Posições finais não alteradas e trajetórias pós-impacto identificáveis (direção e percurso).',
+      'Massas conhecidas.',
+    ],
+    ideais: ['Cruzamentos e interceptações (colisões transversais ou oblíquas).', 'Veículos que se separam com trajetórias bem marcadas, ou que seguem acoplados.', 'Pouco giro após o impacto.'],
+    limitacoes: [
+      'Com direções de entrada quase paralelas (colisão traseira ou frontal), o sistema fica mal condicionado: use o método em linha, com uma velocidade obtida por outro método.',
+      'Erros pequenos nos ângulos de saída geram erros grandes nas velocidades: use faixas de ângulo.',
+      'Giros fortes e capotamentos dissipam energia não computada nas velocidades pós-impacto: o resultado tende a ser mínimo.',
+      'Não considera impulsos externos durante o impacto (meio-fio, poste, terceiro veículo).',
+      'Confira sempre a energia dissipada: se sair negativa, algum dado está errado.',
+    ],
+  },
   frenagem: {
     requisitos: [
       'Marcas de frenagem visíveis, com início e fim identificáveis.',
@@ -593,6 +654,7 @@ const SIGNIFICADO = {
   danos_moto: ['parcela de danos', 'Não é a velocidade da moto: é a parcela de velocidade gasta nas deformações. Entra na soma de parcelas.'],
   soma: ['velocidade total', 'Velocidade total no início do primeiro trecho somado (normalmente, antes da frenagem).'],
   kmedio: ['k médio', 'Não é velocidade: é o coeficiente de atrito do conjunto acoplado, para usar no cálculo de frenagem pós-impacto.'],
+  pcqm2d: ['V1 no impacto', 'Velocidades de V1 (resultado principal) e de V2 (no detalhe) imediatamente antes da colisão, no instante do impacto. Para a velocidade antes da frenagem, use cada uma como Vf na frenagem anterior ao sítio.'],
   pcqm1d: ['V1 no impacto', 'Velocidade de V1 imediatamente antes da colisão (no instante do impacto), e não antes da frenagem.'],
   evitabilidade: ['máx. para parar', 'Velocidade máxima que o veículo poderia ter no ponto de percepção para conseguir parar antes do sítio de colisão. Não é a velocidade real do veículo.'],
   parabrisa: ['mínima no atropelamento', 'Velocidade mínima do veículo no instante do atropelamento: só a parcela gasta para romper o para-brisa.'],

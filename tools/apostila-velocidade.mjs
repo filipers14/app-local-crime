@@ -62,6 +62,11 @@ const T = {
     variaveis: [['m₁, m₂', 'massas dos veículos, com ocupantes e carga (kg)'], ['v₁, v₂', 'velocidades imediatamente antes do impacto'], ['u₁, u₂', 'velocidades imediatamente após o impacto (pelos percursos pós-impacto)']],
     aplicacao: ['Colisão traseira.', 'Colisão frontal alinhada.', 'Colisão contra animal de grande porte, com o animal arrastado.'],
   },
+  pcqm2d: {
+    metodologia: 'A quantidade de movimento é um vetor (massa × velocidade, com direção e sentido). Na colisão, as forças entre os veículos são internas e iguais e opostas, então o vetor quantidade de movimento total imediatamente antes do impacto é igual ao imediatamente depois. ALMEIDA (2010) resolve isso graficamente (método da fila): soma os vetores pós-colisão, obtém a resultante e a decompõe nas direções de entrada de cada veículo. O app faz a mesma coisa pelas componentes: escreve a igualdade no eixo x e no eixo y e resolve o sistema de duas equações, obtendo as duas velocidades de impacto. A diferença entre a energia cinética antes e depois é a energia gasta nas deformações, que precisa ser positiva: é a prova de consistência do cálculo.',
+    variaveis: [['m₁, m₂', 'massas (kg)'], ['v₁, v₂', 'velocidades imediatamente antes do impacto (incógnitas)'], ['α₁, α₂', 'ângulos de entrada (direção de movimento antes do impacto)'], ['u₁, u₂', 'velocidades imediatamente após o impacto (pelos percursos pós-impacto)'], ['β₁, β₂', 'ângulos de saída (do sítio de colisão à posição final)'], ['Px, Py', 'componentes da quantidade de movimento total depois do impacto']],
+    aplicacao: ['Colisão transversal em cruzamento.', 'Interceptação oblíqua (veículo convertendo ou saindo de via secundária).', 'Moto atingida em ângulo por carro que invade a faixa.'],
+  },
   evitabilidade: {
     metodologia: 'Método da cinemática reversa: a partir do sítio de colisão, reconstitui-se para trás a posição do veículo no instante em que o perigo se tornou perceptível (ponto de percepção). Entre esse ponto e o início da frenagem o veículo percorre a distância de reação (V·t, movimento uniforme); depois, a distância de frenagem (V²/(2·k·g), movimento uniformemente retardado). A soma é a distância disponível D. Compara-se D com a distância de parada que o veículo teria na velocidade permitida: se for menor, o acidente seria evitável naquela velocidade. Resolvendo a equação do 2º grau, obtém-se a velocidade-limite com que ainda se pararia antes do sítio.',
     variaveis: [['D', 'distância disponível, do ponto de percepção ao sítio de colisão (m)'], ['t', 'tempo de percepção e reação (s)'], ['k', 'coeficiente de atrito'], ['dp', 'distância de parada na velocidade V'], ['V′', 'velocidade com que atingiria o sítio trafegando na velocidade permitida']],
@@ -232,6 +237,25 @@ E.pcqm1d = [
     conferir: () => [metodo('pcqm1d').calcular({ m1: 1200, m2: 1600, v2_min: -40, v2_max: -40, u1_min: -10, u1_max: -10, u2_min: -10, u2_max: -10 }).min, v] }; })(),
 ];
 
+const p2 = (o) => metodo('pcqm2d')._resolve(o);
+E.pcqm2d = [
+  (() => { const r = p2({ m1: 800, m2: 1200, a1: 0, a2: 90, b1: 40, b2: 40, u1: kmh(Math.sqrt(2 * 0.8 * G * 5)), u2: kmh(Math.sqrt(2 * 0.8 * G * 5)) }); return { fonte: 'ALMEIDA (2010), cap. 11, exercício 01 (resolvido no livro pelo método gráfico).',
+    enunciado: 'V1 (800 kg) e V2 (1.200 kg), em trajetórias perpendiculares, colidem e seguem acoplados 5,0 m a 40° do eixo X (k = 0,8). Antes do impacto, V1 freou 12 m e V2 freou 7 m (k = 0,8). Calcule as velocidades.',
+    passos: ['Pós-impacto: u = √(2 × 0,8 × 9,8 × 5) = 8,85 m/s (31,86 km/h) para os dois.', 'Eixo X na direção de V1 (α₁ = 0°); V2 entra a 90°; saída β = 40°.', 'P = (800 + 1200) × 8,85 = 17.700 kg·m/s a 40°: Px = 13.559; Py = 11.377.', `v₁ = Px/m₁ = 13.559/800 = ${f(ms(r.v1))} m/s = ${f(r.v1)} km/h`, `v₂ = Py/m₂ = 11.377/1200 = ${f(ms(r.v2))} m/s = ${f(r.v2)} km/h`, `Antes da frenagem: V1 = √(${f(ms(r.v1))}² + 2 × 0,8 × 9,8 × 12) = ${f(kmh(Math.sqrt(ms(r.v1) ** 2 + 2 * 0.8 * G * 12)))} km/h; V2 = √(${f(ms(r.v2))}² + 2 × 0,8 × 9,8 × 7) = ${f(kmh(Math.sqrt(ms(r.v2) ** 2 + 2 * 0.8 * G * 7)))} km/h`, `Energia dissipada: ${f(r.dE / 1000, 1)} kJ (positiva: cálculo consistente).`],
+    resposta: `Impacto: V1 ≈ ${f(r.v1, 1)} km/h e V2 ≈ ${f(r.v2, 1)} km/h (livro, gráfico: 60,69 e 34,20). Antes da frenagem: cerca de 78 e 51 km/h (livro: 78,22 e 50,90).`,
+    conferir: () => [metodo('pcqm2d').calcular({ m1: 800, m2: 1200, a1: 0, a2_min: 90, b1_min: 40, b2_min: 40, u1_min: 31.86, u2_min: 31.86 }).min, r.v1] }; })(),
+  (() => { const r = p2({ m1: 800, m2: 1000, a1: 0, a2: 90, b1: 45, b2: 30, u1: 34.92, u2: 28.5 }); return { fonte: 'ALMEIDA (2010), cap. 11, exercício 02.',
+    enunciado: 'V1 (800 kg) e V2 (1.000 kg), perpendiculares, colidem e se separam: V1 sai a 45° e percorre 6,0 m; V2 sai a 30° e percorre 4,0 m (k = 0,8). Calcule as velocidades de impacto.',
+    passos: ['u₁ = √(2 × 0,8 × 9,8 × 6) = 9,70 m/s (34,92 km/h); u₂ = √(2 × 0,8 × 9,8 × 4) = 7,92 m/s (28,5 km/h).', 'Px = 800 × 9,70 × cos 45° + 1000 × 7,92 × cos 30° = 5.487 + 6.856 = 12.343', 'Py = 800 × 9,70 × sen 45° + 1000 × 7,92 × sen 30° = 5.487 + 3.958 = 9.445', `v₁ = 12.343/800 = ${f(ms(r.v1))} m/s = ${f(r.v1)} km/h; v₂ = 9.445/1000 = ${f(ms(r.v2))} m/s = ${f(r.v2)} km/h`, `Energia dissipada: ${f(r.dE / 1000, 1)} kJ.`],
+    resposta: `V1 ≈ ${f(r.v1, 1)} km/h e V2 ≈ ${f(r.v2, 1)} km/h no impacto (livro, gráfico: 55,33 e 33,70).`,
+    conferir: () => [metodo('pcqm2d').calcular({ m1: 800, m2: 1000, a1: 0, a2_min: 90, b1_min: 45, b2_min: 30, u1_min: 34.92, u2_min: 28.5 }).min, r.v1] }; })(),
+  (() => { const P = { m1: 250, m2: 1200, a1: 0, a2_min: 120, a2_max: 120, b1_min: 70, b1_max: 80, b2_min: 105, b2_max: 105, u1_min: 30, u1_max: 30, u2_min: 22, u2_max: 22 }, r = metodo('pcqm2d').calcular(P), d = metodo('pcqm2d').detalhe(P); return { fonte: 'Exercício elaborado.',
+    enunciado: 'Um automóvel (1.200 kg) invade a faixa contrária convertendo à esquerda e é atingido por uma motocicleta (250 kg com o condutor). Eixo X na direção da moto (α₁ = 0°); o carro entra a 120°. Pelos percursos pós-impacto: moto 30 km/h, saída entre 70° e 80° (marca pouco nítida); carro 22 km/h, saída a 105°.',
+    passos: ['O ângulo de saída da moto é incerto: calcula-se a faixa (70° e 80°).', `Moto no impacto: ${f(r.min, 1)} a ${f(r.max, 1)} km/h.`, d[0] + '.', d[1] + '.', 'Note como 10° de incerteza num ângulo de saída muda o resultado: por isso os ângulos devem ser medidos com cuidado e lançados em faixa.'],
+    resposta: `Moto entre ${f(r.min, 1)} e ${f(r.max, 1)} km/h no impacto; carro conforme o detalhe. A causa determinante tende a ser a invasão da faixa; a velocidade da moto é analisada como possível concausa pela evitabilidade.`,
+    conferir: () => [r.max, r.max] }; })(),
+];
+
 const vlim = (D, t, k, g = G) => { const a = k * g; return a * (-t + Math.sqrt(t * t + (2 * D) / a)); };
 E.evitabilidade = [
   { fonte: 'NEGRINI NETO e KLEINÜBING, cap. VII, exercício 3.1 (g = 10 m/s²).', enunciado: 'Continuação do exercício do animal: V1 trafegava a 30 m/s (108 km/h), freou 23 m antes do sítio; tempo de reação 2 s; μ = 0,6. O acidente seria evitável a 70 km/h? E a 90 km/h? Qual a velocidade-limite?',
@@ -336,8 +360,8 @@ table.vars td:first-child { width: 22%; font-weight: bold; } table.atr th { back
 .ressalva { background: #fff4e5; border-left: 3px solid #e59400; padding: 6px 10px; margin: 6px 0; }
 .nota { font-size: 9pt; color: #555; }
 </style></head><body>
-<div class="capa"><h1>Cálculo de velocidade em sinistros de trânsito</h1><p>Teoria, aplicação, medições, croquis e exercícios resolvidos dos 13 métodos do App Local de Crime</p><p style="margin-top:40px;font-size:10pt">Material de estudo · ${new Date().toLocaleDateString('pt-BR', { timeZone: 'America/Sao_Paulo' })}</p></div>
-<div class="sum"><h2>Sumário</h2><ol>${sumario}<li value="14"><a href="#anexo">Anexo: atrito, tempos de reação e velocidade do pedestre</a></li></ol>
+<div class="capa"><h1>Cálculo de velocidade em sinistros de trânsito</h1><p>Teoria, aplicação, medições, croquis e exercícios resolvidos dos ${METODOS.length} métodos do App Local de Crime</p><p style="margin-top:40px;font-size:10pt">Material de estudo · ${new Date().toLocaleDateString('pt-BR', { timeZone: 'America/Sao_Paulo' })}</p></div>
+<div class="sum"><h2>Sumário</h2><ol>${sumario}<li value="${METODOS.length + 1}"><a href="#anexo">Anexo: atrito, tempos de reação e velocidade do pedestre</a></li></ol>
 <h3>Como ler cada capítulo</h3><p>Metodologia: os conceitos físicos. Aplicação: em que sinistros e locais o método funciona. Requisitos e limitações: o que o local precisa ter e onde o método falha. Medições: o que e como medir. Fórmula: equação e variáveis. Resultado: o que o número representa na dinâmica. Croqui: ponto vermelho é onde a velocidade é calculada; cotas azuis são o que se mede. Exercícios: três resolvidos, com a fonte de cada um.</p></div>
 ${corpo}${atrito}${refs}</body></html>`;
 fs.writeFileSync('/tmp/teoria.html', html);

@@ -78,6 +78,19 @@ export const CROQUIS = {
     + pista(110, 60) + `<circle cx="80" cy="140" r="5" fill="${MK}"/>${t(80, 182, 'sítio de colisão', { fs: 10 })}` + carro(190, 140, 8, '#8aa0b4', 'V1') + carro(300, 140, -6, '#d9b25c', 'V2')
     + cota(80, 116, 170, 116, 'd1 → u1', 12) + cota(80, 168, 280, 168, 'd2 → u2', 12)
     + t(355, 15, 'ANTES', { a: 'end', fs: 10, b: 1 }) + t(355, 105, 'DEPOIS (posições finais)', { a: 'end', fs: 10, b: 1 })),
+  pcqm2d: svg(210,
+    `<rect x="0" y="80" width="360" height="50" fill="${PI}" opacity=".35"/><rect x="150" y="0" width="56" height="210" fill="${PI}" opacity=".35"/>`
+    + carro(60, 112, 0, '#8aa0b4', 'V1', true) + seta(84, 112, 150, 112) + carro(178, 190, -90, '#d9b25c', 'V2', true) + seta(178, 168, 178, 128)
+    + `<circle cx="172" cy="108" r="5" fill="${MK}"/>${t(150, 150, 'sítio de colisão', { fs: 10, a: 'end' })}`
+    + `<line x1="172" y1="108" x2="300" y2="40" stroke="${AZ}" stroke-width="1.6" marker-end="url(#ah)"/>` + carro(318, 32, -28, '#8aa0b4', 'V1')
+    + `<line x1="172" y1="108" x2="320" y2="96" stroke="${AZ}" stroke-width="1.6" marker-end="url(#ah)"/>` + carro(338, 96, -5, '#d9b25c', 'V2')
+    + `<line x1="172" y1="108" x2="350" y2="108" stroke="currentColor" stroke-dasharray="4 3"/>${t(352, 124, 'eixo X', { fs: 9, a: 'end' })}`
+    + `<path d="M212,108 A40,40 0 0 0 207,89" fill="none" stroke="${AZ}"/>${t(218, 92, 'β₁', { c: AZ, b: 1, a: 'start' })}`
+    + `<path d="M252,108 A80,80 0 0 0 251,101" fill="none" stroke="${AZ}"/>${t(258, 104, 'β₂', { c: AZ, b: 1, a: 'start' })}`
+    + t(240, 62, 'd₁ → u₁', { c: AZ, b: 1 }) + t(270, 130, 'd₂ → u₂', { c: AZ, b: 1 })
+    + v(150, 112, 'v₁', -10) + v(178, 128, 'v₂', 4, 'start').replace('x="178" y="132"', 'x="188" y="140"')
+    + t(60, 96, 'α₁ = 0°', { fs: 10 }) + t(214, 176, 'α₂ = 90°', { fs: 10, a: 'start' })
+    + nota(205, 'Ângulos anti-horários a partir do eixo X; d = percurso do sítio à posição final')),
   evitabilidade: svg(170,
     pista(30, 56) + carro(30, 58, 0, '#8aa0b4', 'V1', true) + `<line x1="150" y1="51" x2="290" y2="51" stroke="${MK}" stroke-width="3"/><line x1="150" y1="65" x2="290" y2="65" stroke="${MK}" stroke-width="3"/>`
     + `<g transform="translate(305,58)"><rect x="-8" y="-14" width="16" height="28" rx="4" fill="#d9b25c" stroke="${MK}"/></g>${t(305, 24, 'obstáculo / sítio', { fs: 10 })}`
