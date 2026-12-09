@@ -437,11 +437,11 @@ const APLICABILIDADE = {
       'Marcas atribuíveis com segurança ao veículo (bitola, alinhamento com os rodados, continuidade até a posição final ou até o sítio de colisão).',
       'Tipo e estado do pavimento identificáveis, para escolher o coeficiente de atrito.',
       'Inclinação longitudinal mensurável.',
-      'Se a frenagem terminou em colisão, velocidade de impacto estimável por outro método (sem ela, o resultado é só um mínimo).',
+      'Se a frenagem terminou em colisão, velocidade de impacto (Vf) calculada por outro método. Sem ela, usando Vf = 0, o resultado fica abaixo da velocidade real: a energia gasta no impacto fica de fora, e o número só garante que o veículo estava a pelo menos aquela velocidade (limite inferior).',
     ],
     ideais: ['Trecho reto, pavimento homogêneo, seco e limpo (sem areia, óleo ou barro).', 'Marca contínua até a parada, em local preservado.'],
     limitacoes: [
-      'Dá velocidade mínima: a energia gasta antes do aparecimento das marcas e em deformações não entra.',
+      'Mesmo com Vf correto, o resultado é um limite inferior: a energia gasta antes de as marcas aparecerem (início da atuação do freio) não entra, então a velocidade real pode ser um pouco maior, nunca menor.',
       'O coeficiente de atrito tabelado é a maior fonte de incerteza; por isso o resultado sai em faixa.',
       'Freio ABS ou frenagem parcial não deixa marca contínua (use o método de ABS).',
       'Marca de derrapagem lateral (estrias diagonais) não é frenagem longitudinal: use o método da curva.',
