@@ -14,11 +14,13 @@ const seta = (x1, y1, x2, y2) => `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y
 const nota = (y, s) => t(180, y, s, { fs: 10 });
 
 export const CROQUIS = {
-  frenagem: svg(150,
-    pista(30, 56) + carro(35, 58, 0, '#8aa0b4', '', true) + marcas(70, 270, 58) + carro(290, 58, 0, '#8aa0b4', 'V1')
-    + v(70, 58, 'V₀: início da frenagem', -36) + t(270, 26, 'fim da marca: Vf')
-    + cota(70, 102, 270, 102, 'd = comprimento da marca de frenagem', 14)
-    + nota(132, 'θ = inclinação da via ao longo das marcas (aclive +, declive −)') + nota(146, 'Vf = 0 se parou; = velocidade de impacto se colidiu ao fim da marca')),
+  frenagem: svg(160,
+    pista(30, 56) + carro(35, 58, 0, '#8aa0b4', '', true) + marcas(70, 250, 58) + carro(270, 58, 0, '#8aa0b4', 'V1') + carro(318, 58, 0, '#d9b25c', 'V2')
+    + `<path d="M292,44 l4,8 8,-3 -4,8 7,5 -9,1 1,9 -6,-6 -6,6 1,-9 -9,-1 7,-5 -4,-8 8,3z" fill="${VM}" opacity=".85"/>`
+    + v(70, 58, 'V₀: início da frenagem', -36) + v(250, 58, 'Vf: no impacto', -36)
+    + cota(70, 102, 250, 102, 'd = comprimento da marca de frenagem', 14)
+    + nota(130, 'Vf = velocidade de impacto, calculada por outro método (PCQM, danos,') + nota(143, 'para-brisa, projeção). Vf = 0 só se o veículo parou sem colidir.')
+    + nota(157, 'θ = inclinação da via ao longo das marcas (aclive +, declive −)')),
   frenagem_abs: svg(150,
     pista(30, 56) + carro(35, 58, 0, '#8aa0b4', '', true) + marcas(70, 270, 58, 'stroke-dasharray="14 10"') + carro(290, 58, 0, '#8aa0b4', 'V1')
     + v(70, 58, 'V₀: início da 1ª marca', -36)

@@ -35,7 +35,7 @@ export const METODOS = [
       { k: 'd2', label: 'Trecho 2 (outro pavimento, opcional): comprimento (m)', tipo: 'm', medida: true, opcional: true },
       { k: 'k2', label: 'Trecho 2: coeficiente de atrito', tipo: 'faixa', opcional: true },
       { k: 't2', label: 'Trecho 2: inclinação (graus)', tipo: 'num', padrao: 0, opcional: true },
-      { k: 'vf', label: 'Velocidade ao fim da frenagem (km/h; 0 se parou; use a velocidade de impacto se colidiu)', tipo: 'faixa', padrao: 0 },
+      { k: 'vf', label: 'Velocidade ao fim da frenagem (km/h): se colidiu, é a velocidade de impacto, calculada por outro método (PCQM, danos, para-brisa, projeção); 0 só se parou sem colidir', tipo: 'faixa', padrao: 0 },
     ],
     calcular(p) {
       const keys = ['k1', 'vf'].concat(n(p.d2) ? ['k2'] : []);
@@ -584,7 +584,7 @@ for (const m of METODOS) Object.assign(m, APLICABILIDADE[m.id] || {});
 
 // O que o número do resultado representa na dinâmica do acidente.
 const SIGNIFICADO = {
-  frenagem: ['início da frenagem', 'Velocidade no início da frenagem (no começo da marca). É um valor mínimo: a energia gasta antes de a marca aparecer não entra. Se a frenagem terminou em colisão e a velocidade de impacto foi informada, o veículo freou e colidiu.'],
+  frenagem: ['início da frenagem', 'Velocidade no início da frenagem (no começo da marca). Se a frenagem terminou em colisão, o resultado só é a velocidade antes de frear quando a velocidade de impacto (Vf) foi informada; com Vf = 0 ele é apenas a parcela da frenagem. É um valor mínimo: a energia gasta antes de a marca aparecer não entra.'],
   frenagem_abs: ['início da frenagem ABS', 'Velocidade no início da frenagem com ABS (no começo da primeira marca). É um valor mínimo.'],
   curva: ['limite na curva', 'Velocidade-limite para descrever a curva sem derrapar. Havendo marca de derrapagem lateral, é a velocidade do veículo no início da derrapagem.'],
   lancamento: ['na saída da pista', 'Velocidade no instante em que o veículo deixou o solo, no ponto de decolagem (borda, rampa ou barranco).'],

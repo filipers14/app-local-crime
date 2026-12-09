@@ -583,6 +583,12 @@ async function viewCalculo(rec) {
   const m = metodoCalc(rec.metodo);
   const p = m ? calcDefaults(m, calcParams(rec)) : {};
   const avulsas = ctx.sib.Medida.filter((x) => x.metodo === 'Avulsa' && x.valor_m);
+  const outrosCalc = (ctx.sib.Calculo || []).filter((o) => o.id !== rec.id && o.metodo && o.metodo !== 'kmedio').map((o) => {
+    const mo = metodoCalc(o.metodo); if (!mo) return null;
+    const r = mo.calcular(calcDefaults(mo, calcParams(o))); if (!r) return null;
+    const ut = ctx.nomes?.[o.veiculo_id] || '';
+    return { ...r, nome: `${o.rotulo || 'Cálculo'}${ut ? ' · ' + ut : ''} · ${mo.titulo.split(' (')[0]}: ${fmtFaixa(r, mo)}${mo.momento ? ' (' + mo.momento + ')' : ''}` };
+  }).filter(Boolean);
   const usarMedida = (k) => avulsas.length ? `<select class="usar-medida" data-alvo="${k}"><option value="">usar uma medida avulsa…</option>${avulsas.map((a) => `<option value="${esc(a.valor_m)}">${esc((a.descricao || a.rotulo || 'Medida') + ': ' + a.valor_m + ' m')}</option>`).join('')}</select>` : '';
   const ehK = (e) => /coeficiente|^k /i.test(e.label) || /^k\d?$/.test(e.k);
   const tabK = (k) => `<select class="tab-atrito" data-alvo="${k}"><option value="">preencher pela tabela de atrito…</option>
@@ -594,6 +600,7 @@ async function viewCalculo(rec) {
     if (e.tipo === 'faixa') c = `<div class="faixa">${inp(e.k + '_min', 'mínimo')}<span>a</span>${inp(e.k + '_max', 'máximo')}</div>${ehK(e) ? tabK(e.k) : ''}`;
     else if (e.tipo === 'lista') c = `<select data-p="${e.k}"><option value="">—</option>${e.opcoes.map((o) => `<option ${p[e.k] === o[0] ? 'selected' : ''}>${esc(o[0])}</option>`).join('')}</select>`;
     else c = inp(e.k) + (e.medida ? usarMedida(e.k) : '');
+    if (e.tipo === 'faixa' && /km\/h/.test(e.label) && outrosCalc.length) c += `<select class="tab-atrito usar-calc" data-alvo="${e.k}"><option value="">usar resultado de outro cálculo deste local…</option>${outrosCalc.map((o) => `<option value="${o.min.toFixed(1)}|${o.max.toFixed(1)}">${esc(o.nome)}</option>`).join('')}</select>`;
     if (e.presets) c += `<select class="tab-atrito" data-alvo="${e.k}"><option value="">escolher pela situação…</option>${e.presets.map((o) => `<option value="${o[1]}|${o[2]}">${esc(o[0])}</option>`).join('')}</select>`;
     return `<div class="field"><label>${esc(e.label)}${e.opcional ? ' <span class="muted">(opcional)</span>' : ''}</label>${c}</div>`;
   }).join('');
