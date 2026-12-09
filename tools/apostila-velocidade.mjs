@@ -315,7 +315,7 @@ const refs = `<section class="metodo"><h2>Referências</h2><ul>
 <li>FRICKE, Lynn B. Traffic-Accident Reconstruction. Northwestern University Traffic Institute.</li>
 <li>IRURETA, Victor A. Accidentología vial y pericia. Buenos Aires: La Rocca, 1996.</li>
 <li>NHTSA – National Highway Traffic Safety Administration (1986), coeficientes de atrito, em ALMEIDA (2010), Tabela 9.10.</li></ul>
-<p class="nota">Os exercícios marcados como "elaborado" foram criados para esta apostila. Todos os resultados foram conferidos com o motor de cálculo do App Local de Crime (versão ${esc(fs.readFileSync('new URL('../sw.js', import.meta.url)', 'utf8').match(/VERSION = 'v([\d.]+)'/)[1])}).</p></section>`;
+<p class="nota">Os exercícios marcados como "elaborado" foram criados para esta apostila. Todos os resultados foram conferidos com o motor de cálculo do App Local de Crime (versão ${esc(fs.readFileSync(new URL('../sw.js', import.meta.url), 'utf8').match(/VERSION = 'v([\d.]+)'/)[1])}).</p></section>`;
 
 const html = `<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><title>Cálculo de velocidade em sinistros de trânsito: teoria e exercícios</title><style>
 @page { size: A4; margin: 18mm 16mm 18mm 16mm; }
