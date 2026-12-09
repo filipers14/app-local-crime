@@ -602,18 +602,20 @@ async function viewCalculo(rec) {
     <div class="card">${formHtml(rec, TABLES.Calculo.fields.filter((f) => ['rotulo', 'veiculo_id'].includes(f.k)))}
       <div class="field"><label>Método</label><select id="calcMetodo"><option value="">Escolha o método…</option>
       ${METODOS.map((x) => `<option value="${x.id}" ${x.id === rec.metodo ? 'selected' : ''}>${esc(x.titulo)}</option>`).join('')}</select></div></div>
-    ${m ? `${CROQUIS[m.id] ? `<details class="group" data-key="calc_croqui" open><summary>Croqui: o que medir e onde a velocidade é calculada</summary><div class="body">${CROQUIS[m.id]}</div></details>` : ''}<div class="card"><div class="formula">${esc(m.formula)}</div><p class="muted">Fonte: ${esc(m.fonte)}</p>${campos}</div>
+    ${m ? `${CROQUIS[m.id] ? `<details class="group" data-key="calc_croqui" open><summary>Croqui: o que medir e onde a velocidade é calculada</summary><div class="body">${CROQUIS[m.id]}</div></details>` : ''}
+      ${m.ressalva ? `<div class="card warn">${esc(m.ressalva)}</div>` : ''}
+      ${m.requisitos ? `<details class="group" data-key="calc_ideal"><summary>Locais ideais para este método</summary><div class="body"><ul class="pop">${m.ideais.map((x) => `<li>${esc(x)}</li>`).join('')}</ul></div></details>
+      <details class="group" data-key="calc_lim"><summary>Limitações do método</summary><div class="body"><ul class="pop">${m.limitacoes.map((x) => `<li>${esc(x)}</li>`).join('')}</ul></div></details>
+      <details class="group" data-key="calc_req" open><summary>Requisitos do local para usar este método</summary><div class="body">
+        ${m.requisitos.map((x, i) => `<label class="chk"><input type="checkbox" data-req="${i}" ${(p._req || [])[i] ? 'checked' : ''}> ${esc(x)}</label>`).join('')}
+        <p class="muted" id="reqStatus"></p></div></details>` : ''}
+      <details class="group" data-key="calc_medir"><summary>Como medir no local</summary><div class="body"><ul class="pop">${m.medir.map((x) => `<li>${esc(x)}</li>`).join('')}</ul>
+        ${m.entradas.some(ehK) ? `<p class="muted">Tabela de atrito: ${esc(ATRITO_FONTE)}. Use a faixa mínima e máxima; o resultado sai em faixa.</p>` : ''}</div></details>
+      <h2>Calculadora</h2>
+      <div class="card"><div class="formula">${esc(m.formula)}</div><p class="muted">Fonte: ${esc(m.fonte)}</p>${campos}</div>
       <div class="card resultado"><div class="muted">Resultado</div><div id="calcRes" class="big">—</div>${m.significado ? `<p class="significado"><b>O que é este número:</b> ${esc(m.significado)}</p>` : ''}<ul id="calcDet" class="pop"></ul></div>
       <details class="group" data-key="calc_texto" open><summary>Texto de metodologia para o laudo</summary><div class="body"><p id="calcTexto" class="texto"></p>
-        <button class="btn sm" id="copiaTexto">Copiar texto</button></div></details>
-      ${m.ressalva ? `<div class="card warn">${esc(m.ressalva)}</div>` : ''}
-      ${m.requisitos ? `<details class="group" data-key="calc_req" open><summary>Requisitos do local para usar este método</summary><div class="body">
-        ${m.requisitos.map((x, i) => `<label class="chk"><input type="checkbox" data-req="${i}" ${(p._req || [])[i] ? 'checked' : ''}> ${esc(x)}</label>`).join('')}
-        <p class="muted" id="reqStatus"></p></div></details>
-      <details class="group" data-key="calc_ideal"><summary>Locais ideais para este método</summary><div class="body"><ul class="pop">${m.ideais.map((x) => `<li>${esc(x)}</li>`).join('')}</ul></div></details>
-      <details class="group" data-key="calc_lim"><summary>Limitações do método</summary><div class="body"><ul class="pop">${m.limitacoes.map((x) => `<li>${esc(x)}</li>`).join('')}</ul></div></details>` : ''}
-      <details class="group" data-key="calc_medir"><summary>Como medir no local</summary><div class="body"><ul class="pop">${m.medir.map((x) => `<li>${esc(x)}</li>`).join('')}</ul>
-        ${m.entradas.some(ehK) ? `<p class="muted">Tabela de atrito: ${esc(ATRITO_FONTE)}. Use a faixa mínima e máxima; o resultado sai em faixa.</p>` : ''}</div></details>` : ''}
+        <button class="btn sm" id="copiaTexto">Copiar texto</button></div></details>` : ''}
     <div class="card">${formHtml(rec, TABLES.Calculo.fields.filter((f) => f.k === 'observacoes'))}</div>
     <a class="btn block primary" href="${back}">Concluir</a>
     <button class="btn block danger" data-act="excluir" data-id="${rec.id}" data-volta="${back}">Excluir</button>`;
